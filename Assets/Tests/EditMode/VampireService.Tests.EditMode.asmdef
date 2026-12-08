@@ -1,9 +1,10 @@
 {
     "name": "VampireService.Tests.EditMode",
-    "rootNamespace": "",
+    "rootNamespace": "VampireService.Tests",
     "references": [
         "UnityEngine.TestRunner",
-        "UnityEditor.TestRunner"
+        "UnityEditor.TestRunner",
+        "VampireService.Runtime"
     ],
     "includePlatforms": [
         "Editor"
