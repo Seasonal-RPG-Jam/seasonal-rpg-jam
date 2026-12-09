@@ -1,0 +1,171 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UIElements;
+using FMODUnity;
+using VampireService.UI;
+using System.Collections;
+
+namespace VampireService
+{
+    public class MainMenuEvents : MonoBehaviour
+    {
+        [Header("Scene & UI References")]
+        [SerializeField] private string _gameplaySceneName = "Game";
+        [SerializeField] private SettingsView _settingsView;
+
+        [Header("FMOD Audio Events")]
+        [SerializeField] private EventReference _hoverSound;
+        [SerializeField] private EventReference _genericClickSound;
+        [SerializeField] private EventReference _startClickSound;
+        [SerializeField] private EventReference _backClickSound;
+
+        private UIDocument _document;
+        private VisualElement _menuButtonsContainer;
+        private Button _startButton;
+        private Button _settingsButton;
+        private Button _backButton;
+        private Button _quitButton;
+        private List<Button> _menuButtons = new List<Button>();
+
+        private void Awake()
+        {
+            _document = GetComponent<UIDocument>();
+            if (_settingsView == null)
+                _settingsView = GetComponent<SettingsView>();
+        }
+
+        private void OnEnable()
+        {
+            var root = _document.rootVisualElement;
+            if (root == null) return;
+
+            _menuButtonsContainer = root.Q<VisualElement>("MenuButtonsContainer");
+            _startButton = root.Q<Button>("Btn_Start");
+            _settingsButton = root.Q<Button>("Btn_Settings");
+            _backButton = root.Q<Button>("Btn_Back");
+            _quitButton = root.Q<Button>("Btn_Quit");
+
+            if (_settingsButton == null)
+                Debug.LogWarning("MainMenuEvents: Could not find a Button named 'Btn_Settings' in Main Menu UXML!");
+
+            _menuButtons = root.Query<Button>().ToList();
+
+            for (int i = 0; i < _menuButtons.Count; i++)
+            {
+                _menuButtons[i].RegisterCallback<ClickEvent>(OnButtonClick);
+                _menuButtons[i].RegisterCallback<PointerEnterEvent>(OnButtonHover);
+            }
+
+            if (_settingsView != null)
+                _settingsView.OnSettingsToggled += HandleSettingsToggled;
+        }
+
+        private void OnDisable()
+        {
+            for (int i = 0; i < _menuButtons.Count; i++)
+            {
+                _menuButtons[i].UnregisterCallback<ClickEvent>(OnButtonClick);
+                _menuButtons[i].UnregisterCallback<PointerEnterEvent>(OnButtonHover);
+            }
+
+            if (_settingsView != null)
+                _settingsView.OnSettingsToggled -= HandleSettingsToggled;
+        }
+
+        private void HandleSettingsToggled(bool isSettingsOpen)
+        {
+            // Hide the 3 main menu buttons while Settings is open, show them when closed
+            if (_menuButtonsContainer != null)
+            {
+                _menuButtonsContainer.style.display = isSettingsOpen ? DisplayStyle.None : DisplayStyle.Flex;
+            }
+        }
+
+        private void OnButtonHover(PointerEnterEvent evt)
+        {
+            RuntimeManager.PlayOneShot(_hoverSound);
+        }
+
+        private void OnButtonClick(ClickEvent evt)
+        {
+            var clickedButton = evt.currentTarget as Button;
+
+            if (clickedButton == _startButton)
+            {
+                RuntimeManager.PlayOneShot(_startClickSound);
+                OnPlayGame();
+            }
+            else if (clickedButton == _settingsButton)
+            {
+                RuntimeManager.PlayOneShot(_genericClickSound);
+                if (_settingsView != null)
+                    _settingsView.Show();
+                else
+                    Debug.LogError("MainMenuEvents: _settingsView is not assigned in the Inspector!");
+            }
+            else if (clickedButton == _backButton)
+            {
+                RuntimeManager.PlayOneShot(_backClickSound);
+                OnBack();
+            }
+            else if (clickedButton == _quitButton)
+            {
+                RuntimeManager.PlayOneShot(_backClickSound);
+                OnQuitGame();
+            }
+            else
+            {
+                RuntimeManager.PlayOneShot(_genericClickSound);
+            }
+        }
+
+        private void OnPlayGame()
+        {
+            _startButton.SetEnabled(false);
+
+            if (SceneLoader.Instance != null)
+                SceneLoader.Instance.LoadScene(_gameplaySceneName);
+            else
+                UnityEngine.SceneManagement.SceneManager.LoadScene(_gameplaySceneName);
+        }
+
+        private void OnBack()
+        {
+            Debug.Log("You Pressed the Back Button");
+        }
+
+        private void OnQuitGame()
+        {
+            for (int i = 0; i < _menuButtons.Count; i++)
+            {
+                _menuButtons[i].SetEnabled(false);
+            }
+
+            StartCoroutine(QuitRoutine());
+        }
+
+        private IEnumerator QuitRoutine()
+        {
+            PlayerPrefs.Save();
+
+            float waitTime = 0.1f;
+            if (!_backClickSound.IsNull)
+            {
+                var eventDesc = RuntimeManager.GetEventDescription(_backClickSound);
+                if (eventDesc.isValid() && eventDesc.getLength(out int lengthMs) == FMOD.RESULT.OK && lengthMs > 0)
+                {
+                    waitTime = lengthMs / 1000f;
+                }
+            }
+
+            yield return new WaitForSecondsRealtime(waitTime);
+
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
+        }
+
+    }
+}

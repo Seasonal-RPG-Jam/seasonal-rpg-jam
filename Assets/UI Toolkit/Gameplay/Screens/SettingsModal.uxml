@@ -1,0 +1,21 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/StyleSheets/SettingsStyle.uss?fileID=7433441132597879392&amp;guid=87304472cabb62448b858e0fcae107ae&amp;type=3#SettingsStyle"/>
+    <ui:VisualElement name="SettingsBackdrop" class="settings-section" style="flex-grow: 1; background-color: rgba(0, 0, 0, 0.23); border-top-left-radius: 20px; border-top-right-radius: 20px; border-bottom-right-radius: 20px; border-bottom-left-radius: 20px; padding-top: 40px; padding-right: 40px; padding-bottom: 40px; padding-left: 40px; display: none;">
+        <ui:VisualElement name="SettingsCard" class="settings-section" style="flex-grow: 1;">
+            <ui:Label text="SETTINGS" name="Lbl_SettingsTitle" class="settings-title header" style="align-items: auto; align-self: center; font-size: 48px; -unity-font-style: bold;"/>
+            <ui:VisualElement name="AudioSection" style="flex-grow: 1;">
+                <ui:Slider label="MAIN" value="0.8" high-value="1" name="Sld_MainVol"/>
+                <ui:Slider label="MUSIC" value="0.8" high-value="1" name="Sld_MusicVol"/>
+                <ui:Slider label="SFX" value="0.8" high-value="1" name="Sld_SfxVol"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="DisplaySection" style="flex-grow: 1;">
+                <ui:Toggle label="Fullscreen" name="Tgl_FullScreen" value="true"/>
+                <ui:DropdownField label="Graphics Quality" name="Drp_Quality"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="ButtonRow" class="settings-button-row" style="flex-grow: 1;">
+                <ui:Button text="MAIN MENU" name="Btn_QuitToMenu" class="settings-btn header" style="display: none;"/>
+                <ui:Button text="RESUME" name="Btn_CloseSettings" class="settings-btn header"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

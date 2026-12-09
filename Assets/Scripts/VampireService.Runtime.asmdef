@@ -1,7 +1,9 @@
 {
     "name": "VampireService.Runtime",
     "rootNamespace": "VampireService",
-    "references": [],
+    "references": [
+        "FMODUnity"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

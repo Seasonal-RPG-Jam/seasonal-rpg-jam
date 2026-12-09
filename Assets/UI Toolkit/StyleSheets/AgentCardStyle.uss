@@ -1,0 +1,93 @@
+VisualElement {
+}
+
+.agent-card {
+    width: 210px;
+    margin-left: 8px;
+    margin-right: 8px;
+    padding: 12px;
+    background-color: rgb(22, 18, 28);
+    border-width: 2px;
+    border-color: rgb(85, 65, 95);
+    border-radius: 8px;
+    flex-direction: column;
+    align-items: stretch;
+    transition-property: translate, border-color;
+    transition-duration: 0.15s;
+}
+
+.agent-card:hover {
+    border-color: rgb(200, 60, 80);
+    translate: 0 -8px;
+}
+
+.agent-card--selected {
+    border-color: rgb(245, 195, 65);
+    translate: 0 -12px;
+}
+
+.agent-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.agent-name {
+    color: rgb(245, 240, 240);
+    font-size: 16px;
+    -unity-font-style: bold;
+}
+
+.new-hire-badge {
+    background-color: rgb(165, 35, 55);
+    color: white;
+    font-size: 10px;
+    -unity-font-style: bold;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.agent-portrait {
+    height: 110px;
+    background-color: rgb(36, 30, 44);
+    border-radius: 4px;
+    margin-bottom: 6px;
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.agent-status {
+    font-size: 12px;
+    -unity-font-style: bold;
+    color: rgb(110, 215, 140);
+    -unity-text-align: middle-center;
+    margin-bottom: 8px;
+}
+
+.stat-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: 24px;
+    margin-top: 2px;
+}
+
+.stat-label {
+    color: rgb(210, 200, 215);
+    font-size: 13px;
+}
+
+.stat-upgrade-btn {
+    width: 24px;
+    height: 22px;
+    padding: 0;
+    margin: 0;
+    background-color: rgb(45, 140, 75);
+    color: white;
+    font-size: 14px;
+    -unity-font-style: bold;
+    border-radius: 4px;
+}
+
+.header {
+}

@@ -1,0 +1,10 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/StyleSheets/BossModalStyle.uss?fileID=7433441132597879392&amp;guid=42d24aceb5e87ec44bfa6061e1307c39&amp;type=3#BossModalStyle"/>
+    <ui:VisualElement name="BossCard" class="modal-card" style="flex-grow: 1;">
+        <ui:VisualElement name="Img_BossPortrait" class="boss-portrait"/>
+        <ui:Label text="Label" name="Lbl_BossTitle" class="boss-title header"/>
+        <ui:Label text="Label" name="Lbl_BossDialogue" class="boss-subtext"/>
+        <ui:Label text="Label" name="Lbl_BossSubtext" class="boss-subtext"/>
+        <ui:Button text="Button" name="Btn_BossContinue" class="primary-button"/>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,16 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/StyleSheets/NpcCardStyle.uss?fileID=7433441132597879392&amp;guid=77dfa966fdf68c64b9c2f4eb92de6860&amp;type=3#NpcCardStyle"/>
+    <ui:VisualElement name="NPCHeaderRow" class="npc-header-row" style="flex-grow: 1;">
+        <ui:Label text="Label" name="Lbl_NpcDistrict" class="npc-district-tag"/>
+        <ui:Button text="X" name="Btn_CloseNpcCard" class="close-btn"/>
+    </ui:VisualElement>
+    <ui:VisualElement name="Img_NpcPortrait" class="npc-portrait"/>
+    <ui:Label text="Label" name="Lbl_NpcName" class="npc-name header"/>
+    <ui:Label text="Label" name="Lbl_NpcStats" class="npc-stats"/>
+    <ui:Label text="Label" name="Lbl_NpcClue" class="npc-clue"/>
+    <ui:VisualElement name="AssignmentBox" class="assignment-box" style="flex-grow: 1;">
+        <ui:Label text="Label" name="Lbl_AssignedAgent" class="assigned-agent-label"/>
+        <ui:Label text="Label" name="Lbl_MatchupPreview" class="matchup-label"/>
+    </ui:VisualElement>
+    <ui:Button text="Button" name="Btn_Dispatch" class="dispatch-btn"/>
+</ui:UXML>

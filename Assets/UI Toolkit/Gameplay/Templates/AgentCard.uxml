@@ -1,0 +1,25 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/StyleSheets/AgentCardStyle.uss?fileID=7433441132597879392&amp;guid=dd0d7fda387d4e44090f90408c3d0283&amp;type=3#AgentCardStyle"/>
+    <ui:Button text="" name="AgentCardRoot" class="agent-card">
+        <ui:VisualElement name="HeaderRow" class="agent-header" style="flex-grow: 1;">
+            <ui:Label text="Label" name="Lbl_AgentName" picking-mode="Ignore" class="agent-name header"/>
+            <ui:Label text="NEWBIE" name="Lbl_NewHireTag" picking-mode="Ignore" class="new-hire-badge"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="Img_AgentPortrait" picking-mode="Ignore" class="agent-portrait"/>
+        <ui:Label text="Label" name="Lbl_AgentStatus" picking-mode="Ignore" class="agent-status"/>
+        <ui:VisualElement name="StatsContainer" style="flex-grow: 1;">
+            <ui:VisualElement name="StatRow_0" class="stat-row" style="flex-grow: 1;">
+                <ui:Label text="Label" name="Lbl_Stat0" picking-mode="Ignore" class="stat-label"/>
+                <ui:Button text="+" name="Btn_UpgradeStat0" class="stat-upgrade-btn"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="StatRow_1" class="stat-row" style="flex-grow: 1;">
+                <ui:Label text="Label" name="Lbl_Stat1" picking-mode="Ignore" class="stat-label"/>
+                <ui:Button text="+" name="Btn_UpgradeStat1" class="stat-upgrade-btn"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="StatRow_2" class="stat-row" style="flex-grow: 1;">
+                <ui:Label text="Label" name="Lbl_Stat2" picking-mode="Ignore" class="stat-label"/>
+                <ui:Button text="+" name="Btn_UpgradeStat2" class="stat-upgrade-btn"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:Button>
+</ui:UXML>
