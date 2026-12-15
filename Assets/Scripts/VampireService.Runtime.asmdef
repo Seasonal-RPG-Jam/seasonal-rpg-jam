@@ -2,7 +2,8 @@
     "name": "VampireService.Runtime",
     "rootNamespace": "VampireService",
     "references": [
-        "FMODUnity"
+        "FMODUnity",
+        "YarnSpinner.Unity"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

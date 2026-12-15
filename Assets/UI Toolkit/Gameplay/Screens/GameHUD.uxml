@@ -1,8 +1,10 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <ui:Template name="BossNpcModal" src="project://database/Assets/UI%20Toolkit/Gameplay/Templates/BossNpcModal.uxml?fileID=9197481963319205126&amp;guid=54da777d2c3893c4aaa95a564a825076&amp;type=3#BossNpcModal"/>
+    <ui:Template name="DialogueOverlay" src="project://database/Assets/UI%20Toolkit/Gameplay/Screens/DialogueOverlay.uxml?fileID=9197481963319205126&amp;guid=33842cde674c4a54383bcd442ea5f6c8&amp;type=3#DialogueOverlay"/>
     <ui:Template name="NpcCardPanel" src="project://database/Assets/UI%20Toolkit/Gameplay/Templates/NpcCardPanel.uxml?fileID=9197481963319205126&amp;guid=23600bdc8049dd44bb2d85f8b0fbce75&amp;type=3#NpcCardPanel"/>
     <ui:Template name="SettingsModal" src="project://database/Assets/UI%20Toolkit/Gameplay/Screens/SettingsModal.uxml?fileID=9197481963319205126&amp;guid=63892108ccc63904281c6fb141c03001&amp;type=3#SettingsModal"/>
     <Style src="project://database/Assets/UI%20Toolkit/StyleSheets/GameHUDStyle.uss?fileID=7433441132597879392&amp;guid=75540775451a6114b8428f1c2ce1cdf6&amp;type=3#GameHUDStyle"/>
+    <Style src="project://database/Assets/UI%20Toolkit/StyleSheets/DialogueStyle.uss?fileID=7433441132597879392&amp;guid=7dcd1bcdf1eff114db619fdf49b070b9&amp;type=3#DialogueStyle"/>
     <ui:VisualElement name="MapLayer" class="full-screen-layer" style="flex-grow: 1; display: flex;">
         <ui:VisualElement name="img_CityMap" style="background-image: url(&quot;project://database/Assets/Plugins/FMOD/images/ContinuousParameterIcon.png?fileID=2800000&amp;guid=b92803770616fc747bc3c40ffaec0a42&amp;type=3#ContinuousParameterIcon&quot;); flex-grow: 1; -unity-background-scale-mode: scale-and-crop;">
             <ui:VisualElement name="Container_MapPins" picking-mode="Ignore" style="flex-grow: 1;"/>
@@ -31,5 +33,6 @@
         <ui:Instance template="NpcCardPanel" name="NpcCardPanel" picking-mode="Ignore" class="npc-drawer" style="display: none;"/>
         <ui:Instance template="BossNpcModal" name="BossNpcModal" picking-mode="Ignore" class="modal-backdrop" style="display: none;"/>
         <ui:Instance template="SettingsModal" picking-mode="Ignore" name="SettingsModalInstance" class="full-screen-layer" style="top: 80px; left: 10%; right: 10%;"/>
+        <ui:Instance template="DialogueOverlay" name="DialogueOverlay" class="full-screen-layer" style="top: 92px;"/>
     </ui:VisualElement>
 </ui:UXML>
