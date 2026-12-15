@@ -1,0 +1,60 @@
+title: Beginning
+---
+It's another dreary Monday morning. You clock in at the entrance, take the elevator up to your floor.
+You pass through the blood detector without issue - you know better than to come to work with even just a bitten lip. Pass by the coffee machine, still broken. 
+Same old start to the day. Or maybe today will be different?
+
+->Attempt to fix the coffee machine.
+  You should know better. You're not a tech-savvy person, and this blasted piece of scrap wont do you any favours. Better to ready your PC instead, that machine at least listens to commands.
+  // Variables should change "guy" to something that matches player's chosen pronouns.
+  <<jump NewHire>>
+->Start your PC.
+  With a beep and blinking lights, it awakens. Reliable, efficient.
+  <<jump NewHire>>
+->Look around the room.
+  Modern furniture, arranged in a circular pattern around the middle of the room. One of the best office buildings in the city, apparently.
+  The coffin on a podium in the middle never makes it onto the PR posters.
+  <<jump NewHire>>
+
+
+===
+title: NewHire
+---
+You hear two sets of feet closing in from behind you.
+
+Supervisor: There you are, Senior Agent 13! I've been looking for you. You see, I have a splendid task for you. No, an opportunity!
+Supervisor: I am sure you will be delighted. You see, we have a new hire! Ta-da!
+
+Behind the supervisor, you see a young guy with combed-back hair and eyes sparkling with curiosity. And probably innocence.
+  ->[i]Scoff[/i]. Well.
+  ->Nice to meet you. But...
+  ->Opportunity?
+What does that have to do with me?
+
+Supervisor: Oh I'm glad you asked! Since you are the most senior agent available, we thought it would be wonderful if our new hire here could shadow you. For the next couple of days.
+
+  ->Not happening.
+      Is what you'd like to say. But you know better.
+  ->Right. Of course. My pleasure.
+  ->You sure I'm the best for the task? Wouldn't Senior Agent 42 be better suited?
+      Supervisor: He's on holiday.
+      You: What about 11 ..?
+      Supervisor: Didn't make it through the check.
+      You: ... 75?
+      Supervisor: Workplace accident. My dear 13, you know we all depend on you!
+      You: ...
+
+Supervisor: Perfect! I knew you would agree. Well then, I gotta go, busy busy. You know how it is. Oh right, keep in mind: no dawdling. A new hire is no excuse to make the client wait!
+
+And off they went. Leaving you standing with the kid, staring at you with eyes as big as saucers.
+
+New Hire: ...uhm. Nice to meet you.
+
+  ->Yeah. Alright. Let's get to it.
+  ->Lets hope you still feel like that at the end of the day.
+
+You turn around and roll a second chair to your desk. This will be great. Absolutely amazing. You can already hear the questions rattling in the kids head.
+
+<<jump Tutorial>>
+
+===
