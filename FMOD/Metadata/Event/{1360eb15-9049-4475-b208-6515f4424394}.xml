@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{1360eb15-9049-4475-b208-6515f4424394}">
 		<property name="name">
-			<value>Click</value>
+			<value>Select</value>
 		</property>
 		<property name="outputFormat">
 			<value>0</value>

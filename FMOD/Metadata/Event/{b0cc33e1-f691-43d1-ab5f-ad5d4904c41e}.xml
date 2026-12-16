@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{b0cc33e1-f691-43d1-ab5f-ad5d4904c41e}">
 		<property name="name">
-			<value>X</value>
+			<value>Back</value>
 		</property>
 		<property name="outputFormat">
 			<value>0</value>
@@ -73,7 +73,7 @@
 	</object>
 	<object class="EventMixerMaster" id="{3ebed7ba-c2b1-43a6-a3ff-51972ce9a353}">
 		<property name="volume">
-			<value>-7</value>
+			<value>-18</value>
 		</property>
 		<relationship name="effectChain">
 			<destination>{169b993f-e215-4cc8-861e-e45dbf076cc6}</destination>

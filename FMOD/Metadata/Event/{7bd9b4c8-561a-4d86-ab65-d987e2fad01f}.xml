@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{7bd9b4c8-561a-4d86-ab65-d987e2fad01f}">
 		<property name="name">
-			<value>Start</value>
+			<value>Game_Start</value>
 		</property>
 		<property name="outputFormat">
 			<value>0</value>
@@ -84,7 +84,7 @@
 	</object>
 	<object class="MultiSound" id="{d8084bf8-22bc-4bb0-b578-c4b80f89cf8a}">
 		<relationship name="sounds">
-			<destination>{b09fcd3e-a2b2-4a56-8e68-3aafaebb4046}</destination>
+			<destination>{27bb5480-666c-4639-9069-d0aa8910ffa1}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusEffectChain" id="{6905d923-5c4d-413e-b123-1750294642d3}">
@@ -99,9 +99,9 @@
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{0b241834-edf1-43c5-9d6d-60f2257f7263}" />
-	<object class="SingleSound" id="{b09fcd3e-a2b2-4a56-8e68-3aafaebb4046}">
+	<object class="SingleSound" id="{27bb5480-666c-4639-9069-d0aa8910ffa1}">
 		<relationship name="audioFile">
-			<destination>{63839c21-c6ef-460a-86e6-c6e546e2d979}</destination>
+			<destination>{1bf5d073-0f9a-4380-bcc4-60ba2ac5250d}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusFader" id="{79287767-30b5-410c-840c-7bb85b394c4a}" />
