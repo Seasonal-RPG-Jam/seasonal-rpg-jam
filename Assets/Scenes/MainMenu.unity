@@ -297,32 +297,32 @@ MonoBehaviour:
   _settingsView: {fileID: 979052028}
   _hoverSound:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 862774566
+      Data2: 1093333150
+      Data3: 311940287
+      Data4: 1523594934
+    Path: event:/UI/Navigation/Hover
   _genericClickSound:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 325118741
+      Data2: 1148555337
+      Data3: 358942898
+      Data4: -1807531276
+    Path: event:/UI/Navigation/Select
   _startClickSound:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 2077865160
+      Data2: 1300649498
+      Data3: -2015795797
+      Data4: 533789410
+    Path: event:/UI/Navigation/Game_Start
   _backClickSound:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: -1328794655
+      Data2: 1137833617
+      Data3: 1571643307
+      Data4: 516162633
+    Path: event:/UI/Navigation/Back
 --- !u!114 &979052026
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -381,18 +381,25 @@ MonoBehaviour:
   _sfxBusPath: bus:/SFX
   _hoverSound:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 862774566
+      Data2: 1093333150
+      Data3: 311940287
+      Data4: 1523594934
+    Path: event:/UI/Navigation/Hover
   _clickSound:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 325118741
+      Data2: 1148555337
+      Data3: 358942898
+      Data4: -1807531276
+    Path: event:/UI/Navigation/Select
+  _backSound:
+    Guid:
+      Data1: -1328794655
+      Data2: 1137833617
+      Data3: 1571643307
+      Data4: 516162633
+    Path: event:/UI/Navigation/Back
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

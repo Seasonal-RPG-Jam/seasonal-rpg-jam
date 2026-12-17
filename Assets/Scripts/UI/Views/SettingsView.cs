@@ -20,18 +20,20 @@ namespace VampireService.UI
         [SerializeField] private string _mainBusPath = "bus:/";
         [SerializeField] private string _musicBusPath = "bus:/Music";
         [SerializeField] private string _sfxBusPath = "bus:/SFX";
+        [SerializeField] private string _ambienceBusPath = "bus:/Ambience";
 
         [Header("FMOD UI Sounds")]
         [SerializeField] private EventReference _hoverSound;
         [SerializeField] private EventReference _clickSound;
-                [SerializeField] private EventReference _backSound;
+        [SerializeField] private EventReference _backSound;
 
         public event Action<bool> OnSettingsToggled;
 
-         private VisualElement _modalRoot;
+        private VisualElement _modalRoot;
         private Slider _mainSlider;
         private Slider _musicSlider;
         private Slider _sfxSlider;
+        private Slider _ambienceSlider;
         private Toggle _fullscreenToggle;
         private DropdownField _qualityDropdown;
         private Button _quitToMenuButton;
@@ -40,33 +42,56 @@ namespace VampireService.UI
         private Bus _mainBus;
         private Bus _musicBus;
         private Bus _sfxBus;
-        private bool _hasMainBus, _hasMusicBus, _hasSfxBus;
+        private Bus _ambienceBus;
+        private bool _hasMainBus, _hasMusicBus, _hasSfxBus, _hasAmbienceBus;
 
-        private void Awake() {
-            if(_uiDocument == null)
+        private void Awake()
+        {
+            if (_uiDocument == null)
                 _uiDocument = GetComponent<UIDocument>();
-        
+
             _hasMainBus = TryGetBus(_mainBusPath, out _mainBus);
             _hasMusicBus = TryGetBus(_musicBusPath, out _musicBus);
             _hasSfxBus = TryGetBus(_sfxBusPath, out _sfxBus);
+            _hasAmbienceBus = TryGetBus(_ambienceBusPath, out _ambienceBus);
+
+            //Debug.Log($"[SettingsView] FMOD Buses Initialized -> Main: {_hasMainBus}, Music: {_hasMusicBus}, SFX: {_hasSfxBus}, Ambience: {_hasAmbienceBus}");
         }
 
         private bool TryGetBus(string path, out Bus bus)
         {
             bus = default;
-            if(string.IsNullOrEmpty(path)) return false;
+            if (string.IsNullOrEmpty(path)) return false;
 
-            return RuntimeManager.StudioSystem.getBus(path, out bus) == FMOD.RESULT.OK;
+            FMOD.RESULT result = RuntimeManager.StudioSystem.getBus(path, out bus);
+            if (result != FMOD.RESULT.OK)
+            {
+                Debug.LogWarning($"[SettingsView] Failed to get FMOD bus at '{path}'. Result: {result}");
+                return false;
+            }
+            return true;
         }
 
-        private void OnEnable() {
+        private void OnEnable()
+        {
             var root = _uiDocument.rootVisualElement;
-            if (root == null) return;
+            if (root == null)
+            {
+                Debug.LogError("[SettingsView] rootVisualElement is null on Enable!");
+                return;
+            }
 
             _modalRoot = root.Q<VisualElement>("SettingsBackdrop");
             _mainSlider = root.Q<Slider>("Sld_MainVol");
             _musicSlider = root.Q<Slider>("Sld_MusicVol");
             _sfxSlider = root.Q<Slider>("Sld_SfxVol");
+            _ambienceSlider = root.Q<Slider>("Sld_AmbienceVol");
+
+            if (_mainSlider == null) Debug.LogWarning("[SettingsView] Could not find Slider 'Sld_MainVol' in UXML.");
+            if (_musicSlider == null) Debug.LogWarning("[SettingsView] Could not find Slider 'Sld_MusicVol' in UXML.");
+            if (_sfxSlider == null) Debug.LogWarning("[SettingsView] Could not find Slider 'Sld_SfxVol' in UXML.");
+            if (_ambienceSlider == null) Debug.LogWarning("[SettingsView] Could not find Slider 'Sld_AmbienceVol' in UXML.");
+
             _fullscreenToggle = root.Q<Toggle>("Tgl_FullScreen");
             _qualityDropdown = root.Q<DropdownField>("Drp_Quality");
             _quitToMenuButton = root.Q<Button>("Btn_QuitToMenu");
@@ -77,7 +102,8 @@ namespace VampireService.UI
             Hide();
         }
 
-        private void OnDisable() {
+        private void OnDisable()
+        {
             UnregisterCallbacks();
         }
 
@@ -86,12 +112,18 @@ namespace VampireService.UI
             float main = PlayerPrefs.GetFloat("Vol_Main", 1f);
             float music = PlayerPrefs.GetFloat("Vol_Music", 1f);
             float sfx = PlayerPrefs.GetFloat("Vol_Sfx", 1f);
-            bool isFullScreen = PlayerPrefs.GetInt("DisplayFullScreen", Screen.fullScreen ? 1: 0) == 1;
+            float ambience = PlayerPrefs.GetFloat("Vol_Ambience", 1f);
+
+            //Debug.Log($"[SettingsView] Loaded PlayerPrefs -> Main: {main:F2}, Music: {music:F2}, SFX: {sfx:F2}, Ambience: {ambience:F2}");
+
+            bool isFullScreen = PlayerPrefs.GetInt("Display_Fullscreen", Screen.fullScreen ? 1 : 0) == 1;
             int qualityIndex = PlayerPrefs.GetInt("Display_Quality", QualitySettings.GetQualityLevel());
 
             if (_mainSlider != null) _mainSlider.SetValueWithoutNotify(main);
             if (_musicSlider != null) _musicSlider.SetValueWithoutNotify(music);
             if (_sfxSlider != null) _sfxSlider.SetValueWithoutNotify(sfx);
+            if (_ambienceSlider != null) _ambienceSlider.SetValueWithoutNotify(ambience);
+
             if (_fullscreenToggle != null) _fullscreenToggle.SetValueWithoutNotify(isFullScreen);
 
             if (_qualityDropdown != null)
@@ -100,7 +132,7 @@ namespace VampireService.UI
                 _qualityDropdown.index = Mathf.Clamp(qualityIndex, 0, QualitySettings.names.Length - 1);
             }
 
-            ApplyAudioVolumes(main, music, sfx);
+            ApplyAudioVolumes(main, music, sfx, ambience);
             Screen.fullScreen = isFullScreen;
             QualitySettings.SetQualityLevel(qualityIndex);
 
@@ -120,6 +152,8 @@ namespace VampireService.UI
             _mainSlider?.RegisterValueChangedCallback(OnMainChanged);
             _musicSlider?.RegisterValueChangedCallback(OnMusicChanged);
             _sfxSlider?.RegisterValueChangedCallback(OnSfxChanged);
+            _ambienceSlider?.RegisterValueChangedCallback(OnAmbienceChanged);
+
             _fullscreenToggle?.RegisterValueChangedCallback(OnFullscreenChanged);
             _qualityDropdown?.RegisterValueChangedCallback(OnQualityChanged);
 
@@ -141,6 +175,8 @@ namespace VampireService.UI
             _mainSlider?.UnregisterValueChangedCallback(OnMainChanged);
             _musicSlider?.UnregisterValueChangedCallback(OnMusicChanged);
             _sfxSlider?.UnregisterValueChangedCallback(OnSfxChanged);
+            _ambienceSlider?.UnregisterValueChangedCallback(OnAmbienceChanged);
+
             _fullscreenToggle?.UnregisterValueChangedCallback(OnFullscreenChanged);
             _qualityDropdown?.UnregisterValueChangedCallback(OnQualityChanged);
 
@@ -156,22 +192,42 @@ namespace VampireService.UI
                 _quitToMenuButton.UnregisterCallback<PointerEnterEvent>(HandleHover);
             }
         }
+
+        private void SetBusVolumeWithLog(string label, bool hasBus, Bus bus, float newValue, float prevValue)
+        {
+            if (!hasBus)
+            {
+                Debug.LogWarning($"[SettingsView] {label} Slider changed ({prevValue:F2} -> {newValue:F2}), but FMOD Bus handle is invalid.");
+                return;
+            }
+
+            FMOD.RESULT setRes = bus.setVolume(newValue);
+            FMOD.RESULT getRes = bus.getVolume(out float actualVolume, out float finalVolume);
+            //Debug.Log($"[SettingsView] {label} Slider: {prevValue:F2} -> {newValue:F2} | SetResult: {setRes} | GetResult: {getRes} (Volume: {actualVolume:F2}, Final: {finalVolume:F2})");
+        }
+
         private void OnMainChanged(ChangeEvent<float> evt)
         {
-            if (_hasMainBus) _mainBus.setVolume(evt.newValue);
-            PlayerPrefs.SetFloat("Vol_Master", evt.newValue);
+            SetBusVolumeWithLog("Main", _hasMainBus, _mainBus, evt.newValue, evt.previousValue);
+            PlayerPrefs.SetFloat("Vol_Main", evt.newValue);
         }
 
         private void OnMusicChanged(ChangeEvent<float> evt)
         {
-            if (_hasMusicBus) _musicBus.setVolume(evt.newValue);
+            SetBusVolumeWithLog("Music", _hasMusicBus, _musicBus, evt.newValue, evt.previousValue);
             PlayerPrefs.SetFloat("Vol_Music", evt.newValue);
         }
 
         private void OnSfxChanged(ChangeEvent<float> evt)
         {
-            if (_hasSfxBus) _sfxBus.setVolume(evt.newValue);
-            PlayerPrefs.SetFloat("Vol_SFX", evt.newValue);
+            SetBusVolumeWithLog("SFX", _hasSfxBus, _sfxBus, evt.newValue, evt.previousValue);
+            PlayerPrefs.SetFloat("Vol_Sfx", evt.newValue);
+        }
+
+        private void OnAmbienceChanged(ChangeEvent<float> evt)
+        {
+            SetBusVolumeWithLog("Ambience", _hasAmbienceBus, _ambienceBus, evt.newValue, evt.previousValue);
+            PlayerPrefs.SetFloat("Vol_Ambience", evt.newValue);
         }
 
         private void OnFullscreenChanged(ChangeEvent<bool> evt)
@@ -183,18 +239,20 @@ namespace VampireService.UI
         private void OnQualityChanged(ChangeEvent<string> evt)
         {
             int index = _qualityDropdown.index;
-            if (index >= 0 )
+            if (index >= 0)
             {
                 QualitySettings.SetQualityLevel(index);
                 PlayerPrefs.SetInt("Display_Quality", index);
             }
         }
 
-        private void ApplyAudioVolumes(float main, float music, float sfx)
+        private void ApplyAudioVolumes(float main, float music, float sfx, float ambience)
         {
             if (_hasMainBus) _mainBus.setVolume(main);
             if (_hasMusicBus) _musicBus.setVolume(music);
             if (_hasSfxBus) _sfxBus.setVolume(sfx);
+            if (_hasAmbienceBus) _ambienceBus.setVolume(ambience);
+            //Debug.Log($"[SettingsView] Applied initial audio volumes -> Main: {main:F2}, Music: {music:F2}, SFX: {sfx:F2}, Ambience: {ambience:F2}");
         }
 
         private void HandleHover(PointerEnterEvent evt) => RuntimeManager.PlayOneShot(_hoverSound);
@@ -222,7 +280,6 @@ namespace VampireService.UI
                 Time.timeScale = 1f;
                 UnityEngine.SceneManagement.SceneManager.LoadScene(_mainMenuSceneName);
             }
-
         }
 
         public void Show()
@@ -248,9 +305,8 @@ namespace VampireService.UI
 
         [ContextMenu("Test Show Settings")]
         private void TestShow() => Show();
-        
+
         [ContextMenu("Test Hide Settings")]
         private void TestHide() => Hide();
-
     }
 }

@@ -553,10 +553,9 @@ MonoBehaviour:
   - Master
   Banks:
   - Amb
-  - HUD
-  - Level 1
   - Music
   - SFX
+  - UI
   BanksToLoad: []
   LiveUpdatePort: 9264
   EnableMemoryTracking: 0

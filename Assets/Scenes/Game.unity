@@ -302,18 +302,18 @@ MonoBehaviour:
   _hudDocument: {fileID: 558247548}
   _hoverSound:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 862774566
+      Data2: 1093333150
+      Data3: 311940287
+      Data4: 1523594934
+    Path: event:/UI/Navigation/Hover
   _beginShiftSound:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 841931797
+      Data2: 1294638600
+      Data3: 2021230505
+      Data4: 1724398663
+    Path: event:/UI/Navigation/Begin_Shift
 --- !u!114 &558247548
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -368,25 +368,25 @@ MonoBehaviour:
   _mapPinTemplate: {fileID: 9197481963319205126, guid: 5282852b4aecd304cb480c68932f564e, type: 3}
   _hoverSound:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 862774566
+      Data2: 1093333150
+      Data3: 311940287
+      Data4: 1523594934
+    Path: event:/UI/Navigation/Hover
   _pinClickSound:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 325118741
+      Data2: 1148555337
+      Data3: 358942898
+      Data4: -1807531276
+    Path: event:/UI/Navigation/Select
   _buttonClickSound:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 325118741
+      Data2: 1148555337
+      Data3: 358942898
+      Data4: -1807531276
+    Path: event:/UI/Navigation/Select
   _settingsView: {fileID: 558247554}
 --- !u!114 &558247551
 MonoBehaviour:
@@ -404,25 +404,25 @@ MonoBehaviour:
   _agentCardTemplate: {fileID: 9197481963319205126, guid: abf2ae0723f027540a724f04fff5ebd1, type: 3}
   _hoverSound:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 862774566
+      Data2: 1093333150
+      Data3: 311940287
+      Data4: 1523594934
+    Path: event:/UI/Navigation/Hover
   _selectAgentSound:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 325118741
+      Data2: 1148555337
+      Data3: 358942898
+      Data4: -1807531276
+    Path: event:/UI/Navigation/Select
   _upgradeStatSound:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 325118741
+      Data2: 1148555337
+      Data3: 358942898
+      Data4: -1807531276
+    Path: event:/UI/Navigation/Select
 --- !u!114 &558247552
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -438,18 +438,18 @@ MonoBehaviour:
   _hudDocument: {fileID: 558247548}
   _hoverSound:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 862774566
+      Data2: 1093333150
+      Data3: 311940287
+      Data4: 1523594934
+    Path: event:/UI/Navigation/Hover
   _continueSound:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 325118741
+      Data2: 1148555337
+      Data3: 358942898
+      Data4: -1807531276
+    Path: event:/UI/Navigation/Select
 --- !u!114 &558247553
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -465,25 +465,25 @@ MonoBehaviour:
   _hudDocument: {fileID: 558247548}
   _hoverSound:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 862774566
+      Data2: 1093333150
+      Data3: 311940287
+      Data4: 1523594934
+    Path: event:/UI/Navigation/Hover
   _dispatchSound:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 325118741
+      Data2: 1148555337
+      Data3: 358942898
+      Data4: -1807531276
+    Path: event:/UI/Navigation/Select
   _closeSound:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: -1328794655
+      Data2: 1137833617
+      Data3: 1571643307
+      Data4: 516162633
+    Path: event:/UI/Navigation/Back
 --- !u!114 &558247554
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -504,25 +504,25 @@ MonoBehaviour:
   _sfxBusPath: bus:/SFX
   _hoverSound:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 862774566
+      Data2: 1093333150
+      Data3: 311940287
+      Data4: 1523594934
+    Path: event:/UI/Navigation/Hover
   _clickSound:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 325118741
+      Data2: 1148555337
+      Data3: 358942898
+      Data4: -1807531276
+    Path: event:/UI/Navigation/Select
   _backSound:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: -1328794655
+      Data2: 1137833617
+      Data3: 1571643307
+      Data4: 516162633
+    Path: event:/UI/Navigation/Back
 --- !u!114 &558247555
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -539,25 +539,25 @@ MonoBehaviour:
   _portraitBank: {fileID: 11400000, guid: 6c42bc56acdfb174d8041dae9a1e9fb9, type: 2}
   _hoverSound:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 862774566
+      Data2: 1093333150
+      Data3: 311940287
+      Data4: 1523594934
+    Path: event:/UI/Navigation/Hover
   _nextLineSound:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: -772002444
+      Data2: 1137361245
+      Data3: -1521951852
+      Data4: 803056519
+    Path: event:/UI/Navigation/Show_Modal_Text
   _optionSelectSound:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 325118741
+      Data2: 1148555337
+      Data3: 358942898
+      Data4: -1807531276
+    Path: event:/UI/Navigation/Select
 --- !u!114 &558247556
 MonoBehaviour:
   m_ObjectHideFlags: 0

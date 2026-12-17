@@ -7,6 +7,7 @@
                 <ui:Slider label="MAIN" value="0.8" high-value="1" name="Sld_MainVol"/>
                 <ui:Slider label="MUSIC" value="0.8" high-value="1" name="Sld_MusicVol"/>
                 <ui:Slider label="SFX" value="0.8" high-value="1" name="Sld_SfxVol"/>
+                <ui:Slider label="Ambience" value="0.8" high-value="1" name="Sld_AmbienceVol"/>
             </ui:VisualElement>
             <ui:VisualElement name="DisplaySection" style="flex-grow: 1;">
                 <ui:Toggle label="Fullscreen" name="Tgl_FullScreen" value="true"/>

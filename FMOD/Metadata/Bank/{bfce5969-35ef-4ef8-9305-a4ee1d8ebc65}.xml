@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.03.00">
-	<object class="Bank" id="{5708ca69-3f9e-4cff-881a-b16337ef249c}">
+	<object class="Bank" id="{bfce5969-35ef-4ef8-9305-a4ee1d8ebc65}">
 		<property name="name">
-			<value>Level 1</value>
+			<value>SFX</value>
 		</property>
 		<relationship name="folder">
 			<destination>{a63a525c-4c2c-4d0e-8077-148aea056f66}</destination>

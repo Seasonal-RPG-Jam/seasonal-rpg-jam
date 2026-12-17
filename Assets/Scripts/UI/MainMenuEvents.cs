@@ -19,6 +19,10 @@ namespace VampireService
         [SerializeField] private EventReference _startClickSound;
         [SerializeField] private EventReference _backClickSound;
 
+        [Header("FMOD Music Settings")]
+        [SerializeField] private string musicParamName = "MusicTransitions";
+        [SerializeField] private string musicTransitionFromMenuToGameplayLabel = "Gameplay";
+
         private UIDocument _document;
         private VisualElement _menuButtonsContainer;
         private Button _startButton;
@@ -121,13 +125,23 @@ namespace VampireService
 
         private void OnPlayGame()
         {
-            _startButton.SetEnabled(false);
+            if (_startButton != null)
+                _startButton.SetEnabled(false);
+
+            FMOD.RESULT result = RuntimeManager.StudioSystem.setParameterByNameWithLabel(
+                musicParamName,
+                musicTransitionFromMenuToGameplayLabel
+            );
+
+            RuntimeManager.StudioSystem.getParameterByName(musicParamName, out float val, out float finalVal);
+            //Debug.Log($"[MainMenuEvents] Set '{musicParamName}' to '{musicTransitionFromMenuToGameplayLabel}' | Result: {result} | Value: {val} (Final: {finalVal})");
 
             if (SceneLoader.Instance != null)
                 SceneLoader.Instance.LoadScene(_gameplaySceneName);
             else
                 UnityEngine.SceneManagement.SceneManager.LoadScene(_gameplaySceneName);
         }
+
 
         private void OnBack()
         {
