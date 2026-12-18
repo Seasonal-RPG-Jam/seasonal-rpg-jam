@@ -22,3 +22,56 @@
     white-space: normal;
     color: rgb(245, 240, 232);
 }
+
+#RiddleNavRow {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.riddle-nav-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    -unity-font-style: bold;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: rgb(245, 240, 232);
+    border-width: 1px;
+    border-color: rgba(224, 184, 108, 0.35);
+    transition-property: background-color, opacity;
+    transition-duration: 0.12s;
+}
+
+.riddle-nav-btn:hover,
+.riddle-nav-btn:focus {
+    background-color: rgba(224, 184, 108, 0.25);
+}
+
+.riddle-nav-btn:disabled {
+    opacity: 0.25;
+}
+
+.riddle-number,
+.riddle-body {
+    opacity: 1;
+    translate: 0 0;
+    transition-property: opacity, translate;
+    transition-duration: 0.16s;
+    transition-timing-function: ease-out;
+}
+
+.riddle-swapping-prev {
+    opacity: 0;
+    translate: 18px 0;
+}
+
+.riddle-swapping-next {
+    opacity: 0;
+    translate: -18px 0;
+}
+
+.riddle-completed {
+    color: rgba(224, 184, 108, 0.65);
+}
