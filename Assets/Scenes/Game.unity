@@ -282,6 +282,7 @@ GameObject:
   - component: {fileID: 558247555}
   - component: {fileID: 558247558}
   - component: {fileID: 558247557}
+  - component: {fileID: 558247559}
   m_Layer: 5
   m_Name: GameUI
   m_TagString: Untagged
@@ -526,6 +527,14 @@ MonoBehaviour:
       Data3: 1571643307
       Data4: 516162633
     Path: event:/UI/Navigation/Back
+  _sliderTickSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  _sliderTickInterval: 0.08
 --- !u!114 &558247555
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -649,6 +658,52 @@ MonoBehaviour:
   OverrideAttenuation: 0
   OverrideMinDistance: 1
   OverrideMaxDistance: 20
+--- !u!114 &558247559
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 558247546}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b359e8e5e281eb344b3d0b997e431e44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: VampireService.Runtime::VampireService.UI.RiddleCardPresenter
+  _hudDocument: {fileID: 558247548}
+  _yarnProject: {fileID: 7545569452688597077, guid: 046f03958a2b0dc4585704e5576a1dfd, type: 3}
+  _currentDay: 1
+  _currentTarget: 1
+  _maxDays: 3
+  _targetsPerDay: 3
+  _hoverSound:
+    Guid:
+      Data1: 862774566
+      Data2: 1093333150
+      Data3: 311940287
+      Data4: 1523594934
+    Path: event:/UI/Navigation/Hover
+  _clickSound:
+    Guid:
+      Data1: 325118741
+      Data2: 1148555337
+      Data3: 358942898
+      Data4: -1807531276
+    Path: event:/UI/Navigation/Select
+  _backSound:
+    Guid:
+      Data1: -1328794655
+      Data2: 1137833617
+      Data3: 1571643307
+      Data4: 516162633
+    Path: event:/UI/Navigation/Back
+  _pageFlipSound:
+    Guid:
+      Data1: 325118741
+      Data2: 1148555337
+      Data3: 358942898
+      Data4: -1807531276
+    Path: event:/UI/Navigation/Select
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
