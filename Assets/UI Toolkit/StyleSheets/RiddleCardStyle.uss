@@ -1,0 +1,24 @@
+.overlord-only {
+    display: none;
+}
+
+.riddle-card {
+    padding: 28px 36px;
+    border-radius: 16px;
+    background-color: rgba(18, 14, 22, 0.9);
+    max-width: 680px;
+}
+
+.riddle-number {
+    font-size: 18px;
+    -unity-font-style: bold;
+    letter-spacing: 2px;
+    color: rgb(224, 184, 108);
+    margin-bottom: 12px;
+}
+
+.riddle-body {
+    font-size: 24px;
+    white-space: normal;
+    color: rgb(245, 240, 232);
+}

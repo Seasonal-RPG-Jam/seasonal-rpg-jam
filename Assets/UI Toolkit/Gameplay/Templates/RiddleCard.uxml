@@ -1,9 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ui:UXML
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xmlns:ui="UnityEngine.UIElements"
-    xmlns:uie="UnityEditor.UIElements"
-    xsi:noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd"
->
-    
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/StyleSheets/RiddleCardStyle.uss?fileID=7433441132597879392&amp;guid=1fa3565817976a04fb6cd129e6f47f93&amp;type=3#RiddleCardStyle"/>
+    <ui:Button text="" name="RiddleCard" class="agent-card riddle-card">
+        <ui:Label text="Label" name="Lbl_RiddleNumber" class="riddle-number"/>
+        <ui:Label text="Label" name="Lbl_RiddleBody" class="riddle-body"/>
+        <ui:Label text="Label" name="Lbl_SpeakerName" class="overlord-only"/>
+        <ui:VisualElement name="PortraitContainer" class="overlord-only" style="flex-grow: 1;"/>
+    </ui:Button>
 </ui:UXML>
