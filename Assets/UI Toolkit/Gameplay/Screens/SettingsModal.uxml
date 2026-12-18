@@ -11,9 +11,13 @@
             </ui:VisualElement>
             <ui:VisualElement name="DisplaySection" style="flex-grow: 1;">
                 <ui:Toggle label="Fullscreen" name="Tgl_FullScreen" value="true"/>
-                <ui:DropdownField label="Graphics Quality" name="Drp_Quality"/>
+                <ui:DropdownField label="Resolution" name="Drp_Resolution"/>
+                <ui:DropdownField label="FPS Cap" name="Drp_FpsCap"/>
+                <ui:Toggle label="Enable VSync" name="Tgl_VSync"/>
+                <ui:Toggle label="Play Audio In Background" name="Tgl_BgAudio"/>
             </ui:VisualElement>
             <ui:VisualElement name="ButtonRow" class="settings-button-row" style="flex-grow: 1;">
+                <ui:Button text="RESET" name="Btn_ResetDefaults" class="settings-btn header"/>
                 <ui:Button text="MAIN MENU" name="Btn_QuitToMenu" class="settings-btn header" style="display: none;"/>
                 <ui:Button text="RESUME" name="Btn_CloseSettings" class="settings-btn header"/>
             </ui:VisualElement>

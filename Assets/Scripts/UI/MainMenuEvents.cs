@@ -58,10 +58,14 @@ namespace VampireService
             {
                 _menuButtons[i].RegisterCallback<ClickEvent>(OnButtonClick);
                 _menuButtons[i].RegisterCallback<PointerEnterEvent>(OnButtonHover);
+                _menuButtons[i].RegisterCallback<FocusInEvent>(OnButtonFocus);
             }
+
 
             if (_settingsView != null)
                 _settingsView.OnSettingsToggled += HandleSettingsToggled;
+
+            _startButton?.Focus();
         }
 
         private void OnDisable()
@@ -70,7 +74,9 @@ namespace VampireService
             {
                 _menuButtons[i].UnregisterCallback<ClickEvent>(OnButtonClick);
                 _menuButtons[i].UnregisterCallback<PointerEnterEvent>(OnButtonHover);
+                _menuButtons[i].UnregisterCallback<FocusInEvent>(OnButtonFocus);
             }
+
 
             if (_settingsView != null)
                 _settingsView.OnSettingsToggled -= HandleSettingsToggled;
@@ -78,17 +84,30 @@ namespace VampireService
 
         private void HandleSettingsToggled(bool isSettingsOpen)
         {
-            // Hide the 3 main menu buttons while Settings is open, show them when closed
             if (_menuButtonsContainer != null)
             {
                 _menuButtonsContainer.style.display = isSettingsOpen ? DisplayStyle.None : DisplayStyle.Flex;
             }
-        }
+
+
+            if (!isSettingsOpen)
+            {
+                _settingsButton?.Focus();
+            }
+}
+
 
         private void OnButtonHover(PointerEnterEvent evt)
         {
             RuntimeManager.PlayOneShot(_hoverSound);
         }
+
+        private void OnButtonFocus(FocusInEvent evt)
+        {
+            if (evt.currentTarget is VisualElement ve && !ve.enabledInHierarchy) return;
+            RuntimeManager.PlayOneShot(_hoverSound);
+        }
+
 
         private void OnButtonClick(ClickEvent evt)
         {

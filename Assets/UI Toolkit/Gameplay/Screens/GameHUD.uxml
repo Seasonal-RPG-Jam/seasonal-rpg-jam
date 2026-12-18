@@ -6,7 +6,7 @@
     <Style src="project://database/Assets/UI%20Toolkit/StyleSheets/GameHUDStyle.uss?fileID=7433441132597879392&amp;guid=75540775451a6114b8428f1c2ce1cdf6&amp;type=3#GameHUDStyle"/>
     <Style src="project://database/Assets/UI%20Toolkit/StyleSheets/DialogueStyle.uss?fileID=7433441132597879392&amp;guid=7dcd1bcdf1eff114db619fdf49b070b9&amp;type=3#DialogueStyle"/>
     <ui:VisualElement name="MapLayer" class="full-screen-layer" style="flex-grow: 1; display: flex;">
-        <ui:VisualElement name="img_CityMap" style="background-image: url(&quot;project://database/Assets/Plugins/FMOD/images/ContinuousParameterIcon.png?fileID=2800000&amp;guid=b92803770616fc747bc3c40ffaec0a42&amp;type=3#ContinuousParameterIcon&quot;); flex-grow: 1; -unity-background-scale-mode: scale-and-crop;">
+        <ui:VisualElement name="img_CityMap" style="background-image: url(&quot;project://database/Assets/Art/Environment/Seasonal%20RPG_map.png?fileID=2800000&amp;guid=a7d19ce325a57e9428261a7606cc01c3&amp;type=3#Seasonal RPG_map&quot;); flex-grow: 1; -unity-background-scale-mode: scale-and-crop;">
             <ui:VisualElement name="Container_MapPins" picking-mode="Ignore" style="flex-grow: 1;"/>
         </ui:VisualElement>
     </ui:VisualElement>
@@ -32,7 +32,7 @@
         </ui:VisualElement>
         <ui:Instance template="NpcCardPanel" name="NpcCardPanel" picking-mode="Ignore" class="npc-drawer" style="display: none;"/>
         <ui:Instance template="BossNpcModal" name="BossNpcModal" picking-mode="Ignore" class="modal-backdrop" style="display: none;"/>
-        <ui:Instance template="SettingsModal" picking-mode="Ignore" name="SettingsModalInstance" class="full-screen-layer" style="top: 80px; left: 10%; right: 10%;"/>
-        <ui:Instance template="DialogueOverlay" name="DialogueOverlay" class="full-screen-layer" style="top: 92px;"/>
+        <ui:Instance template="DialogueOverlay" name="DialogueOverlay" class="full-screen-layer" style="top: 92px; display: none;"/>
+        <ui:Instance template="SettingsModal" picking-mode="Position" name="SettingsModalInstance" class="full-screen-layer" style="top: 80px; left: 10%; right: 10%;"/>
     </ui:VisualElement>
 </ui:UXML>

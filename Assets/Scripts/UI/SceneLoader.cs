@@ -156,5 +156,12 @@ namespace VampireService
             _root.style.display = DisplayStyle.None;
             _isLoading = false;
         }
+
+        private void OnApplicationFocus(bool hasFocus)
+        {
+            bool allowAudioInBg = PlayerPrefs.GetInt("Audio_RunInBackground", 0) == 1;
+            //Debug.Log($"[SceneLoader] Focus: {hasFocus} | AllowBgAudio: {allowAudioInBg}");
+            FMODUnity.RuntimeManager.MuteAllEvents(!hasFocus && !allowAudioInBg);
+        }
     }
 }

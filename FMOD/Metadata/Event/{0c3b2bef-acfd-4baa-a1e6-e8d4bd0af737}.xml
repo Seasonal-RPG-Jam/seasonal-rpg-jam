@@ -5,7 +5,7 @@
 			<value>Graveyard</value>
 		</property>
 		<property name="outputFormat">
-			<value>0</value>
+			<value>1</value>
 		</property>
 		<relationship name="folder">
 			<destination>{a28f0470-a7af-49bd-82aa-10bd81d8a40e}</destination>
@@ -82,7 +82,11 @@
 			<destination>{1c0d699c-1d38-40ce-bf81-ec600ab52625}</destination>
 		</relationship>
 	</object>
-	<object class="MultiSound" id="{03c4313c-2386-4908-9b80-dd4338d97e31}" />
+	<object class="MultiSound" id="{03c4313c-2386-4908-9b80-dd4338d97e31}">
+		<relationship name="sounds">
+			<destination>{b6ef3969-ad2c-4874-b3cb-cda6054cde71}</destination>
+		</relationship>
+	</object>
 	<object class="MixerBusEffectChain" id="{6a9743cd-0601-4be1-87ba-2a6303fa819a}">
 		<relationship name="effects">
 			<destination>{efb133bd-3b3d-487c-8632-79c327cb0759}</destination>
@@ -95,6 +99,11 @@
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{9fe24a36-ad38-479c-849c-a687c1002f3a}" />
+	<object class="SingleSound" id="{b6ef3969-ad2c-4874-b3cb-cda6054cde71}">
+		<relationship name="audioFile">
+			<destination>{b65fd4b2-ebd0-4cba-8ea3-fcb364527c53}</destination>
+		</relationship>
+	</object>
 	<object class="MixerBusFader" id="{efb133bd-3b3d-487c-8632-79c327cb0759}" />
 	<object class="MixerBusFader" id="{c8a6bf42-572a-4ff9-9848-27eab6a5c4a0}" />
 </objects>
