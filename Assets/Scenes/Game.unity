@@ -369,6 +369,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: VampireService.Runtime::VampireService.GameMapView
   _hudDocument: {fileID: 558247548}
   _mapPinTemplate: {fileID: 9197481963319205126, guid: 5282852b4aecd304cb480c68932f564e, type: 3}
+  _settingsView: {fileID: 558247554}
+  _spawnTargetsOnStart: 1
+  _startingDay: 1
+  _totalDays: 3
+  _initialTargets:
+  - {fileID: 11400000, guid: 81d1392ff8e9f294a97cbba76eae9d81, type: 2}
+  - {fileID: 11400000, guid: 7b0e7a9117e4a4e42ad37808e85c03a5, type: 2}
+  - {fileID: 11400000, guid: f95617215f77153478a62a8f4a7e2140, type: 2}
   _hoverSound:
     Guid:
       Data1: 862774566
@@ -390,7 +398,11 @@ MonoBehaviour:
       Data3: 358942898
       Data4: -1807531276
     Path: event:/UI/Navigation/Select
-  _settingsView: {fileID: 558247554}
+  _cursorStepPixels: 32
+  _scrollEdgeMargin: 64
+  _pinSelectRadius: 36
+  _wheelPanSpeed: 48
+  _shoulderPanStep: 160
 --- !u!114 &558247551
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -426,6 +438,8 @@ MonoBehaviour:
       Data3: 358942898
       Data4: -1807531276
     Path: event:/UI/Navigation/Select
+  _spawnTempAgentsOnStart: 1
+  _tempAgentCount: 6
 --- !u!114 &558247552
 MonoBehaviour:
   m_ObjectHideFlags: 0

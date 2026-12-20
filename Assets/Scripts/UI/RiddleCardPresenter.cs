@@ -26,7 +26,6 @@ namespace VampireService.UI
         [SerializeField] private EventReference _backSound;
         [SerializeField] private EventReference _pageFlipSound;
 
-
         private int _unlockedIndex;
         private int _viewedIndex;
 
@@ -37,12 +36,11 @@ namespace VampireService.UI
         private Button _prevButton;
         private Button _nextButton;
         private Button _closeButton;
-        private Button _readRiddleButton;
 
         private void OnEnable()
         {
             VisualElement root = _hudDocument.rootVisualElement;
-            if(root == null) return;
+            if (root == null) return;
 
             _riddleModal = root.Q<VisualElement>("RiddleCardInstance");
             _riddleNumberLabel = root.Q<Label>("Lbl_RiddleNumber");
@@ -51,7 +49,6 @@ namespace VampireService.UI
             _prevButton = root.Q<Button>("Btn_PrevRiddle");
             _nextButton = root.Q<Button>("Btn_NextRiddle");
             _closeButton = root.Q<Button>("Btn_CloseRiddle");
-            _readRiddleButton = root.Q<Button>("Btn_ConsultBoss");
 
             _prevButton?.RegisterCallback<PointerEnterEvent>(HandleHover);
             _nextButton?.RegisterCallback<PointerEnterEvent>(HandleHover);
@@ -60,9 +57,6 @@ namespace VampireService.UI
             _prevButton?.RegisterCallback<FocusInEvent>(HandleFocusIn);
             _nextButton?.RegisterCallback<FocusInEvent>(HandleFocusIn);
             _closeButton?.RegisterCallback<FocusInEvent>(HandleFocusIn);
-
-            _riddleModal?.RegisterCallback<NavigationCancelEvent>(HandleNavigationCancel);
-
 
             if (_prevButton != null)
                 _prevButton.clicked += ShowPreviousRiddle;
@@ -73,19 +67,18 @@ namespace VampireService.UI
             if (_closeButton != null)
                 _closeButton.clicked += HideCard;
 
-            if (_readRiddleButton != null)
-                _readRiddleButton.clicked += OpenCurrentMidShift;
-
             if (_riddleModal != null)
             {
+                _riddleModal.style.display = DisplayStyle.Flex;
+                _riddleModal.SetEnabled(true);
                 _riddleModal.focusable = true;
                 _riddleModal.RegisterCallback<NavigationMoveEvent>(HandleNavigationMove);
+                _riddleModal.RegisterCallback<NavigationCancelEvent>(HandleNavigationCancel);
             }
         }
 
         private void OnDisable()
         {
-
             _prevButton?.UnregisterCallback<PointerEnterEvent>(HandleHover);
             _nextButton?.UnregisterCallback<PointerEnterEvent>(HandleHover);
             _closeButton?.UnregisterCallback<PointerEnterEvent>(HandleHover);
@@ -94,9 +87,7 @@ namespace VampireService.UI
             _nextButton?.UnregisterCallback<FocusInEvent>(HandleFocusIn);
             _closeButton?.UnregisterCallback<FocusInEvent>(HandleFocusIn);
 
-            _riddleModal?.UnregisterCallback<NavigationCancelEvent>(HandleNavigationCancel);
-
-            if(_prevButton != null)
+            if (_prevButton != null)
                 _prevButton.clicked -= ShowPreviousRiddle;
 
             if (_nextButton != null)
@@ -105,28 +96,30 @@ namespace VampireService.UI
             if (_closeButton != null)
                 _closeButton.clicked -= HideCard;
 
-            if (_readRiddleButton != null)
-                _readRiddleButton.clicked -= OpenCurrentMidShift;
-
             if (_riddleModal != null)
+            {
                 _riddleModal.UnregisterCallback<NavigationMoveEvent>(HandleNavigationMove);
+                _riddleModal.UnregisterCallback<NavigationCancelEvent>(HandleNavigationCancel);
+            }
         }
+
         private void Start()
         {
             _unlockedIndex = ToLinearIndex(_currentDay, _currentTarget);
             _viewedIndex = _unlockedIndex;
             ShowRiddleAtIndex(_viewedIndex, "BEGIN SHIFT");
         }
+
         public void AdvanceToNextTarget()
         {
             _currentTarget++;
-            if(_currentTarget > _targetsPerDay)
+            if (_currentTarget > _targetsPerDay)
             {
                 _currentTarget = 1;
                 _currentDay++;
             }
 
-            if(_currentDay > _maxDays)
+            if (_currentDay > _maxDays)
             {
                 Debug.Log("all 3 days complete!");
                 return;
@@ -134,31 +127,28 @@ namespace VampireService.UI
 
             _unlockedIndex = ToLinearIndex(_currentDay, _currentTarget);
             _viewedIndex = _unlockedIndex;
-            ShowRiddleAtIndex(_viewedIndex, _currentTarget == 1 ? "BEGIN SHIFT" : "NEXT TARGET"); 
+            ShowRiddleAtIndex(_viewedIndex, _currentTarget == 1 ? "BEGIN SHIFT" : "NEXT TARGET");
         }
-        private void OpenCurrentMidShift()
-        {
-            RuntimeManager.PlayOneShot(_clickSound);
-            _viewedIndex = _unlockedIndex;
-            ShowRiddleAtIndex(_viewedIndex, "CLOSE");
-        }
+
         private void ShowPreviousRiddle()
         {
-            if(_viewedIndex <= 0) return;
+            if (_viewedIndex <= 0) return;
             _viewedIndex--;
             PlayPageFlip();
             AnimatePageSwap(-1);
         }
+
         private void ShowNextRiddle()
         {
-            if(_viewedIndex >= _unlockedIndex) return;
+            if (_viewedIndex >= _unlockedIndex) return;
             _viewedIndex++;
             PlayPageFlip();
             AnimatePageSwap(1);
         }
+
         private void HandleNavigationMove(NavigationMoveEvent evt)
         {
-            if (_riddleModal == null || _riddleModal.style.display == DisplayStyle.None) return;
+            if (_riddleModal == null) return;
 
             if (evt.direction == NavigationMoveEvent.Direction.Left)
             {
@@ -171,6 +161,7 @@ namespace VampireService.UI
                 ShowNextRiddle();
             }
         }
+
         private void ShowRiddleAtIndex(int index, string buttonText)
         {
             _viewedIndex = Mathf.Clamp(index, 0, _unlockedIndex);
@@ -181,14 +172,12 @@ namespace VampireService.UI
             if (_closeButton != null)
                 _closeButton.text = buttonText;
 
-                RefreshViewedCard();
+            RefreshViewedCard();
 
-                if (_riddleModal != null)
-            {
+            if (_riddleModal != null)
                 _riddleModal.style.display = DisplayStyle.Flex;
-                _riddleModal.Focus();
-            }
         }
+
         private void RefreshViewedCard()
         {
             FromLinearIndex(_viewedIndex, out int day, out int target);
@@ -210,19 +199,16 @@ namespace VampireService.UI
             _nextButton?.SetEnabled(_viewedIndex < _unlockedIndex);
         }
 
-        private void HideCard()
+        public void HideCard()
         {
-            if (_riddleModal == null || _riddleModal.style.display == DisplayStyle.None) return;
-
-            EventReference closeSound = !_backSound.IsNull ? _backSound : _clickSound;
-            RuntimeManager.PlayOneShot(closeSound);
-            _riddleModal.style.display = DisplayStyle.None;
+            if (_riddleModal != null)
+                _riddleModal.style.display = DisplayStyle.Flex;
         }
 
         private int ToLinearIndex(int day, int target)
         {
             int maxIndex = (_maxDays * _targetsPerDay) - 1;
-            return Mathf.Clamp(((day-1) * _targetsPerDay) + (target - 1), 0, maxIndex);
+            return Mathf.Clamp(((day - 1) * _targetsPerDay) + (target - 1), 0, maxIndex);
         }
 
         private void FromLinearIndex(int index, out int day, out int target)
@@ -288,10 +274,9 @@ namespace VampireService.UI
 
         private void HandleNavigationCancel(NavigationCancelEvent evt)
         {
-            if (_riddleModal == null || _riddleModal.style.display == DisplayStyle.None) return;
-
+            if (_riddleModal == null) return;
             evt.StopPropagation();
-            HideCard();
+            _riddleModal.Blur();
         }
 
         private void PlayPageFlip()

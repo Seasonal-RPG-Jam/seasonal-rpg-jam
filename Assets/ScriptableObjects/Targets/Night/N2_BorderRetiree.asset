@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e94a699527d3ffc4bb303d2685fd4745, type: 3}
+  m_Name: N2_BorderRetiree
+  m_EditorClassIdentifier: VampireService.Runtime::VampireService.Data.TargetDefinitionSO
+  NpcId: BorderRetiree
+  NpcName: BorderRetiree
+  District: 3
+  BloodType: 0
+  Portrait: {fileID: -739944051860846806, guid: bcc7106da8237d747848487d5df19a5f, type: 3}
+  PinIcon: {fileID: -739944051860846806, guid: bcc7106da8237d747848487d5df19a5f, type: 3}
+  NormalizedMapPosition: {x: 0.5, y: 0.5}
+  DayAvailable: 1
+  ClueDescription: 
+  Stats:
+    maxHp: 10
+    attack: 4
+    defense: 3

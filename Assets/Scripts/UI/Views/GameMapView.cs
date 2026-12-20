@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using FMODUnity;
 using VampireService.Core;
+using VampireService.Data;
 using VampireService.Data.Enums;
 
 namespace VampireService.UI
@@ -13,14 +14,27 @@ namespace VampireService.UI
         [Header("UI References")]
         [SerializeField] private UIDocument _hudDocument;
         [SerializeField] private VisualTreeAsset _mapPinTemplate;
+        [SerializeField] private SettingsView _settingsView;
+
+        [Header("Initial Targets")]
+        [SerializeField] private bool _spawnTargetsOnStart = true;
+        [SerializeField] private int _startingDay = 1;
+        [SerializeField] private int _totalDays = 3;
+        [SerializeField] private List<TargetDefinitionSO> _initialTargets = new List<TargetDefinitionSO>();
 
         [Header("FMOD Audio")]
         [SerializeField] private EventReference _hoverSound;
         [SerializeField] private EventReference _pinClickSound;
         [SerializeField] private EventReference _buttonClickSound;
 
-        [SerializeField] private SettingsView _settingsView;
-        private Button _settingsButton;
+        [Header("Map Cursor (Keyboard & Gamepad)")]
+        [SerializeField] private float _cursorStepPixels = 32f;
+        [SerializeField] private float _scrollEdgeMargin = 64f;
+        [SerializeField] private float _pinSelectRadius = 36f;
+
+        [Header("Map Horizontal Pan")]
+        [SerializeField] private float _wheelPanSpeed = 48f;
+        [SerializeField] private float _shoulderPanStep = 160f;
 
         // Programmer Hooks (Outputs)
         public event Action<string> OnMapPinClicked;
@@ -29,12 +43,28 @@ namespace VampireService.UI
 
         private readonly DisposableBag _bindings = new DisposableBag();
         private readonly Dictionary<string, Button> _spawnedPins = new Dictionary<string, Button>();
+        private readonly Dictionary<string, TargetDefinitionSO> _targetsById =
+            new Dictionary<string, TargetDefinitionSO>();
+
+        private ScrollView _mapScroll;
+        private VisualElement _cityMap;
+        private VisualElement _crosshairLineX;
+        private VisualElement _crosshairLineY;
+        private VisualElement _crosshairBox;
+        private Label _coordXLabel;
+        private Label _coordYLabel;
 
         private VisualElement _pinContainer;
         private Label _dayLabel;
         private Label _coolerLabel;
         private Button _consultBossButton;
         private Button _deliverBloodButton;
+        private Button _settingsButton;
+        private Button _quitButton;
+
+        private Vector2 _cursorPos;
+        private bool _cursorInitialized;
+        private string _hoveredPinId;
 
         private void Awake()
         {
@@ -52,49 +82,114 @@ namespace VampireService.UI
             _coolerLabel = root.Q<Label>("Lbl_BloodCooler");
             _consultBossButton = root.Q<Button>("Btn_ConsultBoss");
             _deliverBloodButton = root.Q<Button>("Btn_DeliverBlood");
+            _settingsButton = root.Q<Button>("Btn_OpenSettings");
+            _quitButton = root.Q<Button>("Btn_QuitGame");
+
+            _mapScroll = root.Q<ScrollView>("MapScroll");
+            _cityMap = root.Q<VisualElement>("img_CityMap");
+            _crosshairLineX = root.Q<VisualElement>("CrosshairLineX");
+            _crosshairLineY = root.Q<VisualElement>("CrosshairLineY");
+            _crosshairBox = root.Q<VisualElement>("CrosshairBox");
+            _coordXLabel = root.Q<Label>("Lbl_Coord_X");
+            _coordYLabel = root.Q<Label>("Lbl_Coord_Y");
+
+            if (_cityMap != null)
+            {
+                _cityMap.focusable = true;
+                _cityMap.RegisterCallback<PointerMoveEvent>(HandleMapPointerMove);
+                _cityMap.RegisterCallback<NavigationMoveEvent>(HandleMapNavigationMove);
+                _cityMap.RegisterCallback<NavigationSubmitEvent>(HandleMapSubmit);
+                _cityMap.RegisterCallback<NavigationCancelEvent>(HandleMapCancel);
+                _cityMap.RegisterCallback<GeometryChangedEvent>(HandleMapGeometryChanged);
+                _cityMap.RegisterCallback<PointerDownEvent>(HandleMapPointerDown);
+                _cityMap.RegisterCallback<KeyDownEvent>(HandleMapKeyDown);
+            }
+
+            _mapScroll?.RegisterCallback<WheelEvent>(HandleMapWheel, TrickleDown.TrickleDown);
+
+            if (_quitButton != null)
+            {
+                _quitButton.RegisterCallback<ClickEvent>(HandleQuitGame);
+                _quitButton.RegisterCallback<PointerEnterEvent>(HandleHover);
+                _quitButton.RegisterCallback<FocusInEvent>(HandleFocusHover);
+            }
 
             if (_consultBossButton != null)
             {
                 _consultBossButton.RegisterCallback<ClickEvent>(HandleConsultBoss);
                 _consultBossButton.RegisterCallback<PointerEnterEvent>(HandleHover);
+                _consultBossButton.RegisterCallback<FocusInEvent>(HandleFocusHover);
             }
 
             if (_deliverBloodButton != null)
             {
                 _deliverBloodButton.RegisterCallback<ClickEvent>(HandleDeliverBlood);
                 _deliverBloodButton.RegisterCallback<PointerEnterEvent>(HandleHover);
+                _deliverBloodButton.RegisterCallback<FocusInEvent>(HandleFocusHover);
             }
 
-            _settingsButton = root.Q<Button>("Btn_OpenSettings");
             if (_settingsButton != null)
             {
-                _settingsButton.RegisterCallback<ClickEvent>(evt =>
-                {
-                    RuntimeManager.PlayOneShot(_buttonClickSound);
-                    _settingsView?.Show();
-                });
+                _settingsButton.RegisterCallback<ClickEvent>(HandleOpenSettings);
                 _settingsButton.RegisterCallback<PointerEnterEvent>(HandleHover);
+                _settingsButton.RegisterCallback<FocusInEvent>(HandleFocusHover);
             }
         }
 
         private void OnDisable()
         {
+            _mapScroll?.UnregisterCallback<WheelEvent>(HandleMapWheel, TrickleDown.TrickleDown);
+
+            if (_cityMap != null)
+            {
+                _cityMap.UnregisterCallback<GeometryChangedEvent>(HandleMapGeometryChanged);
+                _cityMap.UnregisterCallback<PointerMoveEvent>(HandleMapPointerMove);
+                _cityMap.UnregisterCallback<NavigationMoveEvent>(HandleMapNavigationMove);
+                _cityMap.UnregisterCallback<NavigationSubmitEvent>(HandleMapSubmit);
+                _cityMap.UnregisterCallback<NavigationCancelEvent>(HandleMapCancel);
+                _cityMap.UnregisterCallback<PointerDownEvent>(HandleMapPointerDown);
+                _cityMap.UnregisterCallback<KeyDownEvent>(HandleMapKeyDown);
+            }
+
+            if (_quitButton != null)
+            {
+                _quitButton.UnregisterCallback<ClickEvent>(HandleQuitGame);
+                _quitButton.UnregisterCallback<PointerEnterEvent>(HandleHover);
+                _quitButton.UnregisterCallback<FocusInEvent>(HandleFocusHover);
+            }
+
             if (_consultBossButton != null)
             {
                 _consultBossButton.UnregisterCallback<ClickEvent>(HandleConsultBoss);
                 _consultBossButton.UnregisterCallback<PointerEnterEvent>(HandleHover);
+                _consultBossButton.UnregisterCallback<FocusInEvent>(HandleFocusHover);
             }
 
             if (_deliverBloodButton != null)
             {
                 _deliverBloodButton.UnregisterCallback<ClickEvent>(HandleDeliverBlood);
                 _deliverBloodButton.UnregisterCallback<PointerEnterEvent>(HandleHover);
+                _deliverBloodButton.UnregisterCallback<FocusInEvent>(HandleFocusHover);
             }
+
+            if (_settingsButton != null)
+            {
+                _settingsButton.UnregisterCallback<ClickEvent>(HandleOpenSettings);
+                _settingsButton.UnregisterCallback<PointerEnterEvent>(HandleHover);
+                _settingsButton.UnregisterCallback<FocusInEvent>(HandleFocusHover);
+            }
+        }
+
+        private void Start()
+        {
+            if (_spawnTargetsOnStart)
+                SpawnTargetsForDay(_startingDay);
         }
 
         private void OnDestroy() => _bindings.Dispose();
 
         private void HandleHover(PointerEnterEvent evt) => RuntimeManager.PlayOneShot(_hoverSound);
+        private void HandleFocusHover(FocusInEvent evt) => RuntimeManager.PlayOneShot(_hoverSound);
 
         private void HandleConsultBoss(ClickEvent evt)
         {
@@ -108,7 +203,41 @@ namespace VampireService.UI
             OnDeliverBloodClicked?.Invoke();
         }
 
+        private void HandleOpenSettings(ClickEvent evt)
+        {
+            RuntimeManager.PlayOneShot(_buttonClickSound);
+            _settingsView?.Show();
+        }
+
         // Programmer Hooks (Inputs)
+        public void SpawnTargetsForDay(int dayNumber)
+        {
+            ClearAllPins();
+            _targetsById.Clear();
+            SetDayDisplay(dayNumber, _totalDays);
+
+            foreach (TargetDefinitionSO target in _initialTargets)
+            {
+                if (target == null || target.DayAvailable != dayNumber) continue;
+                if (string.IsNullOrEmpty(target.NpcId)) continue;
+
+                _targetsById[target.NpcId] = target;
+                SpawnMapPin(
+                    target.NpcId,
+                    target.NormalizedMapPosition,
+                    target.NpcName,
+                    target.District,
+                    target.GetPinSprite()
+                );
+                SetPinStatus(target.NpcId, NpcStatus.Available);
+            }
+        }
+
+        public bool TryGetTarget(string npcId, out TargetDefinitionSO target)
+        {
+            return _targetsById.TryGetValue(npcId, out target);
+        }
+
         public void SetDayDisplay(int currentDay, int totalDays)
         {
             if (_dayLabel != null)
@@ -161,6 +290,7 @@ namespace VampireService.UI
             pinInstance.style.top = Length.Percent(normalizedPos.y * 100f);
 
             pinButton.RegisterCallback<PointerEnterEvent>(HandleHover);
+            pinButton.RegisterCallback<FocusInEvent>(HandleFocusHover);
             pinButton.RegisterCallback<ClickEvent>(_ =>
             {
                 RuntimeManager.PlayOneShot(_pinClickSound);
@@ -182,6 +312,182 @@ namespace VampireService.UI
 
         public void Unbind() => _bindings.Clear();
 
+        private void HandleMapPointerMove(PointerMoveEvent evt)
+        {
+            SetCursorPosition(evt.localPosition, autoScroll: false);
+        }
+
+        private void HandleMapNavigationMove(NavigationMoveEvent evt)
+        {
+            Vector2 delta = evt.direction switch
+            {
+                NavigationMoveEvent.Direction.Left => Vector2.left,
+                NavigationMoveEvent.Direction.Right => Vector2.right,
+                NavigationMoveEvent.Direction.Up => Vector2.down,
+                NavigationMoveEvent.Direction.Down => Vector2.up,
+                _ => Vector2.zero
+            };
+
+            if (delta == Vector2.zero) return;
+
+            evt.StopPropagation();
+            EnsureCursorInitialized();
+            SetCursorPosition(_cursorPos + delta * _cursorStepPixels, autoScroll: true);
+        }
+
+        private void HandleMapSubmit(NavigationSubmitEvent evt)
+        {
+            if (string.IsNullOrEmpty(_hoveredPinId)) return;
+            if (!_spawnedPins.TryGetValue(_hoveredPinId, out Button pin) || !pin.enabledInHierarchy) return;
+
+            evt.StopPropagation();
+            RuntimeManager.PlayOneShot(_pinClickSound);
+            OnMapPinClicked?.Invoke(_hoveredPinId);
+        }
+
+        private void HandleMapCancel(NavigationCancelEvent evt)
+        {
+            evt.StopPropagation();
+            _cityMap?.Blur();
+        }
+
+        private void EnsureCursorInitialized()
+        {
+            if (_cursorInitialized || _cityMap == null) return;
+            _cursorPos = new Vector2(_cityMap.resolvedStyle.width * 0.5f, _cityMap.resolvedStyle.height * 0.5f);
+            _cursorInitialized = true;
+        }
+
+        private void SetCursorPosition(Vector2 rawPos, bool autoScroll)
+        {
+            if (_cityMap == null) return;
+
+            float mapWidth = _cityMap.resolvedStyle.width;
+            float mapHeight = _cityMap.resolvedStyle.height;
+            if (mapWidth <= 0f || mapHeight <= 0f) return;
+
+            _cursorInitialized = true;
+            _cursorPos = new Vector2(
+                Mathf.Clamp(rawPos.x, 0f, mapWidth),
+                Mathf.Clamp(rawPos.y, 0f, mapHeight)
+            );
+
+            if (_crosshairLineX != null) _crosshairLineX.style.left = _cursorPos.x;
+            if (_crosshairLineY != null) _crosshairLineY.style.top = _cursorPos.y;
+            if (_crosshairBox != null)
+            {
+                _crosshairBox.style.left = _cursorPos.x;
+                _crosshairBox.style.top = _cursorPos.y;
+            }
+
+            if (_coordXLabel != null) _coordXLabel.text = $"X: {_cursorPos.x / mapWidth:0.00}";
+            if (_coordYLabel != null) _coordYLabel.text = $"Y: {_cursorPos.y / mapHeight:0.00}";
+
+            UpdateHoveredPin();
+
+            if (autoScroll && _mapScroll != null)
+                KeepCursorInViewport(mapWidth, mapHeight);
+        }
+
+        private void UpdateHoveredPin()
+        {
+            string closestId = null;
+            float bestDistSq = _pinSelectRadius * _pinSelectRadius;
+
+            foreach (var kvp in _spawnedPins)
+            {
+                if (kvp.Value == null || !kvp.Value.enabledInHierarchy) continue;
+
+                Vector2 pinCenter = _cityMap.WorldToLocal(kvp.Value.worldBound.center);
+                float distSq = (pinCenter - _cursorPos).sqrMagnitude;
+                if (distSq <= bestDistSq)
+                {
+                    bestDistSq = distSq;
+                    closestId = kvp.Key;
+                }
+            }
+
+            if (closestId != _hoveredPinId)
+            {
+                _hoveredPinId = closestId;
+                if (!string.IsNullOrEmpty(_hoveredPinId))
+                    RuntimeManager.PlayOneShot(_hoverSound);
+            }
+        }
+
+        private void KeepCursorInViewport(float mapWidth, float mapHeight)
+        {
+            float viewW = _mapScroll.contentViewport.resolvedStyle.width;
+            float viewH = _mapScroll.contentViewport.resolvedStyle.height;
+            Vector2 offset = _mapScroll.scrollOffset;
+
+            if (_cursorPos.x < offset.x + _scrollEdgeMargin)
+                offset.x = _cursorPos.x - _scrollEdgeMargin;
+            else if (_cursorPos.x > offset.x + viewW - _scrollEdgeMargin)
+                offset.x = _cursorPos.x - viewW + _scrollEdgeMargin;
+
+            if (_cursorPos.y < offset.y + _scrollEdgeMargin)
+                offset.y = _cursorPos.y - _scrollEdgeMargin;
+            else if (_cursorPos.y > offset.y + viewH - _scrollEdgeMargin)
+                offset.y = _cursorPos.y - viewH + _scrollEdgeMargin;
+
+            offset.x = Mathf.Clamp(offset.x, 0f, Mathf.Max(0f, mapWidth - viewW));
+            offset.y = Mathf.Clamp(offset.y, 0f, Mathf.Max(0f, mapHeight - viewH));
+            _mapScroll.scrollOffset = offset;
+        }
+
+        private void HandleMapGeometryChanged(GeometryChangedEvent evt)
+        {
+            if (_cursorInitialized) return;
+            if (evt.newRect.width <= 0f || evt.newRect.height <= 0f) return;
+
+            SetCursorPosition(new Vector2(evt.newRect.width * 0.5f, evt.newRect.height * 0.5f), autoScroll: false);
+        }
+
+        private void HandleMapPointerDown(PointerDownEvent evt)
+        {
+            _cityMap?.Focus();
+            SetCursorPosition(evt.localPosition, autoScroll: false);
+        }
+
+        private void HandleMapWheel(WheelEvent evt)
+        {
+            if (!evt.shiftKey || _mapScroll == null) return;
+
+            float rawDelta = Mathf.Abs(evt.delta.x) > 0.001f ? evt.delta.x : evt.delta.y;
+            if (Mathf.Approximately(rawDelta, 0f)) return;
+
+            evt.StopPropagation();
+            PanMapHorizontal(rawDelta * _wheelPanSpeed);
+        }
+
+        private void HandleMapKeyDown(KeyDownEvent evt)
+        {
+            if (evt.keyCode == KeyCode.Q)
+            {
+                evt.StopPropagation();
+                PanMapHorizontal(-_shoulderPanStep);
+            }
+            else if (evt.keyCode == KeyCode.E)
+            {
+                evt.StopPropagation();
+                PanMapHorizontal(_shoulderPanStep);
+            }
+        }
+
+        public void PanMapHorizontal(float deltaPixels)
+        {
+            if (_mapScroll == null || _cityMap == null) return;
+
+            float mapWidth = _cityMap.resolvedStyle.width;
+            float viewWidth = _mapScroll.contentViewport.resolvedStyle.width;
+            float maxScrollX = Mathf.Max(0f, mapWidth - viewWidth);
+
+            Vector2 offset = _mapScroll.scrollOffset;
+            offset.x = Mathf.Clamp(offset.x + deltaPixels, 0f, maxScrollX);
+            _mapScroll.scrollOffset = offset;
+        }
+
         [ContextMenu("Test Spawn 3 Map Pins")]
         private void TestSpawnPins()
         {
@@ -196,6 +502,46 @@ namespace VampireService.UI
             SpawnMapPin("npc_1", new Vector2(0.25f, 0.40f), "Velvet Club", District.Entertainment);
             SpawnMapPin("npc_2", new Vector2(0.55f, 0.65f), "Tech Campus", District.Business);
             SpawnMapPin("npc_3", new Vector2(0.75f, 0.30f), "Old Suburbs", District.Suburbia);
+        }
+
+        public void SetLinearStage(int stageIndex)
+        {
+            var root = _hudDocument.rootVisualElement;
+            if (root == null) return;
+
+            for (int i = 0; i <= 6; i++)
+            {
+                Label tab = root.Q<Label>($"Tab_Stage{i}");
+                if (tab == null) continue;
+
+                tab.EnableInClassList("stage-tab--active", i == stageIndex);
+                tab.EnableInClassList("stage-tab--done", i < stageIndex);
+            }
+        }
+
+        public void SetRightPaneSelection(bool hasSelection)
+        {
+            var root = _hudDocument.rootVisualElement;
+            if (root == null) return;
+
+            VisualElement districtInfo = root.Q<VisualElement>("DistrictInfoContent");
+            VisualElement selectionInfo = root.Q<VisualElement>("SelectionInfoContent");
+
+            if (districtInfo != null)
+                districtInfo.style.display = hasSelection ? DisplayStyle.None : DisplayStyle.Flex;
+            if (selectionInfo != null)
+                selectionInfo.style.display = hasSelection ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        private void HandleQuitGame(ClickEvent evt)
+        {
+            RuntimeManager.PlayOneShot(_buttonClickSound);
+            PlayerPrefs.Save();
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
         }
     }
 }

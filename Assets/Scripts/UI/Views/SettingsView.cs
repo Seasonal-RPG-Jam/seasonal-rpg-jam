@@ -546,6 +546,9 @@ namespace VampireService.UI
             if (_modalRoot == null) return;
 
             _modalRoot.style.display = DisplayStyle.None;
+            if (_modalRoot.parent != null && _modalRoot.parent.name == "SettingsModalInstance")
+                _modalRoot.parent.style.display = DisplayStyle.None;
+
             OnSettingsToggled?.Invoke(false);
         }
 

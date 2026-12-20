@@ -1,4 +1,213 @@
-VisualElement {
+.desktop-shell {
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+}
+
+.workspace-row {
+    flex-direction: row;
+    flex-grow: 1;
+    min-height: 0;
+}
+
+.side-column {
+    flex-direction: column;
+    width: 24%;
+    flex-shrink: 0;
+    min-height: 0;
+}
+
+.center-column {
+    flex-direction: column;
+    flex-grow: 1;
+    min-width: 0;
+    min-height: 0;
+}
+
+.top-bar {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    flex-shrink: 0;
+    padding: 6px 0 0 0;
+    background-color: rgba(16, 12, 20, 0.92);
+    border-bottom-width: 2px;
+    border-bottom-color: rgb(130, 30, 45);
+}
+
+.title-bar-row {
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-bottom: 6px;
+}
+
+.top-bar-buttons {
+    flex-direction: row;
+    align-items: center;
+}
+
+.hud-day-label {
+    background-color: rgb(235, 65, 85);
+    font-size: 22px;
+    -unity-font-style: bold;
+    letter-spacing: 2px;
+}
+
+.hud-cooler-label {
+    color: rgb(235, 225, 225);
+    font-size: 18px;
+    background-color: rgb(28, 22, 34);
+    padding-top: 8px;
+    padding-right: 20px;
+    border-width: 1px;
+    border-color: rgb(75, 55, 80);
+    border-radius: 6px;
+}
+
+.coords-bar{
+    flex-direction: row;
+    flex-shrink: 0;
+}
+
+.bottom-bar {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    min-height: 28px;
+    padding: 4px 12px;
+    background-color: rgba(16, 12, 20, 0.94);
+    border-top-width: 1px;
+    border-top-color: rgb(130, 30, 45);
+}
+
+.bottom-hint-label {
+    font-size: 12px;
+    color: rgb(215, 205, 220);
+    -unity-text-align: middle-left;
+}
+
+.pane {
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.pane-fill {
+    flex-grow: 1;
+    min-height: 0;
+}
+
+.window-frame {
+    overflow: hidden;
+    margin: 4px;
+    background-color: rgba(28, 16, 24, 0.9);
+    border-width: 2px;
+    border-color: rgb(130, 30, 45);
+    -unity-slice-left: 16;
+    -unity-slice-right: 16;
+    -unity-slice-top: 16;
+    -unity-slice-bottom: 16;
+    -unity-slice-scale: 1px;
+    padding: 16px;
+    max-height: 1080px;
+    max-width: 1920px;
+}
+
+.pane-scroll {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+}
+
+.agent-dock-vertical {
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.city-map {
+    position: relative;
+    flex-shrink: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.crosshair-line-x {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    background-color: rgba(235, 65, 85, 0.85);
+}
+
+.crosshair-line-y {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 2px;
+    background-color: rgba(235, 65, 85, 0.85);
+}
+
+.crosshair-box {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 48px;
+    height: 48px;
+    margin-left: -24px;
+    margin-top: -24px;
+    border-width: 2px;
+    border-color: rgb(235, 65, 85);
+    background-color: rgba(235, 65, 85, 0.2);
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.hud-button {
+    height: 42px;
+    padding-left: 18px;
+    padding-right: 18px;
+    margin-left: 12px;
+    font-size: 15px;
+    -unity-font-style: bold;
+    color: rgb(245, 240, 240);
+    background-color: rgb(42, 32, 48);
+    border-width: 1px;
+    border-color: rgb(120, 95, 130);
+    border-radius: 6px;
+}
+
+.hud-button:hover {
+    background-color: rgb(65, 48, 74);
+    border-color: rgb(200, 170, 210);
+}
+
+.hud-button-crimson {
+    background-color: rgb(145, 25, 42);
+    border-color: rgb(210, 60, 80);
+}
+
+.hud-button-crimson:hover {
+    background-color: rgb(180, 35, 55);
+}
+
+.primary-button {
+    width: 240px;
+    height: 50px;
+    color: rgb(155, 25, 45);
+    -unity-font-style: bold;
+    border-radius: 4px;
+}
+
+.riddle-text {
+    font-size: 22px;
+    color: rgb(235, 225, 225);
+    -unity-text-outline-color: rgb(235, 225, 225);
+    margin-top: 24px;
+    margin-bottom: 24px;
+    text-overflow: ellipsis;
+    white-space: pre-wrap;
 }
 
 .full-screen-layer {
@@ -22,149 +231,12 @@ VisualElement {
 
 .modal-card {
     width: 700px;
-    margin-top: 40px;
-    margin-right: 40px;
-    margin-bottom: 40px;
-    margin-left: 40px;
-    padding-top: 40px;
-    padding-right: 40px;
-    padding-bottom: 40px;
-    padding-left: 40px;
+    margin: 40px;
+    padding: 40px;
     background-color: rgba(24, 20, 8, 0.85);
-    border-left-color: rgb(140, 35, 50);
-    border-right-color: rgb(140, 35, 50);
-    border-top-color: rgb(140, 35, 50);
-    border-bottom-color: rgb(140, 35, 50);
-    border-top-width: 2px;
-    border-right-width: 2px;
-    border-bottom-width: 2px;
-    border-left-width: 2px;
-    border-top-left-radius: 8px;
-    border-top-right-radius: 8px;
-    border-bottom-right-radius: 8px;
-    border-bottom-left-radius: 8px;
-}
-
-.riddle-text {
-    font-size: 22px;
-    color: rgb(235, 225, 225);
-    -unity-text-outline-color: rgb(235, 225, 225);
-    margin-top: 24px;
-    margin-bottom: 24px;
-    text-overflow: ellipsis;
-    white-space: pre-wrap;
-}
-
-.primary-button {
-    width: 240px;
-    height: 50px;
-    color: rgb(155, 25, 45);
-    -unity-font-style: bold;
-    border-top-left-radius: 4px;
-    border-top-right-radius: 4px;
-    border-bottom-right-radius: 4px;
-    border-bottom-left-radius: 4px;
-}
-
-.top-bar {
-    width: 100%;
-    height: 72px;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    padding-left: 32px;
-    padding-right: 32px;
-    background-color: rgba(16, 12, 20, 0.92);
-    border-bottom-width: 2px;
-    border-bottom-color: rgb(130, 30, 45);
-}
-
-.hud-day-label {
-    background-color: rgb(235, 65, 85);
-    font-size: 22px;
-    -unity-font-style: bold;
-    letter-spacing: 2px;
-}
-
-.hud-cooler-label {
-    color: rgb(235, 225, 225);
-    font-size: 18px;
-    background-color: rgb(28, 22, 34);
-    padding-top: 8px;
-    padding-right: 20px;
-    border-top-left-radius: 6px;
-    border-top-right-radius: 6px;
-    border-bottom-right-radius: 6px;
-    border-bottom-left-radius: 6px;
-    border-top-width: 1px;
-    border-right-width: 1px;
-    border-bottom-width: 1px;
-    border-left-width: 1px;
-    border-left-color: rgb(75, 55, 80);
-    border-right-color: rgb(75, 55, 80);
-    border-top-color: rgb(75, 55, 80);
-    border-bottom-color: rgb(75, 55, 80);
-}
-
-.top-bar-buttons {
-    flex-direction: row;
-    align-items: center;
-}
-
-.hud-button {
-    height: 42px;
-    padding-left: 18px;
-    padding-right: 18px;
-    margin-left: 12px;
-    font-size: 15px;
-    -unity-font-style: bold;
-    color: rgb(245, 240, 240);
-    background-color: rgb(42, 32, 48);
-    border-left-color: rgb(120, 95, 130);
-    border-right-color: rgb(120, 95, 130);
-    border-top-color: rgb(120, 95, 130);
-    border-bottom-color: rgb(120, 95, 130);
-    border-top-width: 1px;
-    border-right-width: 1px;
-    border-bottom-width: 1px;
-    border-left-width: 1px;
-    border-top-left-radius: 6px;
-    border-top-right-radius: 6px;
-    border-bottom-right-radius: 6px;
-    border-bottom-left-radius: 6px;
-}
-
-.hud-button:hover {
-    background-color: rgb(65, 48, 74);
-    border-left-color: rgb(200, 170, 210);
-    border-right-color: rgb(200, 170, 210);
-    border-top-color: rgb(200, 170, 210);
-    border-bottom-color: rgb(200, 170, 210);
-}
-
-.hud-button-crimson {
-    background-color: rgb(145, 25, 42);
-    border-left-color: rgb(210, 60, 80);
-    border-right-color: rgb(210, 60, 80);
-    border-top-color: rgb(210, 60, 80);
-    border-bottom-color: rgb(210, 60, 80);
-}
-
-.hud-button-crimson:hover {
-    background-color: rgb(180, 35, 55);
-}
-
-.npc-drawer {
-    position: absolute;
-    top: 90px;
-    right: 24px;
-    width: 380px;
-    padding: 20px;
-    background-color: rgba(20, 16, 26, 0.96);
     border-width: 2px;
     border-color: rgb(140, 35, 50);
-    border-radius: 10px;
-    flex-direction: column;
+    border-radius: 8px;
 }
 
 .settings-card {
@@ -175,4 +247,115 @@ VisualElement {
     border-color: rgb(140, 35, 50);
     border-radius: 10px;
     align-items: stretch;
+}
+
+.goals-pane {
+    height: 36%;
+    min-height: 180px;
+}
+
+.target-slot-pane {
+    height: 42%;
+    min-height: 220px;
+}
+
+.progress-tab-row {
+    width: 100%;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding-left: 4px;
+    padding-right: 4px;
+}
+
+.stage-tab {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    min-width: 0;
+    height: 28px;
+    margin-right: 3px;
+    padding: 4px 6px;
+    font-size: 12px;
+    -unity-text-align: middle-center;
+    color: rgb(160, 145, 165);
+    background-color: rgb(28, 20, 32);
+    border-top-width: 1px;
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 0;
+    border-color: rgb(75, 55, 80);
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.stage-tab--active {
+    height: 32px;
+    margin-bottom: -2px;
+    padding-bottom: 6px;
+    color: rgb(255, 245, 245);
+    background-color: rgb(145, 25, 42);
+    border-top-width: 2px;
+    border-left-width: 2px;
+    border-right-width: 2px;
+    border-color: rgb(235, 65, 85);
+    -unity-font-style: bold;
+}
+
+.stage-tab--done {
+    color: rgb(210, 195, 215);
+    background-color: rgb(52, 34, 48);
+}
+
+.overlord-clippy-anchor {
+    position: absolute;
+    right: 16px;
+    bottom: 36px;
+}
+
+.overlord-clippy-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 24px;
+    border-width: 2px;
+    border-color: rgb(235, 65, 85);
+    background-color: rgb(32, 18, 28);
+    color: rgb(255, 240, 240);
+    -unity-font-style: bold;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.overlord-clippy-btn:hover,
+.overlord-clippy-btn:focus {
+    border-color: rgb(245, 195, 65);
+}
+
+.hud-button:hover,
+.hud-button:focus {
+    background-color: rgb(65, 48, 74);
+    border-color: rgb(200, 170, 210);
+}
+
+.district-block {
+    margin-bottom: 8px;
+    padding: 8px;
+    background-color: rgb(22, 18, 28);
+    border-width: 1px;
+    border-color: rgb(85, 65, 95);
+    border-radius: 6px;
+}
+
+.district-block-title {
+    font-size: 14px;
+    color: rgb(245, 240, 240);
+    -unity-font-style: bold;
+    margin-bottom: 4px;
+}
+
+.district-block-status {
+    font-size: 12px;
+    color: rgb(200, 190, 210);
+    white-space: normal;
 }

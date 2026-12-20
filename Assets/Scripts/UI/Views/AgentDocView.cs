@@ -5,45 +5,69 @@ using UnityEngine.UIElements;
 using FMODUnity;
 using VampireService.Core;
 using VampireService.Data;
-using VampireService.Data.Enums;
 
 namespace VampireService.UI
 {
     public class AgentDockView : MonoBehaviour
     {
-        [Header("UI References")]
-        [SerializeField] private UIDocument _hudDocument;
-        [SerializeField] private VisualTreeAsset _agentCardTemplate;
+        public enum StatKind
+        {
+            MaxHp,
+            Attack,
+            Defense
+        }
 
-        [Header("FMOD Audio")]
-        [SerializeField] private EventReference _hoverSound;
-        [SerializeField] private EventReference _selectAgentSound;
-        [SerializeField] private EventReference _upgradeStatSound;
-
-        // Programmer Hooks (Outputs)
-        public event Action<string> OnAgentCardClicked;
-        public event Action<string, StatKind> OnStatUpgradeClicked;
-
-        private readonly DisposableBag _bindings = new DisposableBag();
-
-        private class CardWidgets
+        private sealed class AgentCardWidgets
         {
             public Button CardButton;
             public Label NameLabel;
             public Label NewHireBadge;
             public VisualElement Portrait;
             public Label StatusLabel;
-            public Label HpLabel;
-            public Label AtkLabel;
-            public Label DefLabel;
-            public Button UpgradeHpBtn;
-            public Button UpgradeAtkBtn;
-            public Button UpgradeDefBtn;
+            public Label Stat0Label;
+            public Label Stat1Label;
+            public Label Stat2Label;
+            public Button Upgrade0Btn;
+            public Button Upgrade1Btn;
+            public Button Upgrade2Btn;
         }
 
+        [Header("UI References")]
+        [SerializeField] private UIDocument _hudDocument;
+        [SerializeField] private VisualTreeAsset _agentCardTemplate;
+
+        [Header("Initial Agents")]
+        [SerializeField] private bool _spawnAgentsOnStart = true;
+        [SerializeField] private int _startingDay = 1;
+        [SerializeField] private List<AgentDefinitionSO> _initialAgents = new List<AgentDefinitionSO>();
+
+        [Header("Debug / Fallback Temp Roster")]
+        [SerializeField] private bool _spawnTempAgentsWhenEmpty = true;
+        [SerializeField] private int _tempAgentCount = 6;
+
+        [Header("FMOD Audio")]
+        [SerializeField] private EventReference _hoverSound;
+        [SerializeField] private EventReference _selectAgentSound;
+        [SerializeField] private EventReference _upgradeStatSound;
+
+        public event Action<string> OnAgentCardClicked;
+        public event Action<string, StatKind> OnStatUpgradeClicked;
+
+        private readonly DisposableBag _bindings = new DisposableBag();
+        private readonly Dictionary<string, AgentCardWidgets> _spawnedCards =
+            new Dictionary<string, AgentCardWidgets>();
+        private readonly Dictionary<string, AgentDefinitionSO> _agentsById =
+            new Dictionary<string, AgentDefinitionSO>();
+
         private VisualElement _dockContainer;
-        private readonly Dictionary<string, CardWidgets> _cards = new Dictionary<string, CardWidgets>();
         private string _selectedAgentId;
+        private bool _upgradeModeVisible;
+
+        private static readonly string[] TempNames =
+        {
+            "Carmilla", "Orlok", "Lestat", "Toby",
+            "Vespera", "Marek", "Nyx", "Soren", "Lenore", "Cassian"
+        };
 
         private void Awake()
         {
@@ -53,53 +77,120 @@ namespace VampireService.UI
 
         private void OnEnable()
         {
-            var root = _hudDocument.rootVisualElement;
-            if (root != null)
-            {
-                _dockContainer = root.Q<VisualElement>("AgentDock");
-            }
+            VisualElement root = _hudDocument.rootVisualElement;
+            if (root == null) return;
+
+            _dockContainer = root.Q<VisualElement>("AgentDock");
+        }
+
+        private void Start()
+        {
+            if (!_spawnAgentsOnStart) return;
+
+            int spawned = SpawnAgentsForDay(_startingDay);
+            if (spawned == 0 && _spawnTempAgentsWhenEmpty)
+                SpawnRandomTempAgents();
         }
 
         private void OnDestroy() => _bindings.Dispose();
 
-        // Programmer Hooks (Inputs)
+        public int SpawnAgentsForDay(int dayNumber)
+        {
+            ClearRoster();
+            _agentsById.Clear();
+
+            int count = 0;
+            foreach (AgentDefinitionSO agent in _initialAgents)
+            {
+                if (agent == null || agent.DayAvailable > dayNumber) continue;
+                if (string.IsNullOrEmpty(agent.AgentId)) continue;
+
+                _agentsById[agent.AgentId] = agent;
+                AddAgentCard(
+                    agent.AgentId,
+                    agent.AgentName,
+                    agent.Portrait,
+                    agent.IsNewHire,
+                    agent.Stats
+                );
+                UpdateAgentStatus(agent.AgentId, "READY", isAvailable: true);
+                count++;
+            }
+
+            return count;
+        }
+
+        public bool TryGetAgent(string agentId, out AgentDefinitionSO agent)
+        {
+            return _agentsById.TryGetValue(agentId, out agent);
+        }
+
         public void ClearRoster()
         {
             _dockContainer?.Clear();
-            _cards.Clear();
+            _spawnedCards.Clear();
             _selectedAgentId = null;
         }
 
-        public void AddAgentCard(string agentId, string agentName, Sprite portrait, bool isNewHire, CombatStats stats)
+        public void AddAgentCard(
+            string agentId,
+            string agentName,
+            Sprite portrait,
+            bool isNewHire,
+            CombatStats stats
+        )
         {
-            if (_dockContainer == null || _agentCardTemplate == null) return;
+            if (_dockContainer == null || _agentCardTemplate == null || string.IsNullOrEmpty(agentId))
+                return;
 
             TemplateContainer instance = _agentCardTemplate.Instantiate();
-            var widgets = new CardWidgets
+            Button cardButton = instance.Q<Button>("AgentCardRoot");
+            if (cardButton == null) return;
+
+            var widgets = new AgentCardWidgets
             {
-                CardButton = instance.Q<Button>("AgentCardRoot"),
+                CardButton = cardButton,
                 NameLabel = instance.Q<Label>("Lbl_AgentName"),
                 NewHireBadge = instance.Q<Label>("Lbl_NewHireTag"),
                 Portrait = instance.Q<VisualElement>("Img_AgentPortrait"),
                 StatusLabel = instance.Q<Label>("Lbl_AgentStatus"),
-                HpLabel = instance.Q<Label>("Lbl_Stat0"),
-                AtkLabel = instance.Q<Label>("Lbl_Stat1"),
-                DefLabel = instance.Q<Label>("Lbl_Stat2"),
-                UpgradeHpBtn = instance.Q<Button>("Btn_UpgradeStat0"),
-                UpgradeAtkBtn = instance.Q<Button>("Btn_UpgradeStat1"),
-                UpgradeDefBtn = instance.Q<Button>("Btn_UpgradeStat2")
+                Stat0Label = instance.Q<Label>("Lbl_Stat0"),
+                Stat1Label = instance.Q<Label>("Lbl_Stat1"),
+                Stat2Label = instance.Q<Label>("Lbl_Stat2"),
+                Upgrade0Btn = instance.Q<Button>("Btn_UpgradeStat0"),
+                Upgrade1Btn = instance.Q<Button>("Btn_UpgradeStat1"),
+                Upgrade2Btn = instance.Q<Button>("Btn_UpgradeStat2")
             };
 
-            widgets.NameLabel.text = agentName;
-            widgets.NewHireBadge.style.display = isNewHire ? DisplayStyle.Flex : DisplayStyle.None;
+            if (widgets.NameLabel != null)
+                widgets.NameLabel.text = agentName;
 
-            if (portrait != null)
-                widgets.Portrait.style.backgroundImage = new StyleBackground(portrait);
+            if (widgets.NewHireBadge != null)
+                widgets.NewHireBadge.style.display = isNewHire ? DisplayStyle.Flex : DisplayStyle.None;
 
-            ApplyStatsToLabels(widgets, stats);
-            SetUpgradeButtonsVisible(widgets, false);
+            if (widgets.Portrait != null)
+            {
+                widgets.Portrait.style.backgroundImage = portrait != null
+                    ? new StyleBackground(portrait)
+                    : StyleKeyword.None;
+            }
 
-            widgets.CardButton.RegisterCallback<PointerEnterEvent>(_ => RuntimeManager.PlayOneShot(_hoverSound));
+            ApplyStats(widgets, stats);
+            ApplyUpgradeButtonVisibility(widgets, _upgradeModeVisible);
+
+            widgets.CardButton.focusable = true;
+            widgets.CardButton.RegisterCallback<PointerEnterEvent>(_ =>
+            {
+                if (widgets.CardButton.enabledInHierarchy)
+                    RuntimeManager.PlayOneShot(_hoverSound);
+            });
+            widgets.CardButton.RegisterCallback<FocusInEvent>(_ =>
+            {
+                if (widgets.CardButton.enabledInHierarchy)
+                    RuntimeManager.PlayOneShot(_hoverSound);
+
+                _dockContainer?.GetFirstAncestorOfType<ScrollView>()?.ScrollTo(widgets.CardButton);
+            });
             widgets.CardButton.RegisterCallback<ClickEvent>(_ =>
             {
                 RuntimeManager.PlayOneShot(_selectAgentSound);
@@ -107,17 +198,61 @@ namespace VampireService.UI
                 OnAgentCardClicked?.Invoke(agentId);
             });
 
-            BindUpgradeButton(widgets.UpgradeHpBtn, agentId, StatKind.MaxHp);
-            BindUpgradeButton(widgets.UpgradeAtkBtn, agentId, StatKind.Attack);
-            BindUpgradeButton(widgets.UpgradeDefBtn, agentId, StatKind.Defense);
+            BindUpgradeButton(widgets.Upgrade0Btn, agentId, StatKind.MaxHp);
+            BindUpgradeButton(widgets.Upgrade1Btn, agentId, StatKind.Attack);
+            BindUpgradeButton(widgets.Upgrade2Btn, agentId, StatKind.Defense);
 
             _dockContainer.Add(instance);
-            _cards[agentId] = widgets;
+            _spawnedCards[agentId] = widgets;
         }
+
+        public void UpdateAgentStats(string agentId, CombatStats stats)
+        {
+            if (!_spawnedCards.TryGetValue(agentId, out AgentCardWidgets widgets))
+                return;
+
+            ApplyStats(widgets, stats);
+        }
+
+        public void UpdateAgentStatus(string agentId, string statusText, bool isAvailable)
+        {
+            if (!_spawnedCards.TryGetValue(agentId, out AgentCardWidgets widgets))
+                return;
+
+            if (widgets.StatusLabel != null)
+                widgets.StatusLabel.text = statusText;
+
+            widgets.CardButton.SetEnabled(isAvailable);
+        }
+
+        public void SetSelectedAgent(string agentId)
+        {
+            _selectedAgentId = agentId;
+            foreach (var kvp in _spawnedCards)
+            {
+                kvp.Value.CardButton.EnableInClassList("agent-card--selected", kvp.Key == _selectedAgentId);
+            }
+        }
+
+        public void SetUpgradeButtonsVisible(bool visible)
+        {
+            _upgradeModeVisible = visible;
+            foreach (var kvp in _spawnedCards)
+            {
+                ApplyUpgradeButtonVisibility(kvp.Value, visible);
+            }
+        }
+
+        public void Unbind() => _bindings.Clear();
 
         private void BindUpgradeButton(Button btn, string agentId, StatKind statKind)
         {
             if (btn == null) return;
+
+            btn.focusable = true;
+            btn.RegisterCallback<PointerEnterEvent>(_ => RuntimeManager.PlayOneShot(_hoverSound));
+            btn.RegisterCallback<FocusInEvent>(_ => RuntimeManager.PlayOneShot(_hoverSound));
+            btn.RegisterCallback<NavigationSubmitEvent>(evt => evt.StopPropagation());
             btn.RegisterCallback<ClickEvent>(evt =>
             {
                 evt.StopPropagation();
@@ -126,76 +261,45 @@ namespace VampireService.UI
             });
         }
 
-        public void SetSelectedAgent(string agentId)
+        private static void ApplyStats(AgentCardWidgets widgets, CombatStats stats)
         {
-            if (!string.IsNullOrEmpty(_selectedAgentId) && _cards.TryGetValue(_selectedAgentId, out var prev))
-                prev.CardButton.RemoveFromClassList("agent-card--selected");
-
-            _selectedAgentId = agentId;
-
-            if (!string.IsNullOrEmpty(_selectedAgentId) && _cards.TryGetValue(_selectedAgentId, out var current))
-                current.CardButton.AddToClassList("agent-card--selected");
+            if (widgets.Stat0Label != null) widgets.Stat0Label.text = $"HP: {stats.MaxHp}";
+            if (widgets.Stat1Label != null) widgets.Stat1Label.text = $"ATK: {stats.Attack}";
+            if (widgets.Stat2Label != null) widgets.Stat2Label.text = $"DEF: {stats.Defense}";
         }
 
-        public void UpdateAgentPortrait(string agentId, Sprite portrait)
+
+        private static void ApplyUpgradeButtonVisibility(AgentCardWidgets widgets, bool visible)
         {
-            if (_cards.TryGetValue(agentId, out var widgets) && portrait != null)
-                widgets.Portrait.style.backgroundImage = new StyleBackground(portrait);
+            DisplayStyle mode = visible ? DisplayStyle.Flex : DisplayStyle.None;
+            if (widgets.Upgrade0Btn != null) widgets.Upgrade0Btn.style.display = mode;
+            if (widgets.Upgrade1Btn != null) widgets.Upgrade1Btn.style.display = mode;
+            if (widgets.Upgrade2Btn != null) widgets.Upgrade2Btn.style.display = mode;
         }
 
-        public void UpdateAgentStatus(string agentId, string statusText, bool isAvailable)
-        {
-            if (!_cards.TryGetValue(agentId, out var widgets)) return;
-
-            widgets.StatusLabel.text = statusText;
-            widgets.StatusLabel.style.color = isAvailable
-                ? new StyleColor(new Color(0.43f, 0.84f, 0.55f))
-                : new StyleColor(new Color(0.90f, 0.40f, 0.40f));
-
-            widgets.CardButton.SetEnabled(isAvailable);
-        }
-
-        public void UpdateAgentStats(string agentId, CombatStats stats)
-        {
-            if (_cards.TryGetValue(agentId, out var widgets))
-                ApplyStatsToLabels(widgets, stats);
-        }
-
-        public void SetUpgradeMode(bool showUpgradeButtons)
-        {
-            foreach (var widgets in _cards.Values)
-                SetUpgradeButtonsVisible(widgets, showUpgradeButtons);
-        }
-
-        public void Unbind() => _bindings.Clear();
-
-        private void ApplyStatsToLabels(CardWidgets widgets, CombatStats stats)
-        {
-            widgets.HpLabel.text = $"HP: {stats.Get(StatKind.MaxHp)}";
-            widgets.AtkLabel.text = $"ATK: {stats.Get(StatKind.Attack)}";
-            widgets.DefLabel.text = $"DEF: {stats.Get(StatKind.Defense)}";
-        }
-
-        private void SetUpgradeButtonsVisible(CardWidgets widgets, bool visible)
-        {
-            DisplayStyle display = visible ? DisplayStyle.Flex : DisplayStyle.None;
-            widgets.UpgradeHpBtn.style.display = display;
-            widgets.UpgradeAtkBtn.style.display = display;
-            widgets.UpgradeDefBtn.style.display = display;
-        }
-
-        [ContextMenu("Test Spawn 4 Agents")]
-        private void TestSpawnAgents()
+        [ContextMenu("Test Spawn Random Agents")]
+        private void SpawnRandomTempAgents()
         {
             ClearRoster();
-            AddAgentCard("agent_1", "Carmilla", null, false, new CombatStats(12, 6, 4));
-            AddAgentCard("agent_2", "Orlok", null, false, new CombatStats(18, 9, 7));
-            AddAgentCard("agent_3", "Lestat", null, false, new CombatStats(10, 8, 3));
-            AddAgentCard("agent_4", "Toby", null, true, new CombatStats(8, 3, 2));
-            UpdateAgentStatus("agent_1", "READY", true);
-            UpdateAgentStatus("agent_2", "ON MISSION", false);
-            UpdateAgentStatus("agent_3", "READY", true);
-            UpdateAgentStatus("agent_4", "READY", true);
+
+            int count = Mathf.Max(1, _tempAgentCount);
+            for (int i = 0; i < count; i++)
+            {
+                string id = $"temp_agent_{i + 1}";
+                string baseName = TempNames[UnityEngine.Random.Range(0, TempNames.Length)];
+                string displayName = $"{baseName} #{i + 1}";
+                bool isNewHire = UnityEngine.Random.value < 0.3f;
+                bool isAvailable = i == 0 || UnityEngine.Random.value > 0.25f;
+
+                var stats = new CombatStats(
+                    UnityEngine.Random.Range(8, 21),
+                    UnityEngine.Random.Range(3, 11),
+                    UnityEngine.Random.Range(2, 9)
+                );
+
+                AddAgentCard(id, displayName, null, isNewHire, stats);
+                UpdateAgentStatus(id, isAvailable ? "READY" : "ON MISSION", isAvailable);
+            }
         }
     }
 }
