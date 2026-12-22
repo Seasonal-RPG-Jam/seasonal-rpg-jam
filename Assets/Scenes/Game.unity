@@ -418,7 +418,7 @@ MonoBehaviour:
   _hudDocument: {fileID: 558247548}
   _mapPinTemplate: {fileID: 9197481963319205126, guid: 5282852b4aecd304cb480c68932f564e, type: 3}
   _settingsView: {fileID: 558247554}
-  _spawnTargetsOnStart: 1
+  _spawnTargetsOnStart: 0
   _startingDay: 1
   _totalDays: 3
   _initialTargets:
@@ -465,10 +465,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: VampireService.Runtime::VampireService.UI.AgentDockView
   _hudDocument: {fileID: 558247548}
   _agentCardTemplate: {fileID: 9197481963319205126, guid: abf2ae0723f027540a724f04fff5ebd1, type: 3}
-  _spawnAgentsOnStart: 1
+  _spawnAgentsOnStart: 0
   _startingDay: 1
   _initialAgents: []
-  _spawnTempAgentsWhenEmpty: 1
+  _spawnTempAgentsWhenEmpty: 0
   _tempAgentCount: 6
   _hoverSound:
     Guid:
