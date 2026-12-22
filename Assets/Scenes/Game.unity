@@ -465,6 +465,8 @@ MonoBehaviour:
   _pinSelectRadius: 36
   _wheelPanSpeed: 48
   _shoulderPanStep: 160
+  _minTargetsPerDay: 10
+  _maxTargetsPerDay: 15
 --- !u!114 &558247551
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -803,7 +805,7 @@ MonoBehaviour:
   _npcCardView: {fileID: 558247553}
   _bossView: {fileID: 558247552}
   _tutorialDirector: {fileID: 558247565}
-  _startAtOnboarding: 0
+  _startAtOnboarding: 1
   _overlordPortrait: {fileID: -5546892641813205093, guid: 48b92399d84b36c4daebbe1084d50ffa, type: 3}
   _dailyQuotas:
   - RequiredTargets:

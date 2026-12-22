@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{d51eb4d7-57ab-48d6-8ed2-afbdfe6dba13}">
+		<property name="assetPath">
+			<value>AMBRoom_Roomtone Office Computers_PSE_BR-C_ftC7i.wav</value>
+		</property>
+		<property name="isStreaming">
+			<value>true</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>81.230000000000004</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{a3848a63-7d15-40ba-a33f-b8d8f3fb4473}</destination>
+		</relationship>
+	</object>
+</objects>
