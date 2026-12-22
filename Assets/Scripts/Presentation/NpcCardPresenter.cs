@@ -1,6 +1,8 @@
+using System;
 using System.Linq;
 using UnityEngine;
 using VampireService.Core;
+using VampireService.Data.Enums;
 using VampireService.Model;
 using VampireService.Systems.Combat;
 using VampireService.Systems.Dispatch;
@@ -129,6 +131,22 @@ namespace VampireService.Presentation
         private void HandleClosed()
         {
             shownNpc = null;
+
+            if (inspector != null)
+                inspector.ShowDistrictOverview();
+        }
+
+        private void RefreshDistrictCounts()
+        {
+            var day = bootstrap.Flow.CurrentDay;
+            if (inspector == null || day == null)
+                return;
+
+            foreach (District district in Enum.GetValues(typeof(District)))
+            {
+                int count = day.AvailableNpcs.Count(n => n.Archetype.District == district);
+                inspector.SetDistrictSummary(district, $"Targets active: {count}");
+            }
         }
 
         private void HandleDayStarted(DayState day)

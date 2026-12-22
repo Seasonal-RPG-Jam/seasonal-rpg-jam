@@ -38,6 +38,6 @@ jobs:
 
       - uses: remarkablegames/setup-butler@v1
 
-      - run: butler push build/WebGL/WebGL bzlongid/seasonal-rpg-jam:html5 --userversion ${{ steps.build.outputs.buildVersion }}
+      - run: butler push build/WebGL/WebGL bzlongid/doorgash:html5 --userversion ${{ steps.build.outputs.buildVersion }}
         env:
           BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
