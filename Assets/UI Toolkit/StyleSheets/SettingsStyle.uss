@@ -1,0 +1,82 @@
+:root {
+}
+
+.settings-section {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.settings-section .unity-base-field {
+    margin-bottom: 16px;
+    min-height: 36px;
+    align-items: center;
+}
+
+.settings-section .unity-base-field__label {
+    color: rgb(235, 225, 225);
+    font-size: 20px;
+    min-width: 220px;
+}
+
+.settings-button-row {
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 16px;
+}
+
+.settings-title {
+    color: rgb(235, 65, 85);
+    font-size: 36px;
+    -unity-font-style: bold;
+    letter-spacing: 4px;
+    -unity-text-align: middle-center;
+    margin-bottom: 28px;
+}
+
+.settings-section .unity-slider__tracker {
+    height: 8px;
+    background-color: rgb(45, 36, 54);
+    border-radius: 4px;
+}
+
+.settings-section .unity-slider__dragger {
+    width: 20px;
+    height: 20px;
+    margin-top: -6px;
+    background-color: rgb(210, 50, 70);
+    border-radius: 10px;
+}
+
+.settings-section .unity-toggle__checkmark {
+    width: 24px;
+    height: 24px;
+}
+
+.settings-section .unity-base-popup-field__text {
+    font-size: 18px;
+}
+
+.settings-button-row {
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 16px;
+}
+
+.settings-btn {
+    width: 220px;
+    height: 52px;
+    margin-left: 10px;
+    margin-right: 10px;
+    font-size: 18px;
+    -unity-font-style: bold;
+    color: white;
+    background-color: rgb(155, 25, 45);
+    border-radius: 6px;
+}
+
+.settings-btn:hover {
+    background-color: rgb(185, 35, 58);
+}
+
+.header {
+}

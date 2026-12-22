@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{21a02072-6416-4ff8-b2df-8ccff5c447c9}">
+		<property name="assetPath">
+			<value>Transition1_140bpm_3-4.wav</value>
+		</property>
+		<property name="isStreaming">
+			<value>true</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>15.428583333333334</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{a3848a63-7d15-40ba-a33f-b8d8f3fb4473}</destination>
+		</relationship>
+	</object>
+</objects>

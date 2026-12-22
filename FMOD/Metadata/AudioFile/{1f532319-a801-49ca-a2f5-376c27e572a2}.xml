@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{1f532319-a801-49ca-a2f5-376c27e572a2}">
+		<property name="assetPath">
+			<value>characterbliplp-001.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>0.51732426303854873</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{a3848a63-7d15-40ba-a33f-b8d8f3fb4473}</destination>
+		</relationship>
+	</object>
+</objects>

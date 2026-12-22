@@ -1,0 +1,11 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/StyleSheets/LayeredPortrait.uss?fileID=7433441132597879392&amp;guid=e0d733c806e119e40b973fa56f2a0d51&amp;type=3#LayeredPortrait"/>
+    <ui:VisualElement name="PortraitRoot" picking-mode="Ignore" style="flex-grow: 1;">
+        <ui:VisualElement name="Layer_Body" picking-mode="Ignore" class="portrait-layer" style="flex-grow: 1;"/>
+        <ui:VisualElement name="Layer_Cloths" picking-mode="Ignore" class="portrait-layer" style="flex-grow: 1;"/>
+        <ui:VisualElement name="Layer_Eyes" picking-mode="Ignore" class="portrait-layer" style="flex-grow: 1;"/>
+        <ui:VisualElement name="Layer_Nose" picking-mode="Ignore" class="portrait-layer" style="flex-grow: 1;"/>
+        <ui:VisualElement name="Layer_Details" picking-mode="Ignore" class="portrait-layer" style="flex-grow: 1;"/>
+        <ui:VisualElement name="Layer_Hair" picking-mode="Ignore" class="portrait-layer" style="flex-grow: 1;"/>
+    </ui:VisualElement>
+</ui:UXML>

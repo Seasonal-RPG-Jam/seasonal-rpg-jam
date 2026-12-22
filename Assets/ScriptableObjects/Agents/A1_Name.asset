@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7988661014fdb614caf7d3477e0c2550, type: 3}
+  m_Name: A1_Name
+  m_EditorClassIdentifier: VampireService.Runtime::VampireService.Data.AgentDefinitionSO
+  AgentId: 
+  AgentName: 
+  Specialty: 0
+  IsNewHire: 0
+  Portrait: {fileID: 0}
+  DayAvailable: 1
+  Stats:
+    maxHp: 12
+    attack: 6
+    defense: 4

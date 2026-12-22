@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/StyleSheets/LoadingScreenStyle.uss?fileID=7433441132597879392&amp;guid=16d52e83a572c4549ba1547c2ca4d542&amp;type=3#LoadingScreenStyle"/>
+    <ui:VisualElement name="LoadingRoot" class="loading-root" style="height: 1080px; bottom: 0; right: 0; left: 0; top: 0;">
+        <ui:VisualElement name="BackgroundArt" class="loading-bg" style="background-color: rgb(114, 0, 0); align-self: auto; align-items: auto; align-content: auto; width: 100%; height: 100%;"/>
+        <ui:VisualElement name="ContentContainer" class="loading-content loading-container">
+            <ui:Label text="LOADING..." name="LoadingTitle" class="loading-title header" style="font-size: 36px;"/>
+            <ui:ProgressBar name="LoadingBar" title="" class="loading-bar"/>
+            <ui:Label text="Tip: Avoid sunlight." name="TipLabel" class="loading-tip" style="font-size: 20px;"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

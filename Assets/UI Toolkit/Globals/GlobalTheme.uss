@@ -1,0 +1,26 @@
+:root {
+    /* Define CSS variables so you can swap fonts easily later */
+    --font-header: url("project://database/Assets/UI Toolkit/Fonts/HeaderFont_SDF.asset");
+    --font-body: url("project://database/Assets/UI Toolkit/Fonts/BodyFont_SDF.asset");
+
+    /* Apply the body font globally to everything by default */
+    -unity-font-definition: var(--font-body);
+}
+
+/* Force built-in interactive controls to inherit your body font */
+Label, Button, Toggle, TextField, DropdownField, RadioButton {
+    -unity-font-definition: var(--font-body);
+}
+
+/* Reusable class for any title, modal header, or banner text */
+.header {
+    -unity-font-definition: var(--font-header);
+    font-size: 32px;
+    -unity-font-style: bold;
+}
+
+/* Optional sub-header variant */
+.subheader {
+    -unity-font-definition: var(--font-header);
+    font-size: 22px;
+}

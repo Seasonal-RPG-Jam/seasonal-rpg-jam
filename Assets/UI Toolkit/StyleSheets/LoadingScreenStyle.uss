@@ -1,0 +1,69 @@
+.loading-root {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: rgb(12, 10, 14);
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.4s;
+    transition-timing-function: ease-in-out;
+}
+
+.loading-root.visible {
+    opacity: 1;
+}
+
+.loading-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: rgb(12, 10, 14);
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.loading-title {
+    color: rgb(235, 225, 225);
+    font-size: 28px;
+    -unity-font-style: bold;
+    letter-spacing: 4px;
+    margin-bottom: 16px;
+}
+
+.loading-bar {
+    width: 100%;
+    max-width: 80%;
+    height: 36px;
+    max-height: none;
+}
+
+.loading-bar .unity-progress-bar__background {
+    background-color: rgb(30, 24, 32);
+    border-color: rgb(90, 25, 35);
+    border-width: 2px;
+    border-radius: 4px;
+}
+
+.loading-bar .unity-progress-bar__progress {
+    background-color: rgb(165, 20, 40);
+    border-radius: 2px;
+    margin: 2px;
+}
+
+.loading-bar .unity-progress-bar__title {
+    color: rgb(255, 255, 255);
+    font-size: 14px;
+    -unity-font-style: bold;
+}
+
+.loading-bar .unity-progress-bar__container {
+    height: 100%;
+    max-height: none;
+    min-height: 0;
+}
+
+.header {
+}

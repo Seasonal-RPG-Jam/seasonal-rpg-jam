@@ -1,0 +1,81 @@
+<ui:UXML xmlns:xsi="http://w3.org" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Template name="BossNpcModal" src="project://database/Assets/UI%20Toolkit/Gameplay/Templates/BossNpcModal.uxml?fileID=9197481963319205126&amp;guid=54da777d2c3893c4aaa95a564a825076&amp;type=3#BossNpcModal"/>
+    <ui:Template name="DialogueOverlay" src="project://database/Assets/UI%20Toolkit/Gameplay/Screens/DialogueOverlay.uxml?fileID=9197481963319205126&amp;guid=33842cde674c4a54383bcd442ea5f6c8&amp;type=3#DialogueOverlay"/>
+    <ui:Template name="NpcCardPanel" src="project://database/Assets/UI%20Toolkit/Gameplay/Templates/NpcCardPanel.uxml?fileID=9197481963319205126&amp;guid=23600bdc8049dd44bb2d85f8b0fbce75&amp;type=3#NpcCardPanel"/>
+    <ui:Template name="RiddleCard" src="project://database/Assets/UI%20Toolkit/Gameplay/Templates/RiddleCard.uxml?fileID=9197481963319205126&amp;guid=4921864fee34ede44997bb89f2f423ab&amp;type=3#RiddleCard"/>
+    <ui:Template name="SettingsModal" src="project://database/Assets/UI%20Toolkit/Gameplay/Screens/SettingsModal.uxml?fileID=9197481963319205126&amp;guid=63892108ccc63904281c6fb141c03001&amp;type=3#SettingsModal"/>
+    <Style src="project://database/Assets/UI%20Toolkit/StyleSheets/GameHUDStyle.uss?fileID=7433441132597879392&amp;guid=75540775451a6114b8428f1c2ce1cdf6&amp;type=3#GameHUDStyle"/>
+    <ui:VisualElement name="DesktopShell" class="desktop-shell" style="background-color: rgb(19, 3, 6);">
+        <ui:VisualElement name="TopBar" class="top-bar">
+            <ui:VisualElement name="TitleBarRow" class="top-bar-row title-bar-row">
+                <ui:Label text="VAMPIRE DISPATCHER" name="Lbl_GameTitle" picking-mode="Ignore" class="hud-day-label"/>
+                <ui:VisualElement name="TopBarButtons" class="top-bar-buttons" style="right: auto; justify-content: flex-end;">
+                    <ui:Button text="≡" name="Btn_OpenSettings" focusable="true" class="hud-button"/>
+                    <ui:Button text="X" name="Btn_QuitGame" focusable="true" class="hud-button hud-button-crimson"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="ProgressTabRow" picking-mode="Ignore" class="top-bar-row progress-tab-row">
+                <ui:Label text="ONBOARDING" name="Tab_Stage0" picking-mode="Ignore" class="stage-tab stage-tab--active"/>
+                <ui:Label text="DAY 1" name="Tab_Stage1" picking-mode="Ignore" class="stage-tab"/>
+                <ui:Label text="PERF EVAL" name="Tab_Stage2" picking-mode="Ignore" class="stage-tab"/>
+                <ui:Label text="DAY 2" name="Tab_Stage3" picking-mode="Ignore" class="stage-tab"/>
+                <ui:Label text="PERF EVAL" name="Tab_Stage4" picking-mode="Ignore" class="stage-tab"/>
+                <ui:Label text="DAY 3" name="Tab_Stage5" picking-mode="Ignore" class="stage-tab"/>
+                <ui:Label text="PERF EVAL" name="Tab_Stage6" picking-mode="Ignore" class="stage-tab"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="WorkspaceRow" class="workspace-row">
+            <ui:VisualElement name="LeftColumn" class="side-column">
+                <ui:VisualElement name="GoalsPane" class="pane window-frame goals-pane">
+                    <ui:ScrollView name="GoalsScroll" mode="Vertical" class="pane-scroll">
+                        <ui:Instance template="RiddleCard" name="RiddleCardInstance"/>
+                    </ui:ScrollView>
+                </ui:VisualElement>
+                <ui:VisualElement name="AgentsPane" class="pane pane-fill window-frame">
+                    <ui:ScrollView name="AgentsScroll" mode="Vertical" class="pane-scroll">
+                        <ui:VisualElement name="AgentDock" picking-mode="Ignore" class="agent-dock-vertical"/>
+                    </ui:ScrollView>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="CenterColumn" class="center-column">
+                <ui:VisualElement name="MapLayer" class="pane-fill window-frame">
+                    <ui:ScrollView name="MapScroll" mode="VerticalAndHorizontal" class="pane-scroll">
+                        <ui:VisualElement name="img_CityMap" focusable="true" class="city-map" style="background-image: url(&quot;project://database/Assets/Art/Environment/Seasonal%20RPG_map.png?fileID=2800000&amp;guid=a7d19ce325a57e9428261a7606cc01c3&amp;type=3#Seasonal RPG_map&quot;);">
+                            <ui:VisualElement name="Container_MapPins" picking-mode="Ignore" class="full-screen-layer"/>
+                            <ui:VisualElement name="MapCrosshairLayer" picking-mode="Ignore" class="full-screen-layer">
+                                <ui:VisualElement name="CrosshairLineX" picking-mode="Ignore" class="crosshair-line-x"/>
+                                <ui:VisualElement name="CrosshairLineY" picking-mode="Ignore" class="crosshair-line-y"/>
+                                <ui:VisualElement name="CrosshairBox" picking-mode="Ignore" class="crosshair-box"/>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:ScrollView>
+                </ui:VisualElement>
+                <ui:VisualElement name="MapCoordsBar" class="coords-bar">
+                    <ui:Label text="X: 0.00" name="Lbl_Coord_X"/>
+                    <ui:Label text="Y: 0.00" name="Lbl_Coord_Y"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="RightColumn" class="side-column">
+                <ui:VisualElement name="InspectorPane" class="pane-fill window-frame">
+                    <ui:ScrollView name="InspectorScroll" mode="Vertical" class="pane-scroll">
+                        <ui:VisualElement name="DistrictInfoContent" class="pane"/>
+                        <ui:VisualElement name="SelectionInfoContent" class="pane" style="display: none;">
+                            <ui:Instance template="NpcCardPanel" name="NpcCardPanel" picking-mode="Ignore"/>
+                        </ui:VisualElement>
+                    </ui:ScrollView>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="BottomBar" class="bottom-bar">
+            <ui:Label text="Label" name="Lbl_BottomHint" picking-mode="Ignore" class="bottom-hint-label"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="OverlordAssistantAnchor" picking-mode="Ignore" class="overlord-clippy-anchor">
+            <ui:Button text="!" name="Btn_ConsultBoss" focusable="true" class="overlord-clippy-btn"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="ModalLayer" picking-mode="Ignore" enabled="true" class="full-screen-layer">
+        <ui:Instance template="BossNpcModal" name="BossNpcModal" picking-mode="Ignore" class="modal-backdrop" style="display: none;"/>
+        <ui:Instance template="DialogueOverlay" name="DialogueOverlay" class="full-screen-layer" style="top: 92px; display: none;"/>
+        <ui:Instance template="SettingsModal" picking-mode="Ignore" name="SettingsModalInstance" class="full-screen-layer" style="top: 80px; left: 10%; right: 10%; display: none;"/>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,13 @@
+<ui:UXML xmlns:xsi="http://w3.org" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/StyleSheets/RiddleCardStyle.uss?fileID=7433441132597879392&amp;guid=1fa3565817976a04fb6cd129e6f47f93&amp;type=3#RiddleCardStyle"/>
+    <ui:VisualElement name="RiddleCard" picking-mode="Ignore" class="riddle-card">
+        <ui:VisualElement name="RiddleNavRow" picking-mode="Ignore" style="flex-direction: row; align-items: center; justify-content: space-between;">
+            <ui:Button text="&lt;" name="Btn_PrevRiddle" focusable="true" class="riddle-nav-btn"/>
+            <ui:Label text="Label" name="Lbl_RiddleNumber" picking-mode="Ignore" class="riddle-number"/>
+            <ui:Button text="&gt;" name="Btn_NextRiddle" focusable="true" class="riddle-nav-btn"/>
+        </ui:VisualElement>
+        <ui:Label text="Label" name="Lbl_RiddleBody" picking-mode="Ignore" class="riddle-body"/>
+        <ui:Label text="Label" name="Lbl_SpeakerName" picking-mode="Ignore" class="overlord-only"/>
+        <ui:VisualElement name="PortraitContainer" picking-mode="Ignore" class="overlord-only"/>
+    </ui:VisualElement>
+</ui:UXML>

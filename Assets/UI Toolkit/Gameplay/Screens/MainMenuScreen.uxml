@@ -1,0 +1,14 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Template name="SettingsModal" src="project://database/Assets/UI%20Toolkit/Gameplay/Screens/SettingsModal.uxml?fileID=9197481963319205126&amp;guid=63892108ccc63904281c6fb141c03001&amp;type=3#SettingsModal"/>
+    <Style src="project://database/Assets/UI%20Toolkit/StyleSheets/MainMenuStyle.uss?fileID=7433441132597879392&amp;guid=59e8cca6809e746438d7a02a055df3f4&amp;type=3#MainMenuStyle"/>
+    <Style src="project://database/Assets/UI%20Toolkit/StyleSheets/GameHUDStyle.uss?fileID=7433441132597879392&amp;guid=75540775451a6114b8428f1c2ce1cdf6&amp;type=3#GameHUDStyle"/>
+    <ui:VisualElement name="Container" style="flex-grow: 1; background-color: rgb(0, 0, 0); align-content: auto; align-items: stretch; justify-content: flex-start; flex-shrink: 1;">
+        <ui:Label text="Vampire Service" name="Header" class="header" style="align-self: center; font-size: 80px; top: auto;"/>
+        <ui:VisualElement name="MenuButtonsContainer" class="header" style="flex-grow: 1; align-self: auto; justify-content: center; flex-direction: column; align-items: auto;">
+            <ui:Button text="Start" name="Btn_Start" class="button" style="color: rgb(0, 0, 0); font-size: 36px;"/>
+            <ui:Button text="Settings" name="Btn_Settings" class="button" style="font-size: 36px; color: rgb(0, 0, 0);"/>
+            <ui:Button text="Quit" name="Btn_Quit" class="button" style="font-size: 36px; color: rgb(0, 0, 0);"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:Instance template="SettingsModal" name="SettingsModalInstance" picking-mode="Ignore" class="full-screen-layer" style="display: flex; top: 80px; left: 10%; right: 10%;"/>
+</ui:UXML>

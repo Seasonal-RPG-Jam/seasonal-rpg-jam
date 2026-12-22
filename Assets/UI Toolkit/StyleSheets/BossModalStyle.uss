@@ -1,0 +1,65 @@
+.boss-portrait {
+    width: 180px;
+    height: 180px;
+    background-color: rgb(36, 28, 44);
+    border-width: 2px;
+    border-color: rgb(180, 45, 65);
+    border-radius: 90px;
+    margin-bottom: 16px;
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.boss-title {
+    color: rgb(235, 65, 85);
+    font-size: 26px;
+    -unity-font-style: bold;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.boss-subtext {
+    color: rgb(245, 195, 75);
+    font-size: 16px;
+    -unity-font-style: bold;
+    margin-bottom: 24px;
+    -unity-text-align: middle-center;
+}
+
+.primary-button {
+    width: 240px;
+    height: 50px;
+    color: rgb(155, 25, 45);
+    -unity-font-style: bold;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+    border-bottom-left-radius: 4px;
+}
+
+.modal-card {
+    width: 700px;
+    margin-top: 40px;
+    margin-right: 40px;
+    margin-bottom: 40px;
+    margin-left: 40px;
+    padding-top: 40px;
+    padding-right: 40px;
+    padding-bottom: 40px;
+    padding-left: 40px;
+    background-color: rgba(24, 20, 8, 0.85);
+    border-left-color: rgb(140, 35, 50);
+    border-right-color: rgb(140, 35, 50);
+    border-top-color: rgb(140, 35, 50);
+    border-bottom-color: rgb(140, 35, 50);
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+    border-bottom-left-radius: 8px;
+}
+
+.header {
+}

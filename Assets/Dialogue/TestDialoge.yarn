@@ -1,0 +1,11 @@
+﻿title: Test_VampireService
+---
+Tutorial: Welcome to the night shift! Let's make sure this radio actually works. #emotion:Happy
+Player: Loud and clear. Where's the Boss? #emotion:Neutral
+Overlord: RIGHT HERE, MORTAL! #emotion:Angry
+Overlord: Tonight, bring me three pints from smooth-talking vixens, and five from minds wired to machines. #emotion:Neutral
+-> Understood, Overlord!
+    Overlord: Good. Do not make me wait. #emotion:Happy
+-> Can you repeat that without the riddles?
+    Overlord: NEVER! Where is the flair in plain English?! #emotion:Sad
+===

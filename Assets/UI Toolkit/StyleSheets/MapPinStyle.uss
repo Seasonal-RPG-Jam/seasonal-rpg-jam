@@ -1,0 +1,26 @@
+:root {
+}
+
+.map-pin {
+    width: 64px;
+    margin-left: -32px;
+    margin-top: -32px;
+    padding: 2px;
+    align-items: center;
+    background-color: rgba(20, 12, 20, 0.85);
+    border-width: 1px;
+    border-color: rgb(235, 65, 85);
+    border-radius: 4px;
+}
+
+.map-pin:hover,
+.map-pin:focus {
+    border-width: 2px;
+    border-color: rgb(245, 195, 65);
+}
+
+#Img_PinIcon {
+    width: 48px;
+    height: 48px;
+    -unity-background-scale-mode: scale-to-fit;
+}
