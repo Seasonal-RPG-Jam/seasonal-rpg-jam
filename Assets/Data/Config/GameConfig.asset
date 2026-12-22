@@ -12,22 +12,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b72b349feba48b4eb391b2e17343784, type: 3}
   m_Name: GameConfig
   m_EditorClassIdentifier: VampireService.Runtime::VampireService.Data.GameConfig
-  days: []
+  days:
+  - {fileID: 11400000, guid: 51579295f770ff446bf08c9f377342fd, type: 2}
+  - {fileID: 11400000, guid: 3ec2ef278b842e14aad639ef26962431, type: 2}
+  - {fileID: 11400000, guid: 96dc85a525b195448b51de5519d9df67, type: 2}
   failuresToEndDay: 3
   statTokensPerSuccess: 3
   agents:
   - {fileID: 11400000, guid: c35e6cd3727853e42a98eab036fcc1d2, type: 2}
   - {fileID: 11400000, guid: b3e1fc74b8e78de499cbfc828c3267c3, type: 2}
   - {fileID: 11400000, guid: a7e442c1e4b731d458facda2a87154f0, type: 2}
+  agentRestsAfterWin: 0
   defaultNpcStats:
     maxHp: 2
     attack: 2
     defense: 2
-  minNpcsPerBloodType: 1
-  maxNpcsPerBloodType: 10
+  minExtraNpcs: 3
+  maxExtraNpcs: 10
   firstAttacker: 0
   advantageAttackBonus: 1
   disadvantageAttackPenalty: 1
   maxCombatRounds: 20
-  goodEndingMinSuccesses: 3
-  badEndingMaxSuccesses: 0
+  goodEndingMinScore: 7
+  badEndingMaxScore: 2

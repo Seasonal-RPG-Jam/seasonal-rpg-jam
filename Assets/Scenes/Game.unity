@@ -119,6 +119,54 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &24038312
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 24038314}
+  - component: {fileID: 24038313}
+  m_Layer: 0
+  m_Name: GameBootstrap
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &24038313
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 24038312}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2eff9cc1362cfc04b93b4d99c5f88fdc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: VampireService.Runtime::VampireService.Core.GameBootstrap
+  config: {fileID: 11400000, guid: 2b1bf6228e8212449be3fd2f2f2041f3, type: 2}
+  archetypes: {fileID: 11400000, guid: 61af2dfcaf4fc944da7b34af05af2ffb, type: 2}
+  seed: 0
+  startRunOnStart: 1
+--- !u!4 &24038314
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 24038312}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &294812495
 GameObject:
   m_ObjectHideFlags: 0
@@ -417,6 +465,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: VampireService.Runtime::VampireService.UI.AgentDockView
   _hudDocument: {fileID: 558247548}
   _agentCardTemplate: {fileID: 9197481963319205126, guid: abf2ae0723f027540a724f04fff5ebd1, type: 3}
+  _spawnAgentsOnStart: 1
+  _startingDay: 1
+  _initialAgents: []
+  _spawnTempAgentsWhenEmpty: 1
+  _tempAgentCount: 6
   _hoverSound:
     Guid:
       Data1: 862774566
@@ -438,8 +491,6 @@ MonoBehaviour:
       Data3: 358942898
       Data4: -1807531276
     Path: event:/UI/Navigation/Select
-  _spawnTempAgentsOnStart: 1
-  _tempAgentCount: 6
 --- !u!114 &558247552
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -718,9 +769,56 @@ MonoBehaviour:
       Data3: 358942898
       Data4: -1807531276
     Path: event:/UI/Navigation/Select
+--- !u!1 &697575099
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 697575101}
+  - component: {fileID: 697575100}
+  m_Layer: 0
+  m_Name: DebugHarness
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &697575100
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 697575099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8af2b8008f49a2d49b77d556aac4e0a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: VampireService.Runtime::VampireService.DebugTools.DebugHarness
+  bootstrap: {fileID: 24038313}
+--- !u!4 &697575101
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 697575099}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 294812498}
   - {fileID: 558247549}
+  - {fileID: 24038314}
+  - {fileID: 697575101}
