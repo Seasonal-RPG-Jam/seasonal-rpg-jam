@@ -19,7 +19,7 @@ MonoBehaviour:
   emotion: 4
   description: 
   careerPhrases: []
-  icon: {fileID: 0}
+  icon: {fileID: 7559021560675060713, guid: 66d527509e90fc540bae000212078e15, type: 3}
   overrideStats: 1
   statsOverride:
     maxHp: 3
