@@ -5,7 +5,7 @@ using VampireService.Core;
 using VampireService.Data;
 using VampireService.Model;
 
-namespace VampireService
+namespace VampireService.Systems.Spawning
 {
     public sealed class NpcSpawner
     {

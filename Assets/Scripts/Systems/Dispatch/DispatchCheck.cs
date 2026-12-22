@@ -1,4 +1,4 @@
-namespace VampireService
+namespace VampireService.Systems.Dispatch
 {
     public enum DispatchCheck
     {

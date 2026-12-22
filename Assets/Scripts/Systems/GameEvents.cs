@@ -1,6 +1,7 @@
 using System;
 using VampireService.Data.Enums;
 using VampireService.Model;
+using VampireService.Systems.Dispatch;
 
 namespace VampireService
 {

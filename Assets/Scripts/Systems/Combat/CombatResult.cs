@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using VampireService.Data.Enums;
 
-namespace VampireService
+namespace VampireService.Systems.Combat
 {
     public sealed class CombatResult
     {

@@ -2,6 +2,7 @@ using System;
 using VampireService.Core;
 using VampireService.Data;
 using VampireService.Data.Enums;
+using VampireService.Systems.Combat;
 
 namespace VampireService.Model
 {

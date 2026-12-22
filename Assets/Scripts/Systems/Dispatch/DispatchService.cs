@@ -1,8 +1,9 @@
 using System;
 using VampireService.Data;
 using VampireService.Model;
+using VampireService.Systems.Combat;
 
-namespace VampireService
+namespace VampireService.Systems.Dispatch
 {
     public sealed class DispatchService
     {
