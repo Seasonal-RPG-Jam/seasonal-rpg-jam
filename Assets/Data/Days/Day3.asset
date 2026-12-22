@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: Day3
   m_EditorClassIdentifier: VampireService.Runtime::VampireService.Data.DayScenario
   requests:
-  - target: {fileID: 11400000, guid: cc559b09d27078e488ae4485f3cd0601, type: 2}
-    amount: 1
-    riddleNode: 
   - target: {fileID: 11400000, guid: 678bb5df16138f143a1e08a6f8511525, type: 2}
     amount: 1
     riddleNode: 
-  - target: {fileID: 11400000, guid: 4f8148e8fd1248d498fe8686359a3a41, type: 2}
+  - target: {fileID: 11400000, guid: be97a216f95476d48b6ef4e26ff9a8b5, type: 2}
+    amount: 1
+    riddleNode: 
+  - target: {fileID: 11400000, guid: 0ab4ab1fe3f6bf54788ce588248a3f2f, type: 2}
     amount: 1
     riddleNode: 
   introNode: 
