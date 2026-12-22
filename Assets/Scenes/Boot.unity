@@ -280,7 +280,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3526833010477372346, guid: 279ef6e27a93ef740b271711d0530a0a, type: 3}
       propertyPath: _loadingTips.Array.size
-      value: 5
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 3526833010477372346, guid: 279ef6e27a93ef740b271711d0530a0a, type: 3}
       propertyPath: '_loadingTips.Array.data[0]'
@@ -305,6 +305,33 @@ PrefabInstance:
       propertyPath: '_loadingTips.Array.data[4]'
       value: 'Please review ''Manners and Mamals: a guide to happy Vampires'' daily.
         Corporate does not pay for your training nor burial.'
+      objectReference: {fileID: 0}
+    - target: {fileID: 3526833010477372346, guid: 279ef6e27a93ef740b271711d0530a0a, type: 3}
+      propertyPath: '_loadingTips.Array.data[5]'
+      value: Please do not litter. Remember, office supply syringes are DNA tagged.
+      objectReference: {fileID: 0}
+    - target: {fileID: 3526833010477372346, guid: 279ef6e27a93ef740b271711d0530a0a, type: 3}
+      propertyPath: '_loadingTips.Array.data[6]'
+      value: Please remember that the consumption of cheese, garlic, durian and other
+        olfactory displeasing foods is forbidden before or during shifts.
+      objectReference: {fileID: 0}
+    - target: {fileID: 3526833010477372346, guid: 279ef6e27a93ef740b271711d0530a0a, type: 3}
+      propertyPath: '_loadingTips.Array.data[7]'
+      value: Select from a wide range of employment incentives - from sport courses
+        to blood-enrichment therapy.
+      objectReference: {fileID: 0}
+    - target: {fileID: 3526833010477372346, guid: 279ef6e27a93ef740b271711d0530a0a, type: 3}
+      propertyPath: '_loadingTips.Array.data[8]'
+      value: 'Corporate wishes you a relaxing shift. Remember: stress makes your
+        blood bitter!'
+      objectReference: {fileID: 0}
+    - target: {fileID: 3526833010477372346, guid: 279ef6e27a93ef740b271711d0530a0a, type: 3}
+      propertyPath: '_loadingTips.Array.data[9]'
+      value: '....
+
+        .....
+
+        squeezes brain'
       objectReference: {fileID: 0}
     - target: {fileID: 5396995712303964593, guid: 279ef6e27a93ef740b271711d0530a0a, type: 3}
       propertyPath: m_LocalPosition.x
