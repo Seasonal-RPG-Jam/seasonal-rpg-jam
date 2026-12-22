@@ -1,5 +1,3 @@
-using UnityEngine;
-
 namespace VampireService.Data.Enums
 {
     public enum Emotion
@@ -8,5 +6,6 @@ namespace VampireService.Data.Enums
         Sad = 1,
         Angry = 2,
         Neutral = 3,
+        Exhausted = 4,
     }
 }

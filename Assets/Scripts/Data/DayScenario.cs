@@ -1,45 +1,116 @@
 ﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
+using VampireService.Data.Consequences;
 
 namespace VampireService.Data
 {
-    [CreateAssetMenu(menuName = "Vampire Service/Day Scenario")]
+    [CreateAssetMenu(menuName = "Vampire Service/Day Scenario", fileName = "New Day")]
     public sealed class DayScenario : ScriptableObject
     {
+        public const int ExpectedRequestCount = 3;
+
         [Serializable]
         public struct RequestSpec
         {
             public NpcArchetypeDefinition target;
+
+            [Min(1)]
             public int amount;
 
             [TextArea]
-            public string handwrittenRiddle; // optional; overrides the generated line
+            public string handwrittenRiddle; // leave empty to generate one
+
+            public RequestSpec(
+                NpcArchetypeDefinition target,
+                int amount,
+                string handwrittenRiddle = null
+            )
+            {
+                this.target = target;
+                this.amount = amount;
+                this.handwrittenRiddle = handwrittenRiddle;
+            }
+
+            public bool HasHandwrittenRiddle => !string.IsNullOrWhiteSpace(handwrittenRiddle);
         }
 
         [SerializeField]
-        private RequestSpec[] _requests; // 3 per day
+        private RequestSpec[] requests = Array.Empty<RequestSpec>();
+
+        [Header("Yarn Nodes")]
+        [SerializeField]
+        private string introNode;
 
         [SerializeField]
-        private string _introNode; // Yarn node names
+        private string successNode;
 
         [SerializeField]
-        private string _successNode;
+        private string failureNode;
+
+        [Header("Failure")]
+        [SerializeField]
+        private ConsequenceDefinition failureConsequence;
 
         [SerializeField]
-        private string _failureNode;
+        private bool isTutorial;
 
-        [SerializeField]
-        private ConsequenceDefinition _failureConsequence;
+        public IReadOnlyList<RequestSpec> Requests => requests;
+        public string IntroNode => introNode;
+        public string SuccessNode => successNode;
+        public string FailureNode => failureNode;
+        public ConsequenceDefinition FailureConsequence => failureConsequence;
+        public bool IsTutorial => isTutorial;
 
-        [SerializeField]
-        private bool _isTutorial;
+        internal List<string> Validate()
+        {
+            var problems = new List<string>();
+            var safeRequests = requests ?? Array.Empty<RequestSpec>();
 
-        public IReadOnlyList<RequestSpec> Requests => _requests;
-        public string IntroNode => _introNode;
-        public string SuccessNode => _successNode;
-        public string FailureNode => _failureNode;
-        public ConsequenceDefinition FailureConsequence => _failureConsequence;
-        public bool IsTutorial => _isTutorial;
+            if (safeRequests.Length != ExpectedRequestCount)
+            {
+                problems.Add(
+                    $"Has {safeRequests.Length} requests, expected {ExpectedRequestCount}."
+                );
+            }
+
+            for (int i = 0; i < safeRequests.Length; i++)
+            {
+                if (safeRequests[i].target == null)
+                {
+                    problems.Add($"Request {i + 1} has no target.");
+                }
+
+                if (safeRequests[i].amount < 1)
+                {
+                    problems.Add($"Request {i + 1} amount must be at least 1.");
+                }
+            }
+
+            if (string.IsNullOrWhiteSpace(introNode))
+                problems.Add("Intro node is empty.");
+            if (string.IsNullOrWhiteSpace(successNode))
+                problems.Add("Success node is empty.");
+            if (string.IsNullOrWhiteSpace(failureNode))
+                problems.Add("Failure node is empty.");
+
+            return problems;
+        }
+
+        private void OnValidate()
+        {
+            ValidationLog.Report(this, Validate());
+        }
+
+        internal static DayScenario CreateForTests(params RequestSpec[] requests)
+        {
+            var day = CreateInstance<DayScenario>();
+            day.name = "Test Day";
+            day.requests = requests;
+            day.introNode = "Test_Intro";
+            day.successNode = "Test_Success";
+            day.failureNode = "Test_Failure";
+            return day;
+        }
     }
 }

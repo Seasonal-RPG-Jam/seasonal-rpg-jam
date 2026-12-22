@@ -1,9 +1,10 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 using VampireService.Data.Enums;
 
 namespace VampireService.Data
 {
-    [CreateAssetMenu(menuName = "Vampire Service/Agent")]
+    [CreateAssetMenu(menuName = "Vampire Service/Agent", fileName = "New Agent")]
     public sealed class AgentDefinition : ScriptableObject
     {
         [SerializeField]
@@ -13,9 +14,9 @@ namespace VampireService.Data
         private BloodType specialty;
 
         [SerializeField]
-        private CombatStats baseStats;
+        private CombatStats baseStats = new CombatStats(3, 2, 1);
 
-        [SerializeField]
+        [SerializeField, Min(1)]
         private int baseEnergy = 3;
 
         [SerializeField]
@@ -30,5 +31,43 @@ namespace VampireService.Data
         public int BaseEnergy => baseEnergy;
         public Sprite Portrait => portrait;
         public string YarnCharacterName => yarnCharacterName;
+
+        internal List<string> Validate()
+        {
+            var problems = new List<string>();
+
+            if (string.IsNullOrWhiteSpace(displayName))
+            {
+                problems.Add("Display name is empty.");
+            }
+
+            if (baseEnergy < 1)
+            {
+                problems.Add("Base energy must be at least 1.");
+            }
+
+            return problems;
+        }
+
+        private void OnValidate()
+        {
+            ValidationLog.Report(this, Validate());
+        }
+
+        internal static AgentDefinition CreateForTests(
+            string displayName,
+            BloodType specialty,
+            CombatStats baseStats,
+            int baseEnergy = 3
+        )
+        {
+            var agent = CreateInstance<AgentDefinition>();
+            agent.name = displayName;
+            agent.displayName = displayName;
+            agent.specialty = specialty;
+            agent.baseStats = baseStats;
+            agent.baseEnergy = baseEnergy;
+            return agent;
+        }
     }
 }

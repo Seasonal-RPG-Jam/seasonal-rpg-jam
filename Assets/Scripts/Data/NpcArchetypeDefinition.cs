@@ -4,29 +4,29 @@ using VampireService.Data.Enums;
 
 namespace VampireService.Data
 {
-    [CreateAssetMenu(menuName = "Vampire Service/NPC Archetype")]
+    [CreateAssetMenu(menuName = "Vampire Service/NPC Archetype", fileName = "New NPC Archetype")]
     public sealed class NpcArchetypeDefinition : ScriptableObject
     {
         [SerializeField]
-        private string displayName; // "Bouncer"
+        private string displayName;
 
         [SerializeField]
-        private BloodType bloodType; // Brute
+        private BloodType bloodType;
 
         [SerializeField]
-        private District district; // Entertainment
+        private District district;
 
         [SerializeField]
-        private TimeOfDay timeOfDay; // Night
+        private TimeOfDay timeOfDay;
 
         [SerializeField]
-        private Emotion emotion; // Neutral
+        private Emotion emotion;
 
         [SerializeField, TextArea]
         private string description;
 
         [SerializeField]
-        private string[] careerPhrases; // riddle fragments unique to this job
+        private string[] careerPhrases;
 
         [SerializeField]
         private Sprite icon;
@@ -35,7 +35,7 @@ namespace VampireService.Data
         private bool overrideStats;
 
         [SerializeField]
-        private CombatStats statsOverride;
+        private CombatStats statsOverride = new CombatStats(2, 2, 2);
 
         public string DisplayName => displayName;
         public BloodType BloodType => bloodType;
@@ -46,10 +46,66 @@ namespace VampireService.Data
         public IReadOnlyList<string> CareerPhrases => careerPhrases;
         public Sprite Icon => icon;
 
-        // override or config default
         public CombatStats GetBaseStats(GameConfig config)
         {
-            return statsOverride;
+            return overrideStats ? statsOverride : config.DefaultNpcStats;
+        }
+
+        public bool IsIn(District district, TimeOfDay time)
+        {
+            return this.district == district && timeOfDay == time;
+        }
+
+        internal List<string> Validate()
+        {
+            var problems = new List<string>();
+
+            if (string.IsNullOrWhiteSpace(displayName))
+            {
+                problems.Add("Display name is empty.");
+            }
+
+            if (careerPhrases == null || careerPhrases.Length == 0)
+            {
+                problems.Add("No career phrases.");
+            }
+            else if (System.Array.Exists(careerPhrases, string.IsNullOrWhiteSpace))
+            {
+                problems.Add("A career phrase is empty.");
+            }
+
+            return problems;
+        }
+
+        private void OnValidate()
+        {
+            ValidationLog.Report(this, Validate());
+        }
+
+        internal static NpcArchetypeDefinition CreateForTests(
+            string displayName,
+            BloodType bloodType,
+            District district,
+            TimeOfDay timeOfDay,
+            Emotion emotion,
+            string[] careerPhrases = null,
+            CombatStats? statsOverride = null
+        )
+        {
+            var archetype = CreateInstance<NpcArchetypeDefinition>();
+            archetype.name = displayName;
+            archetype.displayName = displayName;
+            archetype.bloodType = bloodType;
+            archetype.district = district;
+            archetype.timeOfDay = timeOfDay;
+            archetype.emotion = emotion;
+            archetype.careerPhrases = careerPhrases ?? new[] { $"works as a {displayName}" };
+            archetype.overrideStats = statsOverride.HasValue;
+            if (statsOverride.HasValue)
+            {
+                archetype.statsOverride = statsOverride.Value;
+            }
+            return archetype;
         }
     }
 }

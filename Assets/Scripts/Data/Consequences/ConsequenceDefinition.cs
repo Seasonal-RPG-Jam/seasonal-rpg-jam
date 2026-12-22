@@ -1,41 +1,13 @@
-﻿using NUnit.Framework.Interfaces;
-using UnityEngine;
-using VampireService.Data.Enums;
+﻿using UnityEngine;
 
-namespace VampireService.Data
+namespace VampireService.Data.Consequences
 {
+    // Apply(RunState) and the concrete consequences land with the Model commit.
     public abstract class ConsequenceDefinition : ScriptableObject
     {
         [SerializeField, TextArea]
-        private string summary; // shown on the day result screen
+        private string summary;
+
         public string Summary => summary;
-        public abstract void Apply(RunState run);
-    }
-
-    [CreateAssetMenu(menuName = "Vampire Service/Consequences/Reduce Agent Stat")]
-    public sealed class ReduceAgentStatConsequence : ConsequenceDefinition
-    {
-        [SerializeField]
-        private bool allAgents;
-
-        [SerializeField]
-        private BloodType agentSpecialty;
-
-        [SerializeField]
-        private StatKind stat;
-
-        [SerializeField]
-        private int amount = 1;
-
-        public override void Apply(RunState run) { }
-    }
-
-    [CreateAssetMenu(menuName = "Vampire Service/Consequences/Buff NPCs")]
-    public sealed class BuffNpcsConsequence : ConsequenceDefinition
-    {
-        [SerializeField]
-        private CombatStats _bonus;
-
-        public override void Apply(RunState run) { } // adds to run.NpcStatBonus
     }
 }

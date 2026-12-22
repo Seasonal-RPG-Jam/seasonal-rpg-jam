@@ -1,5 +1,3 @@
-using UnityEngine;
-
 namespace VampireService.Data.Enums
 {
     public enum District

@@ -5,21 +5,18 @@ using VampireService.Data.Enums;
 namespace VampireService.Data
 {
     [Serializable]
-    public struct CombatStats
+    public struct CombatStats : IEquatable<CombatStats>
     {
-        private const int MinMaxHp = 1;
-        private const int MinAtkAndDef = 0;
+        public const int MinMaxHp = 1;
+        public const int MinAttackOrDefense = 0;
 
-        [SerializeField]
-        [Min(MinMaxHp)]
+        [SerializeField, Min(MinMaxHp)]
         private int maxHp;
 
-        [SerializeField]
-        [Min(MinAtkAndDef)]
+        [SerializeField, Min(MinAttackOrDefense)]
         private int attack;
 
-        [SerializeField]
-        [Min(MinAtkAndDef)]
+        [SerializeField, Min(MinAttackOrDefense)]
         private int defense;
 
         public int MaxHp => maxHp;
@@ -29,22 +26,15 @@ namespace VampireService.Data
         public CombatStats(int maxHp, int attack, int defense)
         {
             this.maxHp = Math.Max(MinMaxHp, maxHp);
-            this.attack = Math.Max(MinAtkAndDef, attack);
-            this.defense = Math.Max(MinAtkAndDef, defense);
+            this.attack = Math.Max(MinAttackOrDefense, attack);
+            this.defense = Math.Max(MinAttackOrDefense, defense);
         }
 
         public CombatStats With(StatKind stat, int delta)
         {
-            return stat switch
-            {
-                StatKind.MaxHp => new CombatStats(MaxHp + delta, Attack, Defense),
-                StatKind.Attack => new CombatStats(MaxHp, Attack + delta, Defense),
-                StatKind.Defense => new CombatStats(MaxHp, Attack, Defense + delta),
-                _ => throw new ArgumentOutOfRangeException(nameof(stat)),
-            };
+            return this + StatModifier.Of(stat, delta);
         }
 
-        // UI can use this to display stats
         public int Get(StatKind stat)
         {
             return stat switch
@@ -54,6 +44,15 @@ namespace VampireService.Data
                 StatKind.Defense => Defense,
                 _ => throw new ArgumentOutOfRangeException(nameof(stat)),
             };
+        }
+
+        public static CombatStats operator +(CombatStats stats, StatModifier modifier)
+        {
+            return new CombatStats(
+                stats.MaxHp + modifier.MaxHp,
+                stats.Attack + modifier.Attack,
+                stats.Defense + modifier.Defense
+            );
         }
 
         public bool Equals(CombatStats other)
@@ -71,31 +70,13 @@ namespace VampireService.Data
             return HashCode.Combine(maxHp, attack, defense);
         }
 
-        public override string ToString()
-        {
-            return $"CombatStat | HP {MaxHp} / ATK {Attack} / DEF {Defense}";
-        }
-
-        #region OPERATORS
-
         public static bool operator ==(CombatStats left, CombatStats right) => left.Equals(right);
 
         public static bool operator !=(CombatStats left, CombatStats right) => !left.Equals(right);
 
-        public static CombatStats operator +(CombatStats a, CombatStats b)
+        public override string ToString()
         {
-            return new CombatStats(a.MaxHp + b.MaxHp, a.Attack + b.Attack, a.Defense + b.Defense);
+            return $"HP {maxHp} / ATK {attack} / DEF {defense}";
         }
-
-        public static CombatStats operator +(CombatStats stats, StatModifier modifier)
-        {
-            return new CombatStats(
-                stats.MaxHp + modifier.MaxHp,
-                stats.Attack + modifier.Attack,
-                stats.Defense + modifier.Defense
-            );
-        }
-
-        #endregion
     }
 }
