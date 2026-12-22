@@ -5,7 +5,7 @@ using VampireService.Core;
 using VampireService.Data;
 using VampireService.Model;
 
-namespace VampireService.Systems.Spawning
+namespace VampireService
 {
     public sealed class NpcSpawner
     {
@@ -39,7 +39,10 @@ namespace VampireService.Systems.Spawning
 
             // Decoys: a different archetype each, never one of today's targets.
             var pool = table.All.Where(a => a != null && !targets.Contains(a)).ToList();
-            int extra = Math.Min(rng.Range(config.MinExtraNpcs, config.MaxExtraNpcs + 1), pool.Count);
+            int extra = Math.Min(
+                rng.Range(config.MinExtraNpcs, config.MaxExtraNpcs + 1),
+                pool.Count
+            );
 
             for (int i = 0; i < extra; i++)
             {
