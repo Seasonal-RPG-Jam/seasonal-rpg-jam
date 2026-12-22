@@ -18,7 +18,7 @@ MonoBehaviour:
   BloodType: 1
   Portrait: {fileID: -2884273734939884562, guid: ff2749a1973852f47add877303ecf98b, type: 3}
   PinIcon: {fileID: -2884273734939884562, guid: ff2749a1973852f47add877303ecf98b, type: 3}
-  NormalizedMapPosition: {x: 0.5, y: 0.5}
+  NormalizedMapPosition: {x: 0.55, y: 0.52}
   DayAvailable: 1
   ClueDescription: 
   Stats:
