@@ -1,0 +1,71 @@
+title: BadEnding
+---
+Three days have passed. It's the end of the training period. You feel quite uncomfortable with your lacking performance.
+You didn't set up the new hire for success and, more importantly, you've made yourself look worse than them.
+You hear the now recognizable footsteps of the kid as you sip your coffee. The chair creaks as he sits down next to you.
+
+New Hire: So... what are we doing today?
+
+He asks with the enthusiasm of a wet blanket. He's still new but even he has noticed the oversights and mistakes that have been piling up.
+
+->Explain patiently.
+	You: Well, this is when we do a quick performance review over the last few days.
+	You: It gives our client the space to share their feelings on our recent services and transactions.
+  You: I can already imagine how <i>thrilled</i> "Mr. Overlord" feels about the quality of his orders...
+  New Hire: (whispering) Yeah or the lack of quality...
+->Brush him off.
+	You: What do you think will happen, huh?
+	You: It should be clear as day even for you. This is it. The end.
+	You: And all that's left is the review. Want to take a bet on how we did?
+  New Hire: Right... no thanks.
+
+You shoot him an annoyed look as he looks away innocently. Before you can do anything else, you can smell the stale air rising from the coffin opening in the middle of the room.
+And here it comes. The reviewer, the one and only client of this whole forsaken operation.
+Rising from the coffin like, well, like the vampire it is.
+
+You: Here we go. Strap in tight.
+//Show the Overlord Art for his dialogue? Or throughout?
+Overlord: ...
+Overlord: [i]yawn[/i]
+Overlord: ...ahem. [i]cough[/i]
+Overlord: What a horrible taste! 
+You: (whisper) Right. Yup, just what I expected. This is going to s- ....yep.
+Overlord: Puny mortals! How dare you present me with this.. this... subpar excuse of food! Abhorrent, I say!
+You can see the supervisor in the back, taking notes on their clipboard. Two of the security personell stand off to the side, ready for action.
+You knew this would be bad. You just knew it. Retirement, as if.
+Overlord: Incompetent fools! Vermin! Useless cretins!
+New Hire: Excuse me, uh, sir, but don't you think-
+Overlord: SHUT UP! How dare you!
+Overlord: I demand compensation!
+And that's it. You knew this could happen. You've seen it plenty of times before. You just, somehow, thought it would never happen to you.
+So close, too. So close to retirement... but maybe that's why. Maybe they didn't want you to make it out.
+....or did they? The supervisor is looking at you from across the room, one eyebrow raised.
+There's something there, in the angle of their look. In the space between you two. Something they will not say - but you could.
+
+->Step forward. The sacrifice is yours to make.
+	You: Can't say it was a pleasure. But hey, maybe I can at least give you indigestion.
+	You did want to go out with a quip, right? Make the supervisor roll their eyes one more time. That's the last thing you see before something moves incredibly fast, and everything turns dark.
+	You might have heard a scream, but that surely wasn't you.
+	<<jump Ending_1>>
+->Step backward. Young blood is tastier, isn't it?
+	You: Sorry kid. But you really shouldn't have distracted me that much.
+	He starts to turn toward you, but you're relieved he doesn't quite make it, as the Overlord is faster. It would have been harder to know you were the last thing he saw.
+  
+	->Watch to the end.
+		The scene is vile and a bloody mess. The Overlord appears to be enjoying himself a little [i]too[/i] much. You feel bile rising in your throat, but you can't seem to tear yourself away from it. Were you always this sick?
+		Now's not the time to get philosophical, you surmise. Just get those damn retirement documents and never speak of this again.
+	->Get your retirement documents.
+
+The supervisor steps up behind you, documents already filled out.
+Supervisor: Agent 13, it was a pleasure working with you. I am sad to see you go, I really am! And I hope you forgive us for skipping the party. There's some... clean-up to do. Yes? Here you go. Enjoy the complimentary coffee on your way out!
+
+<<jump Ending1>>
+===
+
+
+title: Ending1
+---
+THE END.
+
+1/5 stars, do not recommend.
+===
