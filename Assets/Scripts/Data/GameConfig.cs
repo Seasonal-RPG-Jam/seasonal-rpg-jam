@@ -34,6 +34,9 @@ namespace VampireService.Data
         private int maxNpcsPerBloodType = 10;
 
         [Header("Combat")]
+        [SerializeField]
+        private CombatSide firstAttacker = CombatSide.Agent;
+
         [SerializeField, Min(0)]
         private int advantageAttackBonus = 1;
 
@@ -61,6 +64,7 @@ namespace VampireService.Data
         public int MinNpcsPerBloodType => minNpcsPerBloodType;
         public int MaxNpcsPerBloodType => maxNpcsPerBloodType;
 
+        public CombatSide FirstAttacker => firstAttacker;
         public int AdvantageAttackBonus => advantageAttackBonus;
         public int DisadvantageAttackPenalty => disadvantageAttackPenalty;
         public int MaxCombatRounds => maxCombatRounds;

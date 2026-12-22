@@ -274,6 +274,7 @@ GameObject:
   - component: {fileID: 979052026}
   - component: {fileID: 979052025}
   - component: {fileID: 979052028}
+  - component: {fileID: 979052029}
   m_Layer: 5
   m_Name: MainMenuIO
   m_TagString: Untagged
@@ -323,6 +324,8 @@ MonoBehaviour:
       Data3: 1571643307
       Data4: 516162633
     Path: event:/UI/Navigation/Back
+  musicParamName: MusicTransitions
+  musicTransitionFromMenuToGameplayLabel: Gameplay
 --- !u!114 &979052026
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -379,6 +382,7 @@ MonoBehaviour:
   _mainBusPath: bus:/
   _musicBusPath: bus:/Music
   _sfxBusPath: bus:/SFX
+  _ambienceBusPath: bus:/Ambience
   _hoverSound:
     Guid:
       Data1: 862774566
@@ -400,6 +404,26 @@ MonoBehaviour:
       Data3: 1571643307
       Data4: 516162633
     Path: event:/UI/Navigation/Back
+  _sliderTickSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  _sliderTickInterval: 0.08
+--- !u!114 &979052029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 979052024}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c177bd2e3630ff54999f709d2d4918e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: VampireService.Runtime::VampireService.VersionLabel
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

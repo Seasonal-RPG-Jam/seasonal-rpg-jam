@@ -6,7 +6,10 @@ using VampireService.UI;
 
 namespace VampireService.Dialogue
 {
-    [CreateAssetMenu(fileName = "CharacterPortraitBank", menuName = "VampireService/Character Portrait Bank")]
+    [CreateAssetMenu(
+        fileName = "CharacterPortraitBank",
+        menuName = "Vampire Service/Character Portrait Bank"
+    )]
     public class CharacterPortraitBankSO : ScriptableObject
     {
         [Serializable]
@@ -34,7 +37,7 @@ namespace VampireService.Dialogue
                     Emotion.Happy => HappyLayered.BodyBase != null ? HappyLayered : NeutralLayered,
                     Emotion.Angry => AngryLayered.BodyBase != null ? AngryLayered : NeutralLayered,
                     Emotion.Sad => SadLayered.BodyBase != null ? SadLayered : NeutralLayered,
-                    _ => NeutralLayered
+                    _ => NeutralLayered,
                 };
             }
 
@@ -45,17 +48,19 @@ namespace VampireService.Dialogue
                     Emotion.Happy => HappySprite != null ? HappySprite : NeutralSprite,
                     Emotion.Angry => AngrySprite != null ? AngrySprite : NeutralSprite,
                     Emotion.Sad => SadSprite != null ? SadSprite : NeutralSprite,
-                    _ => NeutralSprite
+                    _ => NeutralSprite,
                 };
             }
         }
 
-        [SerializeField] private List<CharacterEntry> _characters = new List<CharacterEntry>();
+        [SerializeField]
+        private List<CharacterEntry> _characters = new List<CharacterEntry>();
 
         public bool TryGetCharacter(string characterName, out CharacterEntry entry)
         {
             entry = default;
-            if (string.IsNullOrEmpty(characterName)) return false;
+            if (string.IsNullOrEmpty(characterName))
+                return false;
 
             foreach (var c in _characters)
             {
