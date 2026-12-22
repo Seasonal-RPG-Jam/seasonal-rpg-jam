@@ -8,7 +8,7 @@
     <ui:VisualElement name="DesktopShell" class="desktop-shell" style="background-color: rgb(19, 3, 6);">
         <ui:VisualElement name="TopBar" class="top-bar">
             <ui:VisualElement name="TitleBarRow" class="top-bar-row title-bar-row">
-                <ui:Label text="VAMPIRE DISPATCHER" name="Lbl_GameTitle" picking-mode="Ignore" class="hud-day-label"/>
+                <ui:Label text="DOORGASH v6.66" name="Lbl_GameTitle" picking-mode="Ignore" class="hud-day-label"/>
                 <ui:VisualElement name="TopBarButtons" class="top-bar-buttons" style="right: auto; justify-content: flex-end;">
                     <ui:Button text="≡" name="Btn_OpenSettings" focusable="true" class="hud-button"/>
                     <ui:Button text="X" name="Btn_QuitGame" focusable="true" class="hud-button hud-button-crimson"/>

@@ -95,7 +95,7 @@ namespace VampireService.UI
             _hudDocument?.rootVisualElement?.Q<VisualElement>("img_CityMap")?.Focus();
         }
 
-        private void PrepareDayData(int dayNumber)
+        public void PrepareDayData(int dayNumber)
         {
             _neededToday.Clear();
             int quotaIndex = dayNumber - 1;
@@ -108,7 +108,11 @@ namespace VampireService.UI
                 }
             }
 
-            _mapView?.SpawnTargetsForDay(dayNumber);
+            List<TargetDefinitionSO> reqs = (quotaIndex >= 0 && quotaIndex < _dailyQuotas.Count && _dailyQuotas[quotaIndex] != null)
+            ? _dailyQuotas[quotaIndex].RequiredTargets
+            : null;
+
+            _mapView?.SpawnTargetsForDay(dayNumber, reqs);
             _agentDockView?.SpawnAgentsForDay(dayNumber);
             RefreshDistrictCountsForDay(dayNumber);
         }

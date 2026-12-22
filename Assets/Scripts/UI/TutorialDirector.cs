@@ -64,7 +64,8 @@ namespace VampireService.UI
         public void ShowMapTargets()
         {
             HighlightPane("MapLayer");
-            _mapView?.SpawnTargetsForDay(1); //We have different targets right?
+            _shiftLoop?.PrepareDayData(1);
+            _mapView?.SpawnTargetsForDay(1);
         }
 
         [YarnCommand("tut_inspect_dogwalker")]

@@ -36,6 +36,10 @@ namespace VampireService.UI
         [SerializeField] private float _wheelPanSpeed = 48f;
         [SerializeField] private float _shoulderPanStep = 160f;
 
+        [Header("Map Spawn Counts")]
+        [SerializeField] private int _minTargetsPerDay = 10;
+        [SerializeField] private int _maxTargetsPerDay = 15;
+
         // Programmer Hooks (Outputs)
         public event Action<string> OnMapPinClicked;
         public event Action OnConsultBossClicked;
@@ -209,18 +213,47 @@ namespace VampireService.UI
             _settingsView?.Show();
         }
 
-        // Programmer Hooks (Inputs)
-        public void SpawnTargetsForDay(int dayNumber)
+   
+        public void SpawnTargetsForDay(int dayNumber, IEnumerable<TargetDefinitionSO> requiredTargets = null)
         {
             ClearAllPins();
             _targetsById.Clear();
             SetDayDisplay(dayNumber, _totalDays);
 
-            foreach (TargetDefinitionSO target in _initialTargets)
-            {
-                if (target == null || target.DayAvailable != dayNumber) continue;
-                if (string.IsNullOrEmpty(target.NpcId)) continue;
+            var selected = new List<TargetDefinitionSO>();
+            var usedIds = new HashSet<string>();
 
+            if (requiredTargets != null)
+            {
+                foreach (TargetDefinitionSO req in requiredTargets)
+                {
+                    if (req == null || string.IsNullOrEmpty(req.NpcId)) continue;
+                    if (usedIds.Add(req.NpcId))
+                        selected.Add(req);
+                }
+            }
+
+            var decoyPool = new List<TargetDefinitionSO>();
+            foreach (TargetDefinitionSO candidate in _initialTargets)
+            {
+                if (candidate == null || string.IsNullOrEmpty(candidate.NpcId)) continue;
+                if (!usedIds.Contains(candidate.NpcId))
+                    decoyPool.Add(candidate);
+            }
+
+            int desiredTotal = UnityEngine.Random.Range(_minTargetsPerDay, _maxTargetsPerDay + 1);
+            while (selected.Count < desiredTotal && decoyPool.Count > 0)
+            {
+                int pickIndex = UnityEngine.Random.Range(0, decoyPool.Count);
+                TargetDefinitionSO decoy = decoyPool[pickIndex];
+                decoyPool.RemoveAt(pickIndex);
+
+                if (usedIds.Add(decoy.NpcId))
+                    selected.Add(decoy);
+            }
+
+            foreach (TargetDefinitionSO target in selected)
+            {
                 _targetsById[target.NpcId] = target;
                 SpawnMapPin(
                     target.NpcId,
