@@ -19,5 +19,5 @@ MonoBehaviour:
     attack: 2
     defense: 2
   baseEnergy: 3
-  portrait: {fileID: 0}
+  portrait: {fileID: -5717756268725741007, guid: eedd4d51c5c31514a94c2f8c5ce1817d, type: 3}
   yarnCharacterName: 

@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Techie
   m_EditorClassIdentifier: VampireService.Runtime::VampireService.Data.AgentDefinition
   displayName: Techie Agent
-  specialty: 0
+  specialty: 1
   baseStats:
     maxHp: 5
     attack: 2
     defense: 3
   baseEnergy: 3
-  portrait: {fileID: 0}
+  portrait: {fileID: -7637628641992530151, guid: e527da2a9c776724cb77afd12aea385c, type: 3}
   yarnCharacterName: 

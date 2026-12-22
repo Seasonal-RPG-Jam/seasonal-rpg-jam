@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Brute
   m_EditorClassIdentifier: VampireService.Runtime::VampireService.Data.AgentDefinition
   displayName: Brute Agent
-  specialty: 0
+  specialty: 2
   baseStats:
     maxHp: 6
     attack: 3
     defense: 1
   baseEnergy: 3
-  portrait: {fileID: 0}
+  portrait: {fileID: 2553453529310754876, guid: 481efd586c72fba48994d435b0808eb4, type: 3}
   yarnCharacterName: 

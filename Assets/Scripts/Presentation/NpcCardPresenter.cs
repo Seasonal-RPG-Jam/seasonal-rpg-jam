@@ -52,7 +52,9 @@ namespace VampireService.Presentation
 
         private void ShowNpc(string pinId)
         {
-            var npc = bootstrap.Flow.CurrentDay?.Npcs.FirstOrDefault(n => MapPresenter.PinId(n) == pinId);
+            var npc = bootstrap.Flow.CurrentDay?.Npcs.FirstOrDefault(n =>
+                MapPresenter.PinId(n) == pinId
+            );
             if (npc == null)
             {
                 return;
@@ -61,7 +63,15 @@ namespace VampireService.Presentation
             shownNpc = npc;
             var archetype = npc.Archetype;
 
-            cardView.ShowNpc(pinId, npc.Name, archetype.District, archetype.Icon, archetype.Description, npc.Stats);
+            cardView.ShowNpc(
+                pinId,
+                npc.Name,
+                archetype.District,
+                archetype.Icon,
+                archetype.Description,
+                npc.Stats
+            );
+            mapView.SetRightPaneSelection(true);
             RefreshAssignment(agents.SelectedAgent);
         }
 
@@ -78,14 +88,21 @@ namespace VampireService.Presentation
                 return;
             }
 
-            cardView.SetAssignedAgent(agent.Name, TypeChart.GetMatchup(agent.Specialty, shownNpc.BloodType));
+            cardView.SetAssignedAgent(
+                agent.Name,
+                TypeChart.GetMatchup(agent.Specialty, shownNpc.BloodType)
+            );
         }
 
         private void HandleDispatchClicked(string npcId)
         {
             var agent = agents.SelectedAgent;
 
-            if (bootstrap.Flow.Phase.Value != GamePhase.Dispatching || agent == null || shownNpc == null)
+            if (
+                bootstrap.Flow.Phase.Value != GamePhase.Dispatching
+                || agent == null
+                || shownNpc == null
+            )
                 return;
             if (MapPresenter.PinId(shownNpc) != npcId)
                 return;

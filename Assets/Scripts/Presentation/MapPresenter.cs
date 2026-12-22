@@ -25,14 +25,21 @@ namespace VampireService.Presentation
         private void OnEnable()
         {
             bootstrap.Events.DayStarted += ShowDay;
+            bootstrap.Events.DayEnded += ShowEvaluation;
             mapView.OnDeliverBloodClicked += HandleDeliver;
         }
 
         private void OnDisable()
         {
             bootstrap.Events.DayStarted -= ShowDay;
+            bootstrap.Events.DayEnded -= ShowEvaluation;
             mapView.OnDeliverBloodClicked -= HandleDeliver;
             dayBindings.Clear();
+        }
+
+        private void ShowEvaluation(DayOutcome outcome)
+        {
+            mapView.SetLinearStage(outcome.DayNumber * 2);
         }
 
         private void ShowDay(DayState day)
@@ -40,6 +47,7 @@ namespace VampireService.Presentation
             dayBindings.Clear();
             mapView.ClearAllPins();
             mapView.SetDayDisplay(day.DayNumber, bootstrap.Config.NumberOfDays);
+            mapView.SetLinearStage(day.DayNumber * 2 - 1);
 
             foreach (var npc in day.Npcs)
             {
