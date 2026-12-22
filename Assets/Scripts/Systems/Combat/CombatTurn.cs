@@ -1,6 +1,6 @@
 using VampireService.Data.Enums;
 
-namespace VampireService.Systems.Combat
+namespace VampireService
 {
     public readonly struct CombatTurn
     {
@@ -16,9 +16,16 @@ namespace VampireService.Systems.Combat
 
         public int DefenderHpAfter { get; }
 
-        public CombatSide Defender => Attacker == CombatSide.Agent ? CombatSide.Npc : CombatSide.Agent;
+        public CombatSide Defender =>
+            Attacker == CombatSide.Agent ? CombatSide.Npc : CombatSide.Agent;
 
-        public CombatTurn(int round, CombatSide attacker, int attack, int damage, int defenderHpAfter)
+        public CombatTurn(
+            int round,
+            CombatSide attacker,
+            int attack,
+            int damage,
+            int defenderHpAfter
+        )
         {
             Round = round;
             Attacker = attacker;

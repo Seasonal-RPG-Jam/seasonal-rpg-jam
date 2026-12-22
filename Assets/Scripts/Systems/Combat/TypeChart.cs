@@ -1,7 +1,7 @@
 using System;
 using VampireService.Data.Enums;
 
-namespace VampireService.Systems.Combat
+namespace VampireService
 {
     // Charmer beats Techie, Techie beats Brute, Brute beats Charmer.
     public static class TypeChart

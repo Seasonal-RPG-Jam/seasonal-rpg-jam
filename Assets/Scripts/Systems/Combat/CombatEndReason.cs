@@ -1,4 +1,4 @@
-namespace VampireService.Systems.Combat
+namespace VampireService
 {
     public enum CombatEndReason
     {

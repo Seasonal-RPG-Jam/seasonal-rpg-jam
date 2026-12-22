@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using VampireService.Data;
 using VampireService.Data.Enums;
 
-namespace VampireService.Systems.Combat
+namespace VampireService
 {
     // Resolves a whole fight instantly and returns the turn log for the battle screen to play back.
     public sealed class CombatResolver
