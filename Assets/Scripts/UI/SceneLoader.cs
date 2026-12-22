@@ -25,6 +25,12 @@ namespace VampireService
         private ProgressBar _loadingBar;
         private bool _isLoading;
 
+        [Header("Loading Tips")]
+        [TextArea(2,4)]
+        [SerializeField] private string[] _loadingTips;
+
+        private Label _tipLabel;
+
         private void Awake()
         {
             if (Instance != null && Instance != this)
@@ -68,6 +74,7 @@ namespace VampireService
                     // Query the actual element that uses .loading-root in your USS
                     _loadingContainer = _root.Q<VisualElement>("LoadingRoot");
                     _loadingBar = _root.Q<ProgressBar>("LoadingBar");
+                    _tipLabel = _root.Q<Label>("TipLabel");
                 }
             }
         }
@@ -108,6 +115,7 @@ namespace VampireService
             operation.allowSceneActivation = false;
 
             if (_loadingBar != null) _loadingBar.value = 0f;
+            SetRandomTip();
 
             // Make sure the outer root stretches full-screen
             _root.style.flexGrow = 1;
@@ -162,6 +170,20 @@ namespace VampireService
             bool allowAudioInBg = PlayerPrefs.GetInt("Audio_RunInBackground", 0) == 1;
             //Debug.Log($"[SceneLoader] Focus: {hasFocus} | AllowBgAudio: {allowAudioInBg}");
             FMODUnity.RuntimeManager.MuteAllEvents(!hasFocus && !allowAudioInBg);
+        }
+
+        private void SetRandomTip()
+        {
+            if (_tipLabel == null) return;
+
+            if (_loadingTips == null || _loadingTips.Length == 0)
+            {
+                _tipLabel.text = string.Empty;
+                return;
+            }
+
+            int randomIndex = Random.Range(0, _loadingTips.Length);
+            _tipLabel.text = _loadingTips[randomIndex];
         }
     }
 }

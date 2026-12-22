@@ -5,7 +5,7 @@
         <ui:VisualElement name="ContentContainer" class="loading-content loading-container">
             <ui:Label text="LOADING..." name="LoadingTitle" class="loading-title header" style="font-size: 36px;"/>
             <ui:ProgressBar name="LoadingBar" title="" class="loading-bar"/>
-            <ui:Label text="Tip: Avoid sunlight." name="TipLabel" class="loading-tip" style="font-size: 20px;"/>
+            <ui:Label text="Tip: Avoid sunlight." name="TipLabel" class="loading-tip" style="font-size: 24px; color: rgb(152, 152, 152);"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
