@@ -6,45 +6,7 @@ title: Overlord_Variables
 <<declare $total_score = 0>>
 <<declare $ending = "neutral">>
 ===
-title: Overlord_D1_Result
----
-<<if $day_rating == "good">>
-    Overlord: Mmm... exquisite. Perhaps you aren't entirely useless after all.
-    You: You honor me, my Lord.
-    New Hire: And me too!
-    Overlord: Good, now leave. The Lord needs his rest.
-<<elseif $day_rating == "neutral">>
-    Overlord: Passable. Barely. I expect better tomorrow.
-    You: Of course, my Lord. Nothing but the best.
-    New Hire: The best!
-    Overlord: Hmpf. Why are you still here? Do you not have feast to be preparing?
-<<else>>
-    Overlord: Is this some kind of joke? I asked for a meal, not your excuses.
-    You: Apologies, my Lord. I-
-    New Hire: We're very sorry!
-    Overlord: Away with you! Do not return until you offer me a six-star menu!
-<<endif>>
-===
-title: Overlord_D2_Result
----
-<<if $day_rating == "good">>
-    Overlord: Mmm... exquisite. Perhaps you aren't entirely useless after all.
-    You: You honor me, my Lord.
-    New Hire: And me too!
-    Overlord: Good, now leave. The Lord needs his rest.
-<<elseif $day_rating == "neutral">>
-    Overlord: Passable. Barely. I expect better tomorrow.
-    You: Of course, my Lord. Nothing but the best.
-    New Hire: The best!
-    Overlord: Hmpf. Why are you still here? Do you not have feast to be preparing?
-<<else>>
-    Overlord: Is this some kind of joke? I asked for a meal, not your excuses.
-    You: Apologies, my Lord. I-
-    New Hire: We're very sorry!
-    Overlord: Away with you! Do not return until you offer me a six-star menu!
-<<endif>>
-===
-title: Overlord_D3_Result
+title: Overlord_Day_Result
 ---
 <<if $day_rating == "good">>
     Overlord: Mmm... exquisite. Perhaps you aren't entirely useless after all.
