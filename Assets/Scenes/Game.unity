@@ -320,17 +320,19 @@ GameObject:
   m_Component:
   - component: {fileID: 558247549}
   - component: {fileID: 558247548}
-  - component: {fileID: 558247547}
   - component: {fileID: 558247550}
-  - component: {fileID: 558247553}
-  - component: {fileID: 558247552}
   - component: {fileID: 558247551}
+  - component: {fileID: 558247553}
+  - component: {fileID: 558247560}
+  - component: {fileID: 558247559}
+  - component: {fileID: 558247552}
+  - component: {fileID: 558247563}
+  - component: {fileID: 558247562}
+  - component: {fileID: 558247561}
   - component: {fileID: 558247554}
   - component: {fileID: 558247556}
   - component: {fileID: 558247555}
   - component: {fileID: 558247558}
-  - component: {fileID: 558247557}
-  - component: {fileID: 558247559}
   m_Layer: 5
   m_Name: GameUI
   m_TagString: Untagged
@@ -338,33 +340,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &558247547
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 558247546}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4a0beb8eb69bb3f4fba6ee84da5490aa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: VampireService.Runtime::VampireService.DayStartView
-  _hudDocument: {fileID: 558247548}
-  _hoverSound:
-    Guid:
-      Data1: 862774566
-      Data2: 1093333150
-      Data3: 311940287
-      Data4: 1523594934
-    Path: event:/UI/Navigation/Hover
-  _beginShiftSound:
-    Guid:
-      Data1: 841931797
-      Data2: 1294638600
-      Data3: 2021230505
-      Data4: 1724398663
-    Path: event:/UI/Navigation/Begin_Shift
 --- !u!114 &558247548
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -422,9 +397,13 @@ MonoBehaviour:
   _startingDay: 1
   _totalDays: 3
   _initialTargets:
-  - {fileID: 11400000, guid: 81d1392ff8e9f294a97cbba76eae9d81, type: 2}
-  - {fileID: 11400000, guid: 7b0e7a9117e4a4e42ad37808e85c03a5, type: 2}
-  - {fileID: 11400000, guid: f95617215f77153478a62a8f4a7e2140, type: 2}
+  - {fileID: 11400000, guid: d621d2659d2630948aefa501303c742e, type: 2}
+  - {fileID: 11400000, guid: 36b10dd7fbab1254aa36b4c75a2c92a1, type: 2}
+  - {fileID: 11400000, guid: de61000aa1401f34e808b176ac6c8e39, type: 2}
+  - {fileID: 11400000, guid: b1ba65c2581d33342873d417ca33b162, type: 2}
+  - {fileID: 11400000, guid: 7eb3edf72e38b864aa0f2af0a124e240, type: 2}
+  - {fileID: 11400000, guid: 67d51066916414f4fb2e4121c3bc2b56, type: 2}
+  - {fileID: 11400000, guid: 81dc73ba439c7d942ad61462211a6cca, type: 2}
   _hoverSound:
     Guid:
       Data1: 862774566
@@ -465,10 +444,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: VampireService.Runtime::VampireService.UI.AgentDockView
   _hudDocument: {fileID: 558247548}
   _agentCardTemplate: {fileID: 9197481963319205126, guid: abf2ae0723f027540a724f04fff5ebd1, type: 3}
-  _spawnAgentsOnStart: 0
+  _spawnAgentsOnStart: 1
   _startingDay: 1
-  _initialAgents: []
-  _spawnTempAgentsWhenEmpty: 0
+  _initialAgents:
+  - {fileID: 11400000, guid: b7d9fdd1cc3666a47bfdf6235a175e29, type: 2}
+  - {fileID: 11400000, guid: 39e79d9bc653b974d8f1e0731f0aa255, type: 2}
+  - {fileID: 11400000, guid: 50ec1e8b42cd4a84098d4755fdc3fbb8, type: 2}
+  _spawnTempAgentsWhenEmpty: 1
   _tempAgentCount: 6
   _hoverSound:
     Guid:
@@ -673,25 +655,6 @@ MonoBehaviour:
   onUnhandledCommand:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &558247557
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 558247546}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b9468c5f457ace64f8d4df6d642b107f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioBankLoader
-  LoadEvent: 1
-  UnloadEvent: 2
-  Banks:
-  - Amb
-  - SFX
-  CollisionTag: 
-  PreloadSamples: 0
 --- !u!114 &558247558
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -987,6 +950,86 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &558247560
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 558247546}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6835c2c4bb2f13e47a9a123dc70b28ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: VampireService.Runtime::VampireService.UI.RightInspectorController
+  _hudDocument: {fileID: 558247548}
+  _mapView: {fileID: 558247550}
+  _npcCardView: {fileID: 558247553}
+  _agentDockView: {fileID: 558247551}
+--- !u!114 &558247561
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 558247546}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fc3a7f0444edaa4abbe7412a147c472, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: VampireService.Runtime::VampireService.UI.ShiftLoopController
+  _hudDocument: {fileID: 558247548}
+  _mapView: {fileID: 558247550}
+  _agentDockView: {fileID: 558247551}
+  _inspector: {fileID: 558247560}
+  _riddlePresenter: {fileID: 558247559}
+  _npcCardView: {fileID: 558247553}
+  _bossView: {fileID: 558247552}
+  _startAtOnboarding: 1
+  _overlordPortrait: {fileID: -5546892641813205093, guid: 48b92399d84b36c4daebbe1084d50ffa, type: 3}
+  _dailyQuotas:
+  - RequiredTargets:
+    - {fileID: 11400000, guid: d621d2659d2630948aefa501303c742e, type: 2}
+    - {fileID: 11400000, guid: 36b10dd7fbab1254aa36b4c75a2c92a1, type: 2}
+    - {fileID: 11400000, guid: de61000aa1401f34e808b176ac6c8e39, type: 2}
+  - RequiredTargets:
+    - {fileID: 11400000, guid: 4211e741fd33c974f9cab98fa289b6c8, type: 2}
+    - {fileID: 11400000, guid: 67d51066916414f4fb2e4121c3bc2b56, type: 2}
+    - {fileID: 11400000, guid: 53b86d208f553574eb587951158ad7f6, type: 2}
+  - RequiredTargets:
+    - {fileID: 11400000, guid: e10b38e90a0b60243b9b7ef724f2ec4c, type: 2}
+    - {fileID: 11400000, guid: 74e10b0807af9c840889e4af359eb515, type: 2}
+    - {fileID: 11400000, guid: 0cb87fdb6eee44b4588801ecf829292d, type: 2}
+--- !u!114 &558247562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 558247546}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30c64371f5fb85342832d0cf0c38bd2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: VampireService.Runtime::VampireService.UI.BottomHintBarController
+  _hudDocument: {fileID: 558247548}
+--- !u!114 &558247563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 558247546}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53799e231d05e9a47a69d8128651e9b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: VampireService.Runtime::VampireService.UI.OverlordAssistantBridge
+  _hudDocument: {fileID: 558247548}
+  _mapView: {fileID: 558247550}
+  _bossView: {fileID: 558247552}
+  _overlordPortrait: {fileID: -5546892641813205093, guid: 48b92399d84b36c4daebbe1084d50ffa, type: 3}
+  _defaultRiddleText: Consult the clues in the top-left window before dispatching.
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

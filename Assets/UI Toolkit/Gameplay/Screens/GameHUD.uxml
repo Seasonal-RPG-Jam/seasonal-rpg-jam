@@ -51,8 +51,8 @@
                     </ui:ScrollView>
                 </ui:VisualElement>
                 <ui:VisualElement name="MapCoordsBar" class="coords-bar">
-                    <ui:Label text="X: 0.00" name="Lbl_Coord_X"/>
-                    <ui:Label text="Y: 0.00" name="Lbl_Coord_Y"/>
+                    <ui:Label text="X: 0.00" name="Lbl_Coord_X" class="mapsCoordBar-labels"/>
+                    <ui:Label text="Y: 0.00" name="Lbl_Coord_Y" class="mapsCoordBar-labels"/>
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="RightColumn" class="side-column">

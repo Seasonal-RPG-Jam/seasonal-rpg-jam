@@ -106,7 +106,7 @@ namespace VampireService.UI
             OnCloseClicked?.Invoke();
         }
 
-        // Programmer Hooks (Inputs)
+
         public void ShowNpc(string npcId, string npcName, District district, Sprite portrait, string clueDescription, CombatStats stats)
         {
             _currentNpcId = npcId;
@@ -117,10 +117,16 @@ namespace VampireService.UI
             if (_statsLabel != null)
                 _statsLabel.text = $"HP: {stats.Get(StatKind.MaxHp)}  |  ATK: {stats.Get(StatKind.Attack)}  |  DEF: {stats.Get(StatKind.Defense)}";
 
-            if (_portrait != null && portrait != null)
-                _portrait.style.backgroundImage = new StyleBackground(portrait);
+            if (_portrait != null)
+            {
+                _portrait.style.backgroundImage = portrait != null
+                    ? new StyleBackground(portrait)
+                    : StyleKeyword.None;
+            }
 
             ClearAssignedAgent();
+
+            if (_dispatchButton != null) _dispatchButton.text = "DISPATCH";
 
             if (_cardRoot != null)
                 _cardRoot.style.display = DisplayStyle.Flex;

@@ -64,7 +64,7 @@
     border-radius: 6px;
 }
 
-.coords-bar{
+.coords-bar {
     flex-direction: row;
     flex-shrink: 0;
 }
@@ -358,4 +358,9 @@
     font-size: 12px;
     color: rgb(200, 190, 210);
     white-space: normal;
+}
+
+.mapsCoordBar-labels {
+    color: rgb(215, 205, 220);
+    font-size: 12px;
 }

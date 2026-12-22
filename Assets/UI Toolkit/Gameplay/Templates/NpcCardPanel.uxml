@@ -12,5 +12,5 @@
         <ui:Label text="Label" name="Lbl_AssignedAgent" class="assigned-agent-label"/>
         <ui:Label text="Label" name="Lbl_MatchupPreview" class="matchup-label"/>
     </ui:VisualElement>
-    <ui:Button text="Button" name="Btn_Dispatch" class="dispatch-btn"/>
+    <ui:Button text="DISPATCH" name="Btn_Dispatch" class="dispatch-btn"/>
 </ui:UXML>

@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7988661014fdb614caf7d3477e0c2550, type: 3}
+  m_Name: A2_Brute-Strongarm
+  m_EditorClassIdentifier: VampireService.Runtime::VampireService.Data.AgentDefinitionSO
+  AgentId: Brute
+  AgentName: BruteStrongArm
+  Specialty: 2
+  IsNewHire: 0
+  Portrait: {fileID: 2553453529310754876, guid: 481efd586c72fba48994d435b0808eb4, type: 3}
+  DayAvailable: 1
+  Stats:
+    maxHp: 12
+    attack: 6
+    defense: 4

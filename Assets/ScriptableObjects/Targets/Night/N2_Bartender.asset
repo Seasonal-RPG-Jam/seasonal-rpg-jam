@@ -19,7 +19,7 @@ MonoBehaviour:
   Portrait: {fileID: -3959051804445757026, guid: 29d53fa0134ea8f48a16c9cfc66fc2a1, type: 3}
   PinIcon: {fileID: -3959051804445757026, guid: 29d53fa0134ea8f48a16c9cfc66fc2a1, type: 3}
   NormalizedMapPosition: {x: 0.5, y: 0.5}
-  DayAvailable: 1
+  DayAvailable: 2
   ClueDescription: 
   Stats:
     maxHp: 10

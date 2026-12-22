@@ -238,6 +238,8 @@ namespace VampireService.UI
             return _targetsById.TryGetValue(npcId, out target);
         }
 
+        public IEnumerable<TargetDefinitionSO> ActiveTargets => _targetsById.Values;
+
         public void SetDayDisplay(int currentDay, int totalDays)
         {
             if (_dayLabel != null)
