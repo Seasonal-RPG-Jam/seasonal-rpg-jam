@@ -9,9 +9,9 @@
             <ui:VisualElement name="TextColumn" class="dialogue-content" style="flex-grow: 1;">
                 <ui:Label text="Label" name="Lbl_SpeakerName" picking-mode="Ignore" class="dialogue-speaker-name"/>
                 <ui:Label text="Label" name="Lbl_DialogueLine" picking-mode="Ignore" class="dialogue-line-text"/>
-                <ui:Button text="NEXT" name="Btn_NextLine" class="dialogue-next-btn"/>
                 <ui:VisualElement name="OptionsContainer" class="dialogue-options-container" style="flex-grow: 1;"/>
             </ui:VisualElement>
+            <ui:Button text="NEXT" name="Btn_NextLine" class="dialogue-next-btn" style="bottom: 0;"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
