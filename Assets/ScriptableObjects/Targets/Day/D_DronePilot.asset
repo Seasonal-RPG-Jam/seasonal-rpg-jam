@@ -20,7 +20,8 @@ MonoBehaviour:
   PinIcon: {fileID: -49863764887731386, guid: 5f7f138dc90d0784e925f5670a8d8c95, type: 3}
   NormalizedMapPosition: {x: 0.4, y: 0.5}
   DayAvailable: 2
-  ClueDescription: 
+  ClueDescription: 41 years old, crying over the ruins of a broken pile of scrap
+    that used to fly.
   Stats:
     maxHp: 10
     attack: 4

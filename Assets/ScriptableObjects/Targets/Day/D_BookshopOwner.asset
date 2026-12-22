@@ -20,7 +20,8 @@ MonoBehaviour:
   PinIcon: {fileID: 4508718115094063431, guid: 0f659ab00b4721448b5f1a12cb03955f, type: 3}
   NormalizedMapPosition: {x: 0.7, y: 0.8}
   DayAvailable: 1
-  ClueDescription: 
+  ClueDescription: 35 years old, endorphins flooding their system after a celebrity
+    promised a book reading.
   Stats:
     maxHp: 10
     attack: 4

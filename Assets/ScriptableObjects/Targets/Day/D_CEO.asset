@@ -20,7 +20,8 @@ MonoBehaviour:
   PinIcon: {fileID: -2210574904908655261, guid: 5a15e5b073a491d4a8e4cc0d66c8d1e3, type: 3}
   NormalizedMapPosition: {x: 0.73, y: 0.43}
   DayAvailable: 1
-  ClueDescription: 
+  ClueDescription: 64 years old, deceptively polite. Still healthy enough to trample
+    others under foot.
   Stats:
     maxHp: 10
     attack: 4

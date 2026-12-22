@@ -20,7 +20,8 @@ MonoBehaviour:
   PinIcon: {fileID: 7368115061370088387, guid: 1cf6a5311955f5d459a22eb9a7f863dd, type: 3}
   NormalizedMapPosition: {x: 0.82, y: 0.65}
   DayAvailable: 2
-  ClueDescription: 
+  ClueDescription: 60 years old who went all out in celebrating their diamond jubilee
+    birthday.
   Stats:
     maxHp: 10
     attack: 4

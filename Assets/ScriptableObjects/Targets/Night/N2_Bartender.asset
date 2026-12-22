@@ -20,7 +20,8 @@ MonoBehaviour:
   PinIcon: {fileID: -3959051804445757026, guid: 29d53fa0134ea8f48a16c9cfc66fc2a1, type: 3}
   NormalizedMapPosition: {x: 0.69, y: 0.84}
   DayAvailable: 2
-  ClueDescription: 
+  ClueDescription: 31 years old, despondently sneaking drinks after being told this
+    is their last work shift.
   Stats:
     maxHp: 10
     attack: 4

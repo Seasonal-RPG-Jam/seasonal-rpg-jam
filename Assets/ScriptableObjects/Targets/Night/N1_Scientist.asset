@@ -20,7 +20,8 @@ MonoBehaviour:
   PinIcon: {fileID: -3934394540975700459, guid: 836b4cf1328511f44a1139f96a3e3944, type: 3}
   NormalizedMapPosition: {x: 0.68, y: 0.55}
   DayAvailable: 1
-  ClueDescription: 
+  ClueDescription: 42 years old, yelling at their assistant for carelessly spoiling
+    their test samples.
   Stats:
     maxHp: 10
     attack: 4

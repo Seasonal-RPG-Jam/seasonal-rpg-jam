@@ -20,7 +20,8 @@ MonoBehaviour:
   PinIcon: {fileID: 8496979631392155745, guid: 3ba8857ca556b61498c30eb71f22841d, type: 3}
   NormalizedMapPosition: {x: 0.44, y: 0.18}
   DayAvailable: 2
-  ClueDescription: 
+  ClueDescription: 45 years old, looking forward to showing off their new garden
+    to their tea party guests.
   Stats:
     maxHp: 10
     attack: 4

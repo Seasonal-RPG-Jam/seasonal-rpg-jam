@@ -20,7 +20,8 @@ MonoBehaviour:
   PinIcon: {fileID: 6285636711776652654, guid: 9402809ae11cfa34f9a45372c90c275c, type: 3}
   NormalizedMapPosition: {x: 0.61, y: 0.72}
   DayAvailable: 2
-  ClueDescription: 
+  ClueDescription: 58 years old, aghast at having to pay top dollar for such lousy
+    drinks.
   Stats:
     maxHp: 10
     attack: 4

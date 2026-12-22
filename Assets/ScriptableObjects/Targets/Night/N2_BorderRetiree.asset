@@ -20,7 +20,8 @@ MonoBehaviour:
   PinIcon: {fileID: -739944051860846806, guid: bcc7106da8237d747848487d5df19a5f, type: 3}
   NormalizedMapPosition: {x: 0.42, y: 0.16}
   DayAvailable: 2
-  ClueDescription: 
+  ClueDescription: 72 years old and tired of playing mini golf over and over again
+    in their backyard.
   Stats:
     maxHp: 10
     attack: 4

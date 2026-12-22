@@ -20,7 +20,8 @@ MonoBehaviour:
   PinIcon: {fileID: 8770373938028230550, guid: 1a360b9d8f8f63540ba87fcd92fefbf6, type: 3}
   NormalizedMapPosition: {x: 0.25, y: 0.32}
   DayAvailable: 2
-  ClueDescription: 
+  ClueDescription: 37 years old, lacking dopamine and self esteem, running errands
+    instead of competing in stadiums.
   Stats:
     maxHp: 10
     attack: 4

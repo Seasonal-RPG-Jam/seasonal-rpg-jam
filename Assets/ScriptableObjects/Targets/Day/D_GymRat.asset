@@ -20,7 +20,7 @@ MonoBehaviour:
   PinIcon: {fileID: -4853988762216422948, guid: adfd12d34c596cc478041445a053a5ad, type: 3}
   NormalizedMapPosition: {x: 0.74, y: 0.33}
   DayAvailable: 2
-  ClueDescription: 
+  ClueDescription: 29 years old, pumping weights as if they had a personal feud.
   Stats:
     maxHp: 10
     attack: 4

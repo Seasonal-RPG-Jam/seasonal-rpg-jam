@@ -20,7 +20,8 @@ MonoBehaviour:
   PinIcon: {fileID: 922102451757697590, guid: 860c4f5add3b59e458ceb5ab0f450ccf, type: 3}
   NormalizedMapPosition: {x: 0.37, y: 0.34}
   DayAvailable: 2
-  ClueDescription: 
+  ClueDescription: 27 years old, dealing with the loss of a corrupted hard drive
+    that held pictures of themselves touching grass.
   Stats:
     maxHp: 10
     attack: 4

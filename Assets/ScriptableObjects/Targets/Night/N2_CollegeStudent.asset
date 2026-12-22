@@ -20,7 +20,8 @@ MonoBehaviour:
   PinIcon: {fileID: 4307154913042374484, guid: c7af4763cddb5264eb5170ed03561823, type: 3}
   NormalizedMapPosition: {x: 0.32, y: 0.19}
   DayAvailable: 2
-  ClueDescription: 
+  ClueDescription: 20 years old who spent an all-nighter finishing a project that
+    is due today.
   Stats:
     maxHp: 10
     attack: 4

@@ -20,7 +20,8 @@ MonoBehaviour:
   PinIcon: {fileID: 2080007968004262121, guid: 14119e079ef55c64a871d16c0693e09f, type: 3}
   NormalizedMapPosition: {x: 0.6, y: 0.5}
   DayAvailable: 3
-  ClueDescription: 
+  ClueDescription: "38 years old, dangerously low levels of serotonin after a lost
+    defence of an artist\u2019s stolen work."
   Stats:
     maxHp: 10
     attack: 4

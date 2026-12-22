@@ -20,7 +20,8 @@ MonoBehaviour:
   PinIcon: {fileID: -559436263764421773, guid: 3b146cc0addf29241bf7d3279e232f04, type: 3}
   NormalizedMapPosition: {x: 0.39, y: 0.58}
   DayAvailable: 1
-  ClueDescription: 
+  ClueDescription: 18 years old, walking a bunch of overly-excited hounds like a
+    proud parent.
   Stats:
     maxHp: 10
     attack: 4

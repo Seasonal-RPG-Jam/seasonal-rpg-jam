@@ -20,7 +20,8 @@ MonoBehaviour:
   PinIcon: {fileID: 588871787201784773, guid: 5ea8b8256bba0b946b4ac5e3593bfb1c, type: 3}
   NormalizedMapPosition: {x: 8, y: 0.49}
   DayAvailable: 1
-  ClueDescription: 
+  ClueDescription: 57 years old, holding back tears as they receive yet another Tinder
+    date rejection.
   Stats:
     maxHp: 10
     attack: 4

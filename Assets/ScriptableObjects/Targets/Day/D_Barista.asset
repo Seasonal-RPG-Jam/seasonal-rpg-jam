@@ -20,7 +20,8 @@ MonoBehaviour:
   PinIcon: {fileID: 4928092954980139157, guid: d5fc917923befd84385f5fb6f84d46ee, type: 3}
   NormalizedMapPosition: {x: 0.8, y: 0.68}
   DayAvailable: 1
-  ClueDescription: 
+  ClueDescription: 19 years old, experiencing the first time they wanted to spill
+    hot coffee all over a customer.
   Stats:
     maxHp: 10
     attack: 4

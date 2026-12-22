@@ -395,15 +395,48 @@ MonoBehaviour:
   _hudDocument: {fileID: 558247548}
   _mapPinTemplate: {fileID: 9197481963319205126, guid: 5282852b4aecd304cb480c68932f564e, type: 3}
   _settingsView: {fileID: 558247554}
-  _spawnTargetsOnStart: 0
+  _spawnTargetsOnStart: 1
   _startingDay: 1
   _totalDays: 3
   _initialTargets:
-  - {fileID: 11400000, guid: d621d2659d2630948aefa501303c742e, type: 2}
-  - {fileID: 11400000, guid: 36b10dd7fbab1254aa36b4c75a2c92a1, type: 2}
-  - {fileID: 11400000, guid: de61000aa1401f34e808b176ac6c8e39, type: 2}
+  - {fileID: 11400000, guid: 81d1392ff8e9f294a97cbba76eae9d81, type: 2}
+  - {fileID: 11400000, guid: f055a0e39a85768438bd9166b57d542b, type: 2}
+  - {fileID: 11400000, guid: 500c3c80b8952664880f9d4838722028, type: 2}
+  - {fileID: 11400000, guid: 3ffc16a0eca9aa746a3f65c306add6af, type: 2}
+  - {fileID: 11400000, guid: bcc7557c9ce92b14b844220e44453664, type: 2}
+  - {fileID: 11400000, guid: 74e10b0807af9c840889e4af359eb515, type: 2}
+  - {fileID: 11400000, guid: a1089b541cee7124292490bbe2d5d63c, type: 2}
+  - {fileID: 11400000, guid: 8889bee282ec0fa4d97d4ed2da27f8b3, type: 2}
+  - {fileID: 11400000, guid: 53b86d208f553574eb587951158ad7f6, type: 2}
+  - {fileID: 11400000, guid: 4e8f91d081c3efb4fa8f229814b00bb0, type: 2}
   - {fileID: 11400000, guid: b1ba65c2581d33342873d417ca33b162, type: 2}
+  - {fileID: 11400000, guid: b0d91f7c2d43e0c4baf18df7bf54b292, type: 2}
+  - {fileID: 11400000, guid: 81caf0a4f02b90645a153af57b44a9ed, type: 2}
+  - {fileID: 11400000, guid: 410db2d4804b1fe4ea48342155fc3360, type: 2}
   - {fileID: 11400000, guid: 7eb3edf72e38b864aa0f2af0a124e240, type: 2}
+  - {fileID: 11400000, guid: de61000aa1401f34e808b176ac6c8e39, type: 2}
+  - {fileID: 11400000, guid: 64130ad51b33a324ebf3bc166550739e, type: 2}
+  - {fileID: 11400000, guid: 0cb87fdb6eee44b4588801ecf829292d, type: 2}
+  - {fileID: 11400000, guid: 6b075b9a27db43e4fba4c84b64b3e701, type: 2}
+  - {fileID: 11400000, guid: 1b6273208040a734993a15d75c9cbc1e, type: 2}
+  - {fileID: 11400000, guid: 706602b7740bace4294d631b7e197793, type: 2}
+  - {fileID: 11400000, guid: 31de314c5d40f874aa360d4d5c23c800, type: 2}
+  - {fileID: 11400000, guid: ad3ee23e456edd64196ff03ceaa4cf5d, type: 2}
+  - {fileID: 11400000, guid: d621d2659d2630948aefa501303c742e, type: 2}
+  - {fileID: 11400000, guid: 6eb351e25def41d4ba6258a0aeab9dc4, type: 2}
+  - {fileID: 11400000, guid: 2ebd03c371eb1a941aa1b9d0985f3de5, type: 2}
+  - {fileID: 11400000, guid: 7b0e7a9117e4a4e42ad37808e85c03a5, type: 2}
+  - {fileID: 11400000, guid: 9628e743f258ed540b732ff968aa0e81, type: 2}
+  - {fileID: 11400000, guid: 36b10dd7fbab1254aa36b4c75a2c92a1, type: 2}
+  - {fileID: 11400000, guid: abec02afdb41570499b14b94da466778, type: 2}
+  - {fileID: 11400000, guid: f95617215f77153478a62a8f4a7e2140, type: 2}
+  - {fileID: 11400000, guid: e10b38e90a0b60243b9b7ef724f2ec4c, type: 2}
+  - {fileID: 11400000, guid: 4a5bebc810ce3bc4a973e8e8b9e07604, type: 2}
+  - {fileID: 11400000, guid: 867820567b369b64d9f750b66c7ba74b, type: 2}
+  - {fileID: 11400000, guid: 16dd287c94bfb5746b88992aa1f18442, type: 2}
+  - {fileID: 11400000, guid: e43236b7d5fc7844bb51047c73e12377, type: 2}
+  - {fileID: 11400000, guid: 4de84b987ac4aff458b0fc2a7d0f0405, type: 2}
+  - {fileID: 11400000, guid: 4211e741fd33c974f9cab98fa289b6c8, type: 2}
   - {fileID: 11400000, guid: 67d51066916414f4fb2e4121c3bc2b56, type: 2}
   - {fileID: 11400000, guid: 81dc73ba439c7d942ad61462211a6cca, type: 2}
   _hoverSound:
@@ -769,8 +802,8 @@ MonoBehaviour:
   _riddlePresenter: {fileID: 558247559}
   _npcCardView: {fileID: 558247553}
   _bossView: {fileID: 558247552}
-  _tutorialDirector: {fileID: 0}
-  _startAtOnboarding: 1
+  _tutorialDirector: {fileID: 558247565}
+  _startAtOnboarding: 0
   _overlordPortrait: {fileID: -5546892641813205093, guid: 48b92399d84b36c4daebbe1084d50ffa, type: 3}
   _dailyQuotas:
   - RequiredTargets:

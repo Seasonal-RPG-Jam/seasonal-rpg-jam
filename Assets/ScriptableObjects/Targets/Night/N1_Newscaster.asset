@@ -20,7 +20,8 @@ MonoBehaviour:
   PinIcon: {fileID: -8188481849847942660, guid: ea415c878ffdbe34b925fe990fc8cd3f, type: 3}
   NormalizedMapPosition: {x: 0.72, y: 0.52}
   DayAvailable: 1
-  ClueDescription: 
+  ClueDescription: 28 years old, presenting everyday doomsday news like usual, with
+    a measured smile.
   Stats:
     maxHp: 10
     attack: 4

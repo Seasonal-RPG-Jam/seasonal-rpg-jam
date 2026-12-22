@@ -20,7 +20,8 @@ MonoBehaviour:
   PinIcon: {fileID: -5706894554500448421, guid: ee424a9f048dfc445a0fb123c177f11c, type: 3}
   NormalizedMapPosition: {x: 0.66, y: 0.47}
   DayAvailable: 1
-  ClueDescription: 
+  ClueDescription: "21 years old and about to secure a promotion by sabotaging their
+    rival\u2019s presentation."
   Stats:
     maxHp: 10
     attack: 4

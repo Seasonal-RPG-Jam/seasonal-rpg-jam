@@ -20,7 +20,8 @@ MonoBehaviour:
   PinIcon: {fileID: 5550453282912054494, guid: 4cef1874f25de92419de2b3d08a32667, type: 3}
   NormalizedMapPosition: {x: 0.57, y: 0.42}
   DayAvailable: 1
-  ClueDescription: 
+  ClueDescription: 36 years old, mindlessly scrolling through Tinder after working
+    days on end on a cold case.
   Stats:
     maxHp: 10
     attack: 4

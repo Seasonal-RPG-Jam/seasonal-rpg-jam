@@ -20,7 +20,8 @@ MonoBehaviour:
   PinIcon: {fileID: 8447216194100914237, guid: da3778ead753c314986c4cdf2d987136, type: 3}
   NormalizedMapPosition: {x: 0.74, y: 0.71}
   DayAvailable: 1
-  ClueDescription: 
+  ClueDescription: 43 years old and no-nonsense, waiting for their food to finally
+    be ready.
   Stats:
     maxHp: 10
     attack: 4

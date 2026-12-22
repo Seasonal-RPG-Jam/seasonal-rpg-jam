@@ -20,7 +20,8 @@ MonoBehaviour:
   PinIcon: {fileID: -7250882562591526314, guid: b72a74dd2bc69d145ac492af40e15ce2, type: 3}
   NormalizedMapPosition: {x: 0.3, y: 0.16}
   DayAvailable: 3
-  ClueDescription: 
+  ClueDescription: 35 years old and running on fumes while watching kids lose their
+    mind over a ball.
   Stats:
     maxHp: 10
     attack: 4

@@ -20,7 +20,8 @@ MonoBehaviour:
   PinIcon: {fileID: 831826506836394524, guid: 34de21b7694dedd4f854cf4d36b6ff03, type: 3}
   NormalizedMapPosition: {x: 0.73, y: 0.8}
   DayAvailable: 2
-  ClueDescription: 
+  ClueDescription: 44 years old, scanning the crowd to prevent troublemakers from
+    entering the club.
   Stats:
     maxHp: 10
     attack: 4
