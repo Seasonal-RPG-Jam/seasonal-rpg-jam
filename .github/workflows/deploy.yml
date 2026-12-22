@@ -24,6 +24,9 @@ jobs:
           key: Library-WebGL-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
           restore-keys: Library-WebGL-
 
+      - name: Refresh LFS files
+        run: git lfs checkout
+      
       - uses: game-ci/unity-builder@v4
         id: build
         env:
