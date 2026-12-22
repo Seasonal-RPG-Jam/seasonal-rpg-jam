@@ -18,21 +18,22 @@ namespace VampireService.Data
             [Min(1)]
             public int amount;
 
-            [TextArea]
-            public string handwrittenRiddle; // leave empty to generate one
+            [Tooltip("Yarn node with this riddle's text. Leave empty for Riddle_D{day}_T{number}.")]
+            public string riddleNode;
 
-            public RequestSpec(
-                NpcArchetypeDefinition target,
-                int amount,
-                string handwrittenRiddle = null
-            )
+            public RequestSpec(NpcArchetypeDefinition target, int amount, string riddleNode = null)
             {
                 this.target = target;
                 this.amount = amount;
-                this.handwrittenRiddle = handwrittenRiddle;
+                this.riddleNode = riddleNode;
             }
 
-            public bool HasHandwrittenRiddle => !string.IsNullOrWhiteSpace(handwrittenRiddle);
+            public string GetRiddleNode(int dayNumber, int requestNumber)
+            {
+                return string.IsNullOrWhiteSpace(riddleNode)
+                    ? $"Riddle_D{dayNumber}_T{requestNumber}"
+                    : riddleNode;
+            }
         }
 
         [SerializeField]
