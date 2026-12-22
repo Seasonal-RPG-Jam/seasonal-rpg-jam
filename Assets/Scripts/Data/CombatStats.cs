@@ -87,6 +87,15 @@ namespace VampireService.Data
             return new CombatStats(a.MaxHp + b.MaxHp, a.Attack + b.Attack, a.Defense + b.Defense);
         }
 
+        public static CombatStats operator +(CombatStats stats, StatModifier modifier)
+        {
+            return new CombatStats(
+                stats.MaxHp + modifier.MaxHp,
+                stats.Attack + modifier.Attack,
+                stats.Defense + modifier.Defense
+            );
+        }
+
         #endregion
     }
 }
