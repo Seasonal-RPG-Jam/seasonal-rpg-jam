@@ -1,0 +1,60 @@
+title: NeutralEnding
+---
+Three days have passed. It's the end of the training period.
+Considering what your supervisor threw at you, you didn't do too bad. Not amazing, but enough to get the job done.
+You hear the now recognizable footsteps of the kid as you sip your coffee. The chair creaks as he sits down next to you.
+
+New Hire: So... what are we doing today?
+
+He sounds somewhat intrigued while tired. Guess his coffee hasn't hit yet.
+
+->Explain patiently.
+	You: Well, this is when we do a quick performance review over the last few days.
+	You: It gives our client the space to share their feelings on our recent services and transactions.
+	You: I'm not sure how "Mr. Overlord" will feel about his orders, but I do think we did pretty okay this week.
+	New Hire: Oh neat!
+->Brush him off.
+	You: What do you think will happen, huh?
+	You: We did our tasks, and we didn't do to badly. Probably.
+	You: And all that's left is the review. Want to take a bet on how we did?
+	New Hire: Right... no thanks.
+
+You shoot him an annoyed look as he looks away innocently. Before you can do anything else, you can smell the stale air rising from the coffin opening in the middle of the room.
+And here it comes. The reviewer, the one and only client of this whole forsaken operation.
+Rising from the coffin like, well, like the vampire it is.
+
+You: Here we go. Strap in tight.
+//Show the Overlord Art for his dialogue? Or throughout?
+Overlord: ...
+Overlord: [i]yawn[/i]
+Overlord: ...ahem.
+Overlord: Hm. Mmmmh. [i]smacks lips[/i]
+Overlord: Well. That is... adequate. I suppose. For puny mortals.
+You can see the supervisor in the back, taking notes on their clipboard. You try to ignore the sweat that is slowly cooling on your lower back.
+This is fine. Adequate is just fine.
+Overlord: But you should know better! You should DO better!
+Overlord: I expect nothing but excellence, do you understand!
+New Hire: But uhm, sir? I mean-
+You: Shut up kid.
+Overlord: What was that? Did I hear an insect buzzing? Off with you! Vermin, the lot of them!
+
+And with that, they're gone. Your legs might have wobbled a bit, but who could blame you. That's more than just one bullet dodged. You feel like you just ran a marathon while dodging a hundred of them.
+You turn around to the kid, still standing there, mouth agape. At least he's not your problem anymore.
+
+->Say goodbye.
+	You: Well kid. Lets hope you learned enough, huh? Maybe enough to look for a different job? Pfft. Yeah. Didn't think so. Anyways. It's time for me to leave. See you around. Hopefully.
+->Just leave.
+
+The supervisor steps up behind you, retirement documents already filled out.
+Supervisor: Agent 13, it was a pleasure working with you. I am sad to see you go, I really am! And I hope you forgive us for skipping the party. Never a quiet minute here, yes? Here you go. Enjoy the complimentary coffee on your way out!
+
+<<jump Ending2>>
+===
+
+
+title: Ending2
+---
+THE END.
+
+3/5 stars, you did okay!
+===
