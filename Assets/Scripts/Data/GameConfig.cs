@@ -16,6 +16,7 @@ namespace VampireService.Data
         [SerializeField, Min(1)]
         private int failuresToEndDay = 3;
 
+        // Granted on a thumbs-up day (every request met).
         [SerializeField, Min(0)]
         private int statTokensPerSuccess = 3;
 
@@ -23,15 +24,21 @@ namespace VampireService.Data
         [SerializeField]
         private AgentDefinition[] agents = Array.Empty<AgentDefinition>();
 
+        // The GDD has both "spend 1 energy on a win" and "sit out the rest of the day on a win".
+        // Off follows the energy rule.
+        [SerializeField]
+        private bool agentRestsAfterWin;
+
         [Header("NPCs")]
         [SerializeField]
         private CombatStats defaultNpcStats = new CombatStats(2, 2, 2);
 
+        // How many NPCs spawn on top of the riddle targets.
         [SerializeField, Min(0)]
-        private int minNpcsPerBloodType = 1;
+        private int minExtraNpcs = 3;
 
-        [SerializeField, Min(1)]
-        private int maxNpcsPerBloodType = 10;
+        [SerializeField, Min(0)]
+        private int maxExtraNpcs = 10;
 
         [Header("Combat")]
         [SerializeField]
@@ -47,11 +54,13 @@ namespace VampireService.Data
         private int maxCombatRounds = 20;
 
         [Header("Endings")]
+        [Tooltip("Total correct blood types across the run needed for the good ending.")]
         [SerializeField, Min(0)]
-        private int goodEndingMinSuccesses = 3;
+        private int goodEndingMinScore = 7;
 
+        [Tooltip("At or below this total gives the bad ending. Anything between is neutral.")]
         [SerializeField, Min(0)]
-        private int badEndingMaxSuccesses = 0;
+        private int badEndingMaxScore = 2;
 
         public IReadOnlyList<DayScenario> Days => days;
         public int NumberOfDays => days?.Length ?? 0;
@@ -59,18 +68,22 @@ namespace VampireService.Data
         public int StatTokensPerSuccess => statTokensPerSuccess;
 
         public IReadOnlyList<AgentDefinition> Agents => agents;
+        public bool AgentRestsAfterWin => agentRestsAfterWin;
 
         public CombatStats DefaultNpcStats => defaultNpcStats;
-        public int MinNpcsPerBloodType => minNpcsPerBloodType;
-        public int MaxNpcsPerBloodType => maxNpcsPerBloodType;
+        public int MinExtraNpcs => minExtraNpcs;
+        public int MaxExtraNpcs => maxExtraNpcs;
 
         public CombatSide FirstAttacker => firstAttacker;
         public int AdvantageAttackBonus => advantageAttackBonus;
         public int DisadvantageAttackPenalty => disadvantageAttackPenalty;
         public int MaxCombatRounds => maxCombatRounds;
 
-        public int GoodEndingMinSuccesses => goodEndingMinSuccesses;
-        public int BadEndingMaxSuccesses => badEndingMaxSuccesses;
+        public int GoodEndingMinScore => goodEndingMinScore;
+        public int BadEndingMaxScore => badEndingMaxScore;
+
+        public int MaxScore =>
+            days == null ? 0 : days.Where(d => d != null).Sum(d => d.Requests.Count);
 
         public AgentDefinition GetAgent(BloodType specialty)
         {
@@ -92,21 +105,20 @@ namespace VampireService.Data
 
             ValidateAgents(problems);
 
-            if (minNpcsPerBloodType > maxNpcsPerBloodType)
+            if (minExtraNpcs > maxExtraNpcs)
+            {
+                problems.Add($"Min extra NPCs ({minExtraNpcs}) is above max ({maxExtraNpcs}).");
+            }
+
+            // Skipped until days have requests, otherwise a fresh config always warns.
+            if (MaxScore > 0 && goodEndingMinScore > MaxScore)
             {
                 problems.Add(
-                    $"Min NPCs per blood type ({minNpcsPerBloodType}) is above max ({maxNpcsPerBloodType})."
+                    $"Good ending needs {goodEndingMinScore} but the days only have {MaxScore} requests."
                 );
             }
 
-            if (goodEndingMinSuccesses > NumberOfDays)
-            {
-                problems.Add(
-                    $"Good ending needs {goodEndingMinSuccesses} successes but there are only {NumberOfDays} days."
-                );
-            }
-
-            if (badEndingMaxSuccesses >= goodEndingMinSuccesses)
+            if (badEndingMaxScore >= goodEndingMinScore)
             {
                 problems.Add("Bad ending threshold overlaps the good ending threshold.");
             }
@@ -153,8 +165,8 @@ namespace VampireService.Data
             DayScenario[] days,
             AgentDefinition[] agents,
             CombatStats? defaultNpcStats = null,
-            int minNpcsPerBloodType = 1,
-            int maxNpcsPerBloodType = 10
+            int minExtraNpcs = 3,
+            int maxExtraNpcs = 10
         )
         {
             var config = CreateInstance<GameConfig>();
@@ -162,9 +174,8 @@ namespace VampireService.Data
             config.days = days;
             config.agents = agents;
             config.defaultNpcStats = defaultNpcStats ?? new CombatStats(2, 2, 2);
-            config.minNpcsPerBloodType = minNpcsPerBloodType;
-            config.maxNpcsPerBloodType = maxNpcsPerBloodType;
-            config.goodEndingMinSuccesses = days?.Length ?? 0;
+            config.minExtraNpcs = minExtraNpcs;
+            config.maxExtraNpcs = maxExtraNpcs;
             return config;
         }
     }

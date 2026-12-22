@@ -1,6 +1,6 @@
 using VampireService.Data.Enums;
 
-namespace VampireService
+namespace VampireService.Systems.Combat
 {
     public readonly struct CombatTurn
     {

@@ -2,7 +2,7 @@ using System;
 using VampireService.Data;
 using VampireService.Data.Enums;
 
-namespace VampireService
+namespace VampireService.Systems.Combat
 {
     // Snapshot of one side going into a fight. Built from AgentState / NpcInstance once those exist.
     public readonly struct Combatant
