@@ -10,8 +10,8 @@ using Yarn.Unity;
 
 namespace VampireService.Presentation
 {
-    // Everything the Overlord says outside of Yarn dialogue: the day's riddles, his judgment,
-    // the ending, and riddle reviews from the map's Consult button.
+    // The Overlord's screens: the day's riddles, his judgment, the ending, and riddle reviews
+    // from the map's Consult button. Judgments and endings play their Yarn dialogue first.
     public sealed class OverlordPresenter : MonoBehaviour
     {
         [Serializable]
@@ -47,6 +47,9 @@ namespace VampireService.Presentation
         private BattlePresenter battle;
 
         [SerializeField]
+        private OverlordDialogue dialogue;
+
+        [SerializeField]
         private YarnProject yarnProject;
 
         [SerializeField]
@@ -59,8 +62,8 @@ namespace VampireService.Presentation
         [SerializeField]
         private bool skipDayIntro;
 
-        // Placeholders until the success and failure nodes run through Yarn.
-        [Header("Judgment Lines")]
+        // Only shown when a day has no Yarn node yet.
+        [Header("Placeholder Judgment Lines")]
         [SerializeField, TextArea]
         private string goodDayLine =
             "Mmm... exquisite. Perhaps you aren't entirely useless after all.";
@@ -124,11 +127,11 @@ namespace VampireService.Presentation
 
                 // The day can end on the last dispatch, so let that fight finish playing first.
                 case GamePhase.DayResult when !battle.IsPlaying:
-                    ShowDayResult(Flow.LastOutcome);
+                    ShowDayResult(Flow.LastOutcome).Forget();
                     break;
 
                 case GamePhase.Ending when !battle.IsPlaying:
-                    ShowEnding(Flow.FinalEnding ?? EndingType.Neutral);
+                    ShowEnding(Flow.FinalEnding ?? EndingType.Neutral).Forget();
                     break;
             }
         }
@@ -138,14 +141,17 @@ namespace VampireService.Presentation
             ShowForPhase(Flow.Phase.Value);
         }
 
-        private void ShowDayResult(DayOutcome outcome)
+        private async YarnTask ShowDayResult(DayOutcome outcome)
         {
-            string line = outcome.Rating switch
-            {
-                DayRating.Good => goodDayLine,
-                DayRating.Neutral => neutralDayLine,
-                _ => badDayLine,
-            };
+            bool played = await dialogue.PlayDayResult(outcome, Flow.Run.TotalScore);
+
+            // The scene can unload while he's still talking.
+            if (this == null)
+                return;
+
+            string text = $"{outcome.Score}/{outcome.MaxScore} correct.";
+            if (!played)
+                text = $"{PlaceholderLine(outcome.Rating)}\n\n{text}";
 
             string penalty =
                 outcome.Consequence != null
@@ -156,15 +162,29 @@ namespace VampireService.Presentation
             bossScreen = BossScreen.DayResult;
             bossView.ShowDayEvaluation(
                 outcome.Rating == DayRating.Good,
-                $"{line}\n\n{outcome.Score}/{outcome.MaxScore} correct.",
+                text,
                 outcome.StatTokens,
                 penalty,
                 overlordPortrait
             );
         }
 
-        private void ShowEnding(EndingType ending)
+        private string PlaceholderLine(DayRating rating)
         {
+            return rating switch
+            {
+                DayRating.Good => goodDayLine,
+                DayRating.Neutral => neutralDayLine,
+                _ => badDayLine,
+            };
+        }
+
+        private async YarnTask ShowEnding(EndingType ending)
+        {
+            bool played = await dialogue.PlayEnding(ending, Flow.Run.TotalScore);
+            if (this == null)
+                return;
+
             var text = ending switch
             {
                 EndingType.Good => goodEnding,
@@ -179,7 +199,7 @@ namespace VampireService.Presentation
             bossView.ShowEnding(
                 ending,
                 text.title,
-                $"{text.epilogue}\n\n{tally}",
+                played ? tally : $"{text.epilogue}\n\n{tally}",
                 overlordPortrait
             );
         }

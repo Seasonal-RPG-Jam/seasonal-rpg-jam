@@ -75,7 +75,7 @@
     </ui:VisualElement>
     <ui:VisualElement name="ModalLayer" picking-mode="Ignore" enabled="true" class="full-screen-layer">
         <ui:Instance template="BossNpcModal" name="BossNpcModal" picking-mode="Ignore" class="modal-backdrop" style="display: none;"/>
-        <ui:Instance template="DialogueOverlay" name="DialogueOverlay" class="full-screen-layer" style="top: 92px; display: none;"/>
+        <ui:Instance template="DialogueOverlay" name="DialogueOverlay" picking-mode="Ignore" class="full-screen-layer" style="top: 92px; display: none;"/>
         <ui:Instance template="SettingsModal" picking-mode="Ignore" name="SettingsModalInstance" class="full-screen-layer" style="top: 80px; left: 10%; right: 10%; display: none;"/>
     </ui:VisualElement>
 </ui:UXML>

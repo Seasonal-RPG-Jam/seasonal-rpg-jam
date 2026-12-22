@@ -785,6 +785,7 @@ GameObject:
   - component: {fileID: 585030130}
   - component: {fileID: 585030129}
   - component: {fileID: 585030127}
+  - component: {fileID: 585030136}
   m_Layer: 0
   m_Name: Presenters
   m_TagString: Untagged
@@ -823,6 +824,7 @@ MonoBehaviour:
   bossView: {fileID: 558247552}
   mapView: {fileID: 558247550}
   battle: {fileID: 585030130}
+  dialogue: {fileID: 585030136}
   yarnProject: {fileID: 7545569452688597077, guid: 046f03958a2b0dc4585704e5576a1dfd, type: 3}
   overlordPortrait: {fileID: -5546892641813205093, guid: 48b92399d84b36c4daebbe1084d50ffa, type: 3}
   mainMenuScene: MainMenu
@@ -927,6 +929,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &585030136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 585030126}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ba78fe76f0642dbb84dd24ab6947a80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: VampireService.Runtime::VampireService.Presentation.OverlordDialogue
+  runner: {fileID: 558247556}
 --- !u!1 &849287300
 GameObject:
   m_ObjectHideFlags: 0

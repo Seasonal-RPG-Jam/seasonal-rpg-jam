@@ -1,0 +1,48 @@
+title: Overlord_Variables
+---
+// The game sets these before each Overlord node plays. This node never runs.
+<<declare $day_score = 0>>
+<<declare $day_rating = "neutral">>
+<<declare $total_score = 0>>
+<<declare $ending = "neutral">>
+===
+title: Overlord_D1_Result
+---
+<<if $day_rating == "good">>
+    Overlord: Mmm... exquisite. Perhaps you aren't entirely useless after all. #emotion:Happy
+<<elseif $day_rating == "neutral">>
+    Overlord: Passable. Barely. I expect better tomorrow. #emotion:Neutral
+<<else>>
+    Overlord: Is this some kind of joke? I asked for a meal, not your excuses. #emotion:Angry
+<<endif>>
+===
+title: Overlord_D2_Result
+---
+<<if $day_rating == "good">>
+    Overlord: Mmm... exquisite. Perhaps you aren't entirely useless after all. #emotion:Happy
+<<elseif $day_rating == "neutral">>
+    Overlord: Passable. Barely. I expect better tomorrow. #emotion:Neutral
+<<else>>
+    Overlord: Is this some kind of joke? I asked for a meal, not your excuses. #emotion:Angry
+<<endif>>
+===
+title: Overlord_D3_Result
+---
+<<if $day_rating == "good">>
+    Overlord: Mmm... exquisite. Perhaps you aren't entirely useless after all. #emotion:Happy
+<<elseif $day_rating == "neutral">>
+    Overlord: Passable. Barely. I expect better tomorrow. #emotion:Neutral
+<<else>>
+    Overlord: Is this some kind of joke? I asked for a meal, not your excuses. #emotion:Angry
+<<endif>>
+===
+title: Overlord_Ending
+---
+<<if $ending == "good">>
+    Overlord: (good ending line) #emotion:Happy
+<<elseif $ending == "neutral">>
+    Overlord: (neutral ending line) #emotion:Neutral
+<<else>>
+    Overlord: (bad ending line) #emotion:Angry
+<<endif>>
+===
