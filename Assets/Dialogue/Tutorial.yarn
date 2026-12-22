@@ -1,0 +1,118 @@
+title: Tutorial
+---
+You: Okay, kiddo, you caught us at the busiest time of the year.
+You: I'm gonna run this through with you real quick, so listen up, we got orders to fill!
+
+The new hire gulps and nods nervously as he sits on the chair you pulled out for him.
+
+You: First things first. Every morning "Mr. Overlord" sends us three requests within his brief.
+You: The problems are: one, he's got rather... [i]precise[/i] tastes, and two, he doesn't talk like you and me.
+
+New Hire: Wait, what do you-
+
+->Hang on, I'm just about to explain.
+->Just shut up and listen.
+
+You hand him the brief as he looks at it bewildered.
+// The name "brief" should be changed to the document that UI/UX decides to go with. This would be where it pops up so the player can see it and access it at any time.
+
+You: See what I mean? That's some antediluvian language.
+// From here on, the specific UI features should be shown with the dialogue.
+// The map is brought up.
+You: We'll come back to that in a bit.
+You: Anyway, check out this map on the screen.
+You: We've got four areas to search for the right kind of blood that "Mr. Overlord" desires.
+You: The Business District, the Park, the Entertainment Sector, and good ol' Suburbia.
+You: You'll find a list of all the targets-
+
+New Hire: You mean, people?
+
+->We call them targets here. Nothing personal.
+->Stop interrupting me!
+
+He seems perturbed, but remains silent.
+
+You: As I was saying, these are all the targets available around these areas throughout the day.
+You: Important thing is, "Mr. Overlord" sometimes wants those hanging around when the sun rises, and other times just before the sun sets.
+You: Now, let's tackle the first request of the day.
+// This is the part a target description is pulled up, which would be the answer for the first riddle: Dog Walker.
+You: We can get more info about the targets by clicking on their report card, helpfully compiled by our surveillance team.
+You: This is a target report for the Dog Walker. Take a read.
+
+// Focus on the archetype icons. Not sure if there's a way to show all three if only one card is pulled up. Or maybe it can state Brute, Techie, Charmer on hover.
+You: You see this little icon at the side?
+You: Yeah, based on our research, we discovered three kinds of personal embodiments.
+You: The Brute, the Techie, and the Charmer. 
+You: Self-explanatory, really.
+
+The look on the new hire's face says otherwise.
+
+You: Ugh, fine. I'll go into more detail when we get to our dispatch agents.
+
+You: But eyes on the prize, kid!
+You: I don't wanna toot my own horn or anything, but I'd say we got a match here.
+// Maybe both riddle and target card are pulled up side-by-side?
+You: [i]Where golden light meets golden leaves[/i]
+You: That sounds like the Park at dusk to me.
+You: [i]I seek all those who love to live;[/i]
+You: We got ourselves a happy one. Lucky devil.
+You: [i]One who trusts their own body most,[/i]
+You: Clearly a Brute.
+You: [i]Finding the jolliest of companies,[/i]
+You: [i]In man’s best friend.[/i]
+You: Isn't that obvious it's a dog lover, or walker, or whatever?
+// Target should be locked in or chosen here. Tracking is needed to record whether it was the correct or wrong target.
+
+New Hire: I guess so...?
+
+You eyeball the kid, wondering if he's really up to the task. Where the hell do they find these new recruits? You should probably have a word with your supervisor about that.
+
+With feigned enthusiasm, which isn't much at all, you explain the next steps.
+
+You: Great! Since we've located our target, we gotta choose the right agent to acquire their blood.
+
+A slight shudder runs through the new hire's spine as you mention the word "blood".
+
+->How about "the elixir"?
+    You try your best to hide your sarcasm. Sometimes, the Overlord [i]does[/i] use that term.
+    New Hire: Y-yeah, that works for me...
+->Come on, you're not one of those softies, are you?
+    New Hire: N-n-no! Of course not!
+
+// Bring up the agent cards for the day.
+You: Here are the agents you have at hand and their stats.
+You: Human resources is running low, so you only get three of these buggers a day.
+You: Once they've been dispatched for an extraction, you're left with those that haven't been sent out yet.
+You: So, pick wisely!
+
+You: Remember the Dog Walker being a Brute?
+You: Well, I'm only gonna say this once, so try remembering this.
+You: Brutes work best against Charmers, Charmers work best against Techies, and Techies work best against Brutes.
+
+New Hire: What about Brutes against Brutes, and the like?
+You shrug.
+You: Eh! Not amazing, but not bad either.
+
+You: We'll select our Techie agent for this one.
+You: Then, let's sit back, relax, and enjoy the show.
+// Agent is selected and battle plays out.
+// The target is acquired successfully, and there needs to be tracking for how the battle was resolved (i.e. success/failure).
+You: We nabbed that one easily! And the extraction was a success. But was it really a success overall?
+New Hire: I think so...?
+
+You: Hmm, put that thought on hold for a minute. Thing is, we won't know whether "Mr. Overlord" is pleased until the sun sets, 'cause he's napping now, isn't he?
+New Hire: Ohh!!
+You: It's not rocket science, lil dude.
+New Hire: Sorry.
+You: Anyway, as much as I hate to say this, sometimes things go badly. You got the wrong target. Or the extraction didn't go as planned. Or worse, both.
+You: "Mr. Overlord" gives us a report of how well we did overall with his three tasting samples at the end of the day.
+
+New Hire: What happens if we don't do well?
+
+->Reassure him.
+    You: Hey now, it's not gonna help to think like that. Think like a winner!
+->Scare him.
+	You: Oh, heh. (whispers ominously) Stuff you DO NOT want to know.
+
+You: No more questions? Good. Then, one down, two more to go. Let's see who our second target is, shall we?
+===
