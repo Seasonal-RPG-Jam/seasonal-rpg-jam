@@ -9,6 +9,7 @@
             <ui:Button text="Settings" name="Btn_Settings" class="button" style="font-size: 36px; color: rgb(0, 0, 0);"/>
             <ui:Button text="Quit" name="Btn_Quit" class="button" style="font-size: 36px; color: rgb(0, 0, 0);"/>
         </ui:VisualElement>
+        <ui:Label text="Version #" name="version-label" style="color: rgb(255, 255, 255);"/>
     </ui:VisualElement>
     <ui:Instance template="SettingsModal" name="SettingsModalInstance" picking-mode="Ignore" class="full-screen-layer" style="display: flex; top: 80px; left: 10%; right: 10%;"/>
 </ui:UXML>
