@@ -1,0 +1,68 @@
+title: GoodEnding
+---
+Three days have passed. It's the end of the training period.
+You crushed it! Even with a pesky new hire to train, you outperformed your other senior agents with ease!
+Are you surprised? No.
+You hear the now recognizable footsteps of the kid as you sip your coffee. The chair creaks as he sits down next to you.
+
+New Hire: Good morning! What are we doing today?
+
+He's quite enthuastic today. Also not surprising.
+
+->Explain patiently.
+	You: Good morning to you too. Today is Review Day. This is when we do a quick performance review over the last few days.
+	You: It gives our client the space to share their feelings on our recent services and transactions.
+	You: Even with our dear, dour "Mr. Overlord" - I actually expect a glowing review this time.
+	New Hire: Me too! Can't imagine a bad review after this week.
+->Brush him off.
+	You: What do you think will happen, huh?
+	You: We did our tasks, and despite everything ... we didn't do bad. On the contrary.
+	You: And all that's left is the review. Want to take a bet on how we did?
+	New Hire: I don't think I have to!
+
+You shoot he an amused look as he looks away innocently. Before you can do anything else, you can smell the stale air rising from the coffin opening in the middle of the room.
+And here it comes. The reviewer, the one and only client of this whole forsaken operation.
+Rising from the coffin like, well, like the vampire it is.
+
+You: Here we go. Strap in tight.
+//Show the Overlord Art for his dialogue? Or throughout?
+Overlord: ...
+Overlord: [i]yawn[/i]
+Overlord: ...ahem.
+Overlord: Hm. Oh. OH! [i]smacks lips[/i]
+Overlord: Magnificent! Fabulous! Exhilarating! 
+You can see the supervisor in the back, taking notes on their clipboard. You try to supress your smirk - you're sure this is going to be one for the record books. You can't remember anyone getting [i]three[/i] positive adjectives in one review since that time you returned from vacation and managed to pour all your energy into work.
+A fitting last note on your resume.
+Overlord: Mh, hhhmmm! So ... tasty!
+You: (whisper) Uh oh. That's four adjectives. That's a bit too much ...
+Overlord: BUT! Why so little?! Huh?? Why?! WHY?!
+New Hire: But uhm, sir? I mean-
+You: Shut up kid.
+Overlord: What was that? Dare you complain?? I am the one who complains! Too little! Too good!
+
+->Stay quiet.
+	Not the first time they threw a fit, not the first time the feeding contract had to be amended and numbers were raised. It's gonna be alright. Probably. If you wish for it hard enough.
+->De-escalate.
+	You: Sir, I am sure management will happily take up your complaint and re-negotiate your contract. I would not wish for you to waste precious dark hours on this minor inconvenience.
+	Seconds tick by. Sweat pools in your lower back. You pray the kid gets the drift and doesn't speak up again.
+
+Finally, your prayers are answered. With a scoff and the promise of future grief, it's over, they're gone. Your legs might have wobbled a bit, but who could blame you. That's more than just one bullet dodged. You feel like you ran a marathon while dodging a hundred of them.
+You turn around to the kid, still standing there, mouth agape. At least he's not your problem anymore. Neither is that nasty client.
+
+->Say goodbye.
+	You: Well kid. Lets hope you learned enough, huh? Maybe enough to look for a different job? Pft. Yeah. Didn't think so. Anyways. It's time for me to leave. See you around. Hopefully.
+->Just leave.
+
+The supervisor steps up behind you, retirement documents already filled out.
+Supervisor: Agent 13, it was a pleasure working with you. I am sad to see you go, I really am! And I hope you forgive us for skipping the party. After all, someone just dumped a bunch of contract work on me, yes? Here you go. Enjoy the complimentary coffee on your way out!
+
+<<jump Ending3>>
+===
+
+
+title: Ending3
+---
+THE END.
+
+5/5 stars, amazing work!
+===

@@ -46,7 +46,7 @@ There's something there, in the angle of their look. In the space between you tw
 	You: Can't say it was a pleasure. But hey, maybe I can at least give you indigestion.
 	You did want to go out with a quip, right? Make the supervisor roll their eyes one more time. That's the last thing you see before something moves incredibly fast, and everything turns dark.
 	You might have heard a scream, but that surely wasn't you.
-	<<jump Ending_1>>
+	<<jump Ending1>>
 ->Step backward. Young blood is tastier, isn't it?
 	You: Sorry kid. But you really shouldn't have distracted me that much.
 	He starts to turn toward you, but you're relieved he doesn't quite make it, as the Overlord is faster. It would have been harder to know you were the last thing he saw.
