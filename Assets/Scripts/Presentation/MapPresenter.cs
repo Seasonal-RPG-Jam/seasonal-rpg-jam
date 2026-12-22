@@ -6,7 +6,7 @@ using VampireService.Data.Enums;
 using VampireService.Model;
 using VampireService.UI;
 
-namespace VampireService.Presentation
+namespace VampireService
 {
     // Pins, the blood cooler and the day counter. Turn off GameMapView's "Spawn Targets On Start",
     // otherwise its Start clears these pins.
@@ -46,7 +46,13 @@ namespace VampireService.Presentation
                 string id = PinId(npc);
                 var archetype = npc.Archetype;
 
-                mapView.SpawnMapPin(id, archetype.MapPosition, npc.Name, archetype.District, archetype.Icon);
+                mapView.SpawnMapPin(
+                    id,
+                    archetype.MapPosition,
+                    npc.Name,
+                    archetype.District,
+                    archetype.Icon
+                );
                 dayBindings.Add(npc.Status.Subscribe(status => mapView.SetPinStatus(id, status)));
             }
 
