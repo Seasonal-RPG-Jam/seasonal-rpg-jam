@@ -2,95 +2,100 @@
 }
 
 .dialogue-backdrop {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    top: 0;
-    background-color: rgba(8, 6, 12, 0.55);
+    flex-grow: 1;
+    flex-direction: column;
     justify-content: flex-end;
     align-items: center;
-    padding-bottom: 32px;
+    background-color: rgba(8, 6, 12, 0.55);
+    padding: 20px 24px 36px 24px;
 }
 
-.dialogue-box{
+.dialogue-box {
     width: 1200px;
     max-width: 90%;
     min-height: 240px;
     flex-direction: row;
     padding: 24px;
-    background-color: rgba(18,14,24,0.96);
+    background-color: rgba(18, 14, 24, 0.96);
     border-width: 2px;
-    border-color: rgb(155,35,55);
+    border-color: rgb(155, 35, 55);
     border-radius: 12px;
 }
 
-.dialogue-portrait-frame{
+.dialogue-portrait-frame {
     width: 190px;
     height: 190px;
-    background-color: rgb(30,24,38);
+    background-color: rgb(30, 24, 38);
     border-width: 2px;
-    border-color: rgb(95,70,105);
+    border-color: rgb(95, 70, 105);
     border-radius: 8px;
     margin-right: 24px;
-    flex-shrink: 0
+    flex-shrink: 0;
 }
 
-.dialogue-content{
+.dialogue-content {
     flex-grow: 1;
     flex-direction: column;
     justify-content: space-between;
 }
 
-.dialogue-speaker-name{
+.dialogue-speaker-name {
     color: rgb(235, 65, 85);
-    font-size: 22px;
+    font-size: 36px;
     -unity-font-style: bold;
     letter-spacing: 2px;
     margin-bottom: 8px;
 }
 
-.dialogue-line-text{
-    color: rgb(240,232,232);
-    font-size: 20px;
+.dialogue-line-text {
+    color: rgb(240, 232, 232);
+    font-size: 28px;
     white-space: normal;
     margin-bottom: 16px;
 }
 
-.dialogue-options-container{
+.dialogue-options-container {
     flex-direction: column;
     margin-bottom: 12px;
+    flex-shrink: 0;
 }
 
-.dialogue-option-btn{
-    height: 42px;
-    margin-bottom: 8px;
-    padding-left: 16px;
-    padding-right: 16px;
-    background-color: rgb(38,28,46);
+.dialogue-option-btn {
+    min-height: 42px;
+    white-space: normal;
+    margin-top: 6px;
+    padding: 8px 12px;
+    background-color: rgb(38, 28, 46);
     border-width: 1px;
-    border-color: rgb(140,45,65);
+    border-color: rgb(140, 45, 65);
     border-radius: 6px;
-    color: rgb(245,240,240);
+    color: rgb(245, 240, 240);
     font-size: 17px;
     -unity-text-align: middle-left;
 }
 
-.dialogue-option-btn:hover{
-    background-color: rgb(145,25,45);
-    border-color: rgb(235,90,110);
+.dialogue-option-btn:hover {
+    background-color: rgb(145, 25, 45);
+    border-color: rgb(235, 90, 110);
 }
 
-.dialogue-next-btn{
+.dialogue-next-btn {
     align-self: flex-end;
     height: 42px;
-    background-color: rgb(155,25,45);
+    background-color: rgb(155, 25, 45);
     color: white;
     font-size: 16px;
     -unity-font-style: bold;
     border-radius: 6px;
 }
 
-.dialogue-next-btn:hover{
-    background-color: rgb(185,35,58);
+.dialogue-next-btn:hover {
+    background-color: rgb(185, 35, 58);
+}
+
+.dialogue-next-btn:hover,
+.dialogue-next-btn:focus,
+.dialogue-option-btn:hover,
+.dialogue-option-btn:focus {
+    border-color: rgb(245, 195, 65);
 }

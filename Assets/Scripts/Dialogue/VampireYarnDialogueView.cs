@@ -43,18 +43,23 @@ namespace VampireService.Dialogue
             var root = _hudDocument.rootVisualElement;
             if (root == null) return;
 
-            _backdrop = root.Q<VisualElement>("DialogueBackdrop");
-            _portraitFrame = root.Q<VisualElement>("PortraitFrame");
-            _layeredPortraitRoot = root.Q<VisualElement>("SpeakerLayeredPortrait");
-            _speakerLabel = root.Q<Label>("Lbl_SpeakerName");
-            _lineLabel = root.Q<Label>("Lbl_DialogueLine");
-            _optionsContainer = root.Q<VisualElement>("OptionsContainer");
-            _nextButton = root.Q<Button>("Btn_NextLine");
+            _backdrop = root.Q<VisualElement>("DialogueOverlay");
+            if (_backdrop != null)
+            {
+                _portraitFrame = _backdrop.Q<VisualElement>("PortraitFrame");
+                _layeredPortraitRoot = _backdrop.Q<VisualElement>("SpeakerLayeredPortrait");
+                _speakerLabel = _backdrop.Q<Label>("Lbl_SpeakerName");
+                _lineLabel = _backdrop.Q<Label>("Lbl_DialogueLine");
+                _optionsContainer = _backdrop.Q<VisualElement>("OptionsContainer");
+                _nextButton = _backdrop.Q<Button>("Btn_NextLine");
+            }
 
             if (_nextButton != null)
             {
+                _nextButton.focusable = true;
                 _nextButton.RegisterCallback<ClickEvent>(HandleNextClicked);
                 _nextButton.RegisterCallback<PointerEnterEvent>(_ => RuntimeManager.PlayOneShot(_hoverSound));
+                _nextButton.RegisterCallback<FocusInEvent>(_ => RuntimeManager.PlayOneShot(_hoverSound));
             }
 
             HideOverlay();
@@ -79,6 +84,7 @@ namespace VampireService.Dialogue
 
             _optionsContainer?.Clear();
             if (_nextButton != null) _nextButton.style.display = DisplayStyle.Flex;
+            _nextButton?.Focus();
 
             string speaker = dialogueLine.CharacterName;
             Emotion emotion = ParseEmotionFromTags(dialogueLine.Metadata);
@@ -111,17 +117,19 @@ namespace VampireService.Dialogue
             if (_optionsContainer == null) return null;
 
             _optionsContainer.Clear();
-
+        
             for (int i = 0; i < dialogueOptions.Length; i++)
             {
                 DialogueOption option = dialogueOptions[i];
                 if (!option.IsAvailable) continue;
 
                 Button optionBtn = new Button();
+                optionBtn.focusable = true;
                 optionBtn.text = option.Line.TextWithoutCharacterName.Text;
                 optionBtn.AddToClassList("dialogue-option-btn");
 
                 optionBtn.RegisterCallback<PointerEnterEvent>(_ => RuntimeManager.PlayOneShot(_hoverSound));
+                optionBtn.focusable = true;
                 optionBtn.RegisterCallback<ClickEvent>(_ =>
                 {
                     RuntimeManager.PlayOneShot(_optionSelectSound);
@@ -130,6 +138,34 @@ namespace VampireService.Dialogue
 
                 _optionsContainer.Add(optionBtn);
             }
+
+            Button firstOption = null;
+
+            for (int i = 0; i < dialogueOptions.Length; i++)
+            {
+                DialogueOption option = dialogueOptions[i];
+                if (!option.IsAvailable) continue;
+
+                Button optionBtn = new Button();
+                optionBtn.text = option.Line.TextWithoutCharacterName.Text;
+                optionBtn.focusable = true;
+                optionBtn.AddToClassList("dialogue-option-btn");
+
+                optionBtn.RegisterCallback<PointerEnterEvent>(_ => RuntimeManager.PlayOneShot(_hoverSound));
+                optionBtn.RegisterCallback<FocusInEvent>(_ => RuntimeManager.PlayOneShot(_hoverSound));
+                optionBtn.RegisterCallback<ClickEvent>(_ =>
+                {
+                    RuntimeManager.PlayOneShot(_optionSelectSound);
+                    _selectedOption = option;
+                });
+
+                _optionsContainer.Add(optionBtn);
+                if (firstOption == null)
+                    firstOption = optionBtn;
+            }
+
+            firstOption?.Focus();
+
 
             while (_selectedOption == null && !cancellationToken.IsNextContentRequested)
             {

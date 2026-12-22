@@ -16,10 +16,13 @@ New Hire: Wait, what do you-
 You hand him the brief as he looks at it bewildered.
 // The name "brief" should be changed to the document that UI/UX decides to go with. This would be where it pops up so the player can see it and access it at any time.
 
+<<tut_highlight GameUI "GoalsPane">>
 You: See what I mean? That's some antediluvian language.
 // From here on, the specific UI features should be shown with the dialogue.
 // The map is brought up.
 You: We'll come back to that in a bit.
+
+<<tut_show_map GameUI>>
 You: Anyway, check out this map on the screen.
 You: We've got four areas to search for the right kind of blood that "Mr. Overlord" desires.
 You: The Business District, the Park, the Entertainment Sector, and good ol' Suburbia.
@@ -37,6 +40,7 @@ You: Important thing is, "Mr. Overlord" sometimes wants those hanging around whe
 You: Now, let's tackle the first request of the day.
 // This is the part a target description is pulled up, which would be the answer for the first riddle: Dog Walker.
 You: We can get more info about the targets by clicking on their report card, helpfully compiled by our surveillance team.
+<<tut_inspect_dogwalker GameUI>>
 You: This is a target report for the Dog Walker. Take a read.
 
 // Focus on the archetype icons. Not sure if there's a way to show all three if only one card is pulled up. Or maybe it can state Brute, Techie, Charmer on hover.
@@ -80,6 +84,7 @@ A slight shudder runs through the new hire's spine as you mention the word "bloo
     New Hire: N-n-no! Of course not!
 
 // Bring up the agent cards for the day.
+<<tut_show_agents GameUI>>
 You: Here are the agents you have at hand and their stats.
 You: Human resources is running low, so you only get three of these buggers a day.
 You: Once they've been dispatched for an extraction, you're left with those that haven't been sent out yet.
@@ -97,6 +102,7 @@ You: We'll select our Techie agent for this one.
 You: Then, let's sit back, relax, and enjoy the show.
 // Agent is selected and battle plays out.
 // The target is acquired successfully, and there needs to be tracking for how the battle was resolved (i.e. success/failure).
+<<tut_resolve_dogwalker GameUI>>
 You: We nabbed that one easily! And the extraction was a success. But was it really a success overall?
 New Hire: I think so...?
 

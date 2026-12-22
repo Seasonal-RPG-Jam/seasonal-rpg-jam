@@ -17,6 +17,7 @@ namespace VampireService.UI
         [SerializeField] private RiddleCardPresenter _riddlePresenter;
         [SerializeField] private NpcCardView _npcCardView;
         [SerializeField] private BossNpcView _bossView;
+        [SerializeField] private TutorialDirector _tutorialDirector;
 
         [Header("Flow")]
         [SerializeField] private bool _startAtOnboarding = true;
@@ -45,6 +46,9 @@ namespace VampireService.UI
         {
             if (_hudDocument == null)
                 _hudDocument = GetComponent<UIDocument>();
+
+            if (_tutorialDirector == null)
+                _tutorialDirector = GetComponent<TutorialDirector>();
         }
 
         private void OnEnable()
@@ -73,12 +77,8 @@ namespace VampireService.UI
             {
                 _stageIndex = 0;
                 _mapView?.SetLinearStage(_stageIndex);
-                RefreshDistrictCountsForDay(1);
-                _bossView?.ShowRiddleReview(
-                    "Review the clue in the top-left window, pair an agent with a map target, and fill the cooler.",
-                    _overlordPortrait
-                );
-                _hudDocument?.rootVisualElement?.Q<Button>("Btn_BossContinue")?.Focus();
+                PrepareDayData(1);
+                _tutorialDirector?.StartTutorial();
             }
             else
             {
@@ -87,6 +87,15 @@ namespace VampireService.UI
         }
 
         private void EnterDayStage(int dayNumber)
+        {
+            _stageIndex = (dayNumber * 2) - 1;
+            _mapView?.SetLinearStage(_stageIndex);
+            PrepareDayData(dayNumber);
+
+            _hudDocument?.rootVisualElement?.Q<VisualElement>("img_CityMap")?.Focus();
+        }
+
+        private void PrepareDayData(int dayNumber)
         {
             _neededToday.Clear();
             int quotaIndex = dayNumber - 1;
@@ -99,13 +108,24 @@ namespace VampireService.UI
                 }
             }
 
-            _stageIndex = (dayNumber * 2) - 1;
-            _mapView?.SetLinearStage(_stageIndex);
             _mapView?.SpawnTargetsForDay(dayNumber);
             _agentDockView?.SpawnAgentsForDay(dayNumber);
             RefreshDistrictCountsForDay(dayNumber);
+        }
 
-            _hudDocument?.rootVisualElement?.Q<VisualElement>("img_CityMap")?.Focus();
+        public void CompleteTutorialDispatch(string npcId, string agentId)
+        {
+            if (!string.IsNullOrEmpty(npcId))
+                _mapView?.SetPinStatus(npcId, NpcStatus.Drained);
+
+            if (!string.IsNullOrEmpty(agentId))
+            {
+                _agentDockView?.UpdateAgentStatus(agentId, "ON MISSION", isAvailable: false);
+                _agentDockView?.SetSelectedAgent(null);
+            }
+
+            _inspector?.ShowDistrictOverview();
+            HandleTargetDispatched(npcId);
         }
 
         private void HandleTargetDispatched(string npcId)

@@ -364,3 +364,8 @@
     color: rgb(215, 205, 220);
     font-size: 12px;
 }
+
+.tutorial-highlight {
+    border-width: 3px;
+    border-color: rgb(245, 195, 65);
+}
