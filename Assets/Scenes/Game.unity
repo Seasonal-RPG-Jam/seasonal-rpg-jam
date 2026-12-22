@@ -769,6 +769,225 @@ MonoBehaviour:
       Data3: 358942898
       Data4: -1807531276
     Path: event:/UI/Navigation/Select
+--- !u!1 &585030126
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 585030135}
+  - component: {fileID: 585030134}
+  - component: {fileID: 585030133}
+  - component: {fileID: 585030132}
+  - component: {fileID: 585030131}
+  - component: {fileID: 585030130}
+  - component: {fileID: 585030129}
+  - component: {fileID: 585030128}
+  - component: {fileID: 585030127}
+  m_Layer: 0
+  m_Name: Presenters
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!114 &585030127
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 585030126}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 811c9047c3a2a194783482e177468bd3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: VampireService.Runtime::VampireService.Presentation.RiddleCardSync
+  bootstrap: {fileID: 24038313}
+  riddleCard: {fileID: 558247559}
+  riddlesPerDay: 3
+--- !u!114 &585030128
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 585030126}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d07f1e7c2563664ebc83a67eb3a65bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: VampireService.Runtime::VampireService.Presentation.BattlePresenter
+  bootstrap: {fileID: 24038313}
+  battleView: {fileID: 585030131}
+  secondsPerTurn: 0.8
+--- !u!114 &585030129
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 585030126}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70743ae4979320a42958f10673d73d51, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: VampireService.Runtime::VampireService.Presentation.OverlordPresenter
+  bootstrap: {fileID: 24038313}
+  dayStartView: {fileID: 558247547}
+  bossView: {fileID: 558247552}
+  mapView: {fileID: 558247550}
+  battle: {fileID: 585030130}
+  yarnProject: {fileID: 7545569452688597077, guid: 046f03958a2b0dc4585704e5576a1dfd, type: 3}
+  overlordPortrait: {fileID: -5546892641813205093, guid: 48b92399d84b36c4daebbe1084d50ffa, type: 3}
+  mainMenuScene: MainMenu
+  goodDayLine: Mmm... exquisite. Perhaps you aren't entirely useless after all.
+  neutralDayLine: Passable. Barely. I expect better tomorrow.
+  badDayLine: Is this some kind of joke? I asked for a meal, not your excuses.
+  goodEnding:
+    title: Good Ending
+    epilogue: Placeholder Good Ending Epilogue
+  neutralEnding:
+    title: Neutral Ending
+    epilogue: Placeholder Neutral Ending Epilogue
+  badEnding:
+    title: Bad Ending
+    epilogue: Placeholder Bad Ending Epilogue
+--- !u!114 &585030130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 585030126}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d07f1e7c2563664ebc83a67eb3a65bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: VampireService.Runtime::VampireService.Presentation.BattlePresenter
+  bootstrap: {fileID: 24038313}
+  battleView: {fileID: 585030131}
+  secondsPerTurn: 0.8
+--- !u!114 &585030131
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 585030126}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: becaa09e6a716dd49b02e893fe09e92f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: VampireService.Runtime::VampireService.Presentation.BattleView
+  hudDocument: {fileID: 558247548}
+--- !u!114 &585030132
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 585030126}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3db33e277cef7e3489cac94becfbc734, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: VampireService.Runtime::VampireService.Presentation.NpcCardPresenter
+  bootstrap: {fileID: 24038313}
+  mapView: {fileID: 558247550}
+  cardView: {fileID: 0}
+  agents: {fileID: 0}
+  inspector: {fileID: 0}
+--- !u!114 &585030133
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 585030126}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c85812cf2949f9a4b8bdfd2355cfc8c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: VampireService.Runtime::VampireService.Presentation.AgentDockPresenter
+  bootstrap: {fileID: 24038313}
+  dockView: {fileID: 558247551}
+--- !u!114 &585030134
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 585030126}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17187705e8cadab4b81514775a30d1f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: VampireService.Runtime::VampireService.MapPresenter
+  bootstrap: {fileID: 24038313}
+  mapView: {fileID: 558247550}
+--- !u!4 &585030135
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 585030126}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &849287300
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 849287302}
+  - component: {fileID: 849287301}
+  m_Layer: 0
+  m_Name: DebugHarness
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &849287301
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 849287300}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77280d1cd20c2e94c93a733eb31d7cc6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: VampireService.Runtime::VampireService.DebugTools.DebugHarness
+  bootstrap: {fileID: 24038313}
+--- !u!4 &849287302
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 849287300}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -776,3 +995,5 @@ SceneRoots:
   - {fileID: 294812498}
   - {fileID: 558247549}
   - {fileID: 24038314}
+  - {fileID: 585030135}
+  - {fileID: 849287302}
