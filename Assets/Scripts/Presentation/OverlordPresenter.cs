@@ -55,16 +55,22 @@ namespace VampireService.Presentation
         [SerializeField]
         private string mainMenuScene = "MainMenu";
 
+        [Tooltip("Temporary: skips the day start window while it isn't in the HUD.")]
+        [SerializeField]
+        private bool skipDayIntro;
+
         // Placeholders until the success and failure nodes run through Yarn.
         [Header("Judgment Lines")]
         [SerializeField, TextArea]
-        private string goodDayLine = "Mmm... exquisite. Perhaps you aren't entirely useless after all.";
+        private string goodDayLine =
+            "Mmm... exquisite. Perhaps you aren't entirely useless after all.";
 
         [SerializeField, TextArea]
         private string neutralDayLine = "Passable. Barely. I expect better tomorrow.";
 
         [SerializeField, TextArea]
-        private string badDayLine = "Is this some kind of joke? I asked for a meal, not your excuses.";
+        private string badDayLine =
+            "Is this some kind of joke? I asked for a meal, not your excuses.";
 
         [Header("Endings")]
         [SerializeField]
@@ -110,7 +116,10 @@ namespace VampireService.Presentation
             switch (phase)
             {
                 case GamePhase.DayIntro:
-                    dayStartView.Show(Flow.CurrentDay.DayNumber, AllRiddles(Flow.CurrentDay));
+                    if (skipDayIntro)
+                        Flow.FinishIntro();
+                    else
+                        dayStartView.Show(Flow.CurrentDay.DayNumber, AllRiddles(Flow.CurrentDay));
                     break;
 
                 // The day can end on the last dispatch, so let that fight finish playing first.
@@ -138,7 +147,10 @@ namespace VampireService.Presentation
                 _ => badDayLine,
             };
 
-            string penalty = outcome.Consequence != null ? outcome.Consequence.Summary : "None. He's merely disappointed.";
+            string penalty =
+                outcome.Consequence != null
+                    ? outcome.Consequence.Summary
+                    : "None. He's merely disappointed.";
 
             // BossNpcView only knows success or failure; a neutral day shows as a failure with no penalty.
             bossScreen = BossScreen.DayResult;
@@ -160,10 +172,16 @@ namespace VampireService.Presentation
                 _ => neutralEnding,
             };
 
-            string tally = $"Final tally: {Flow.Run.TotalScore}/{bootstrap.Config.MaxScore} correct blood types.";
+            string tally =
+                $"Final tally: {Flow.Run.TotalScore}/{bootstrap.Config.MaxScore} correct blood types.";
 
             bossScreen = BossScreen.Ending;
-            bossView.ShowEnding(ending, text.title, $"{text.epilogue}\n\n{tally}", overlordPortrait);
+            bossView.ShowEnding(
+                ending,
+                text.title,
+                $"{text.epilogue}\n\n{tally}",
+                overlordPortrait
+            );
         }
 
         private void HandleBeginShift()
@@ -202,7 +220,10 @@ namespace VampireService.Presentation
 
         private string AllRiddles(DayState day)
         {
-            return string.Join("\n\n", day.Requests.Select((r, i) => $"{i + 1}. {riddles.Read(r.RiddleNode)}"));
+            return string.Join(
+                "\n\n",
+                day.Requests.Select((r, i) => $"{i + 1}. {riddles.Read(r.RiddleNode)}")
+            );
         }
 
         private void LoadMainMenu()

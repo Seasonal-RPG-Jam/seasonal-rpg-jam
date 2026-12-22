@@ -6,7 +6,7 @@ using VampireService.Data.Enums;
 using VampireService.Model;
 using VampireService.UI;
 
-namespace VampireService
+namespace VampireService.Presentation
 {
     // Pins, the blood cooler and the day counter. Turn off GameMapView's "Spawn Targets On Start",
     // otherwise its Start clears these pins.

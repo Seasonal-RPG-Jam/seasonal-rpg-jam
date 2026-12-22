@@ -654,7 +654,7 @@ MonoBehaviour:
   dialoguePresenters:
   - {fileID: 558247555}
   verboseLogging: 0
-  autoStart: 1
+  autoStart: 0
   startNode: Test_VampireService
   runSelectedOptionAsLine: 0
   allowOptionFallthrough: 1
@@ -784,7 +784,6 @@ GameObject:
   - component: {fileID: 585030131}
   - component: {fileID: 585030130}
   - component: {fileID: 585030129}
-  - component: {fileID: 585030128}
   - component: {fileID: 585030127}
   m_Layer: 0
   m_Name: Presenters
@@ -792,7 +791,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &585030127
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -807,22 +806,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: VampireService.Runtime::VampireService.Presentation.RiddleCardSync
   bootstrap: {fileID: 24038313}
   riddleCard: {fileID: 558247559}
-  riddlesPerDay: 3
---- !u!114 &585030128
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 585030126}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7d07f1e7c2563664ebc83a67eb3a65bc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: VampireService.Runtime::VampireService.Presentation.BattlePresenter
-  bootstrap: {fileID: 24038313}
-  battleView: {fileID: 585030131}
-  secondsPerTurn: 0.8
 --- !u!114 &585030129
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -843,6 +826,7 @@ MonoBehaviour:
   yarnProject: {fileID: 7545569452688597077, guid: 046f03958a2b0dc4585704e5576a1dfd, type: 3}
   overlordPortrait: {fileID: -5546892641813205093, guid: 48b92399d84b36c4daebbe1084d50ffa, type: 3}
   mainMenuScene: MainMenu
+  skipDayIntro: 1
   goodDayLine: Mmm... exquisite. Perhaps you aren't entirely useless after all.
   neutralDayLine: Passable. Barely. I expect better tomorrow.
   badDayLine: Is this some kind of joke? I asked for a meal, not your excuses.
@@ -897,8 +881,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: VampireService.Runtime::VampireService.Presentation.NpcCardPresenter
   bootstrap: {fileID: 24038313}
   mapView: {fileID: 558247550}
-  cardView: {fileID: 0}
-  agents: {fileID: 0}
+  cardView: {fileID: 558247553}
+  agents: {fileID: 585030133}
   inspector: {fileID: 0}
 --- !u!114 &585030133
 MonoBehaviour:
@@ -959,7 +943,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &849287301
 MonoBehaviour:
   m_ObjectHideFlags: 0
