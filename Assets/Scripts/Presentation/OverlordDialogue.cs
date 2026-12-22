@@ -22,7 +22,7 @@ namespace VampireService.Presentation
             storage.SetValue("$day_rating", outcome.Rating.ToString().ToLowerInvariant());
             storage.SetValue("$total_score", totalScore);
 
-            return Play($"Overlord_D{outcome.DayNumber}_Result");
+            return Play("Overlord_Day_Result");
         }
 
         public YarnTask<bool> PlayEnding(EndingType ending, int totalScore)
