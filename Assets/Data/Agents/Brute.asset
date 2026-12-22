@@ -15,8 +15,8 @@ MonoBehaviour:
   displayName: 
   specialty: 0
   baseStats:
-    maxHp: 3
-    attack: 2
+    maxHp: 6
+    attack: 3
     defense: 1
   baseEnergy: 3
   portrait: {fileID: 0}

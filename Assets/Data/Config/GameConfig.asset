@@ -15,7 +15,10 @@ MonoBehaviour:
   days: []
   failuresToEndDay: 3
   statTokensPerSuccess: 3
-  agents: []
+  agents:
+  - {fileID: 11400000, guid: c35e6cd3727853e42a98eab036fcc1d2, type: 2}
+  - {fileID: 11400000, guid: b3e1fc74b8e78de499cbfc828c3267c3, type: 2}
+  - {fileID: 11400000, guid: a7e442c1e4b731d458facda2a87154f0, type: 2}
   defaultNpcStats:
     maxHp: 2
     attack: 2

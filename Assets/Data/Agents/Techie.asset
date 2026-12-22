@@ -15,9 +15,9 @@ MonoBehaviour:
   displayName: 
   specialty: 0
   baseStats:
-    maxHp: 3
+    maxHp: 5
     attack: 2
-    defense: 1
+    defense: 3
   baseEnergy: 3
   portrait: {fileID: 0}
   yarnCharacterName: 
