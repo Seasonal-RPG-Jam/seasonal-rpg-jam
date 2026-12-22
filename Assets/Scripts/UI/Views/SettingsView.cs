@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
+using FMOD.Studio;
+using FMODUnity;
 using UnityEngine;
 using UnityEngine.UIElements;
-using FMODUnity;
-using FMOD.Studio;
 
 namespace VampireService.UI
 {
@@ -20,27 +20,46 @@ namespace VampireService.UI
         private const string PREF_FPS_INDEX = "Display_FpsIndex";
 
         [Header("UI Document")]
-        [SerializeField] private UIDocument _uiDocument;
+        [SerializeField]
+        private UIDocument _uiDocument;
 
         [Header("Scene Context")]
-        [SerializeField] private bool _isGameplayScene = true;
-        [SerializeField] private string _mainMenuSceneName = "MainMenu";
+        [SerializeField]
+        private bool _isGameplayScene = true;
+
+        [SerializeField]
+        private string _mainMenuSceneName = "MainMenu";
 
         [Header("FMOD Mixer Paths")]
-        [SerializeField] private string _mainBusPath = "bus:/";
-        [SerializeField] private string _musicBusPath = "bus:/Music";
-        [SerializeField] private string _sfxBusPath = "bus:/SFX";
-        [SerializeField] private string _ambienceBusPath = "bus:/Ambience";
+        [SerializeField]
+        private string _mainBusPath = "bus:/";
+
+        [SerializeField]
+        private string _musicBusPath = "bus:/Music";
+
+        [SerializeField]
+        private string _sfxBusPath = "bus:/SFX";
+
+        [SerializeField]
+        private string _ambienceBusPath = "bus:/Ambience";
 
         [Header("FMOD UI Sounds")]
-        [SerializeField] private EventReference _hoverSound;
-        [SerializeField] private EventReference _clickSound;
-        [SerializeField] private EventReference _backSound;
-        [SerializeField] private EventReference _sliderTickSound;
-        [SerializeField] private float _sliderTickInterval = 0.08f;
+        [SerializeField]
+        private EventReference _hoverSound;
+
+        [SerializeField]
+        private EventReference _clickSound;
+
+        [SerializeField]
+        private EventReference _backSound;
+
+        [SerializeField]
+        private EventReference _sliderTickSound;
+
+        [SerializeField]
+        private float _sliderTickInterval = 0.08f;
 
         private float _lastSliderTickTime;
-
 
         public event Action<bool> OnSettingsToggled;
 
@@ -60,26 +79,43 @@ namespace VampireService.UI
 
         private List<Resolution> _filteredResolutions = new List<Resolution>();
         private readonly int[] _fpsOptions = { 30, 60, 120, 144, -1 }; // -1 = Unlimited
-        private readonly List<string> _fpsLabels = new List<string> { "30 FPS", "60 FPS", "120 FPS", "144 FPS", "Unlimited" };
+        private readonly List<string> _fpsLabels = new List<string>
+        {
+            "30 FPS",
+            "60 FPS",
+            "120 FPS",
+            "144 FPS",
+            "Unlimited",
+        };
 
         private Bus _mainBus;
         private Bus _musicBus;
         private Bus _sfxBus;
         private Bus _ambienceBus;
-        private bool _hasMainBus, _hasMusicBus, _hasSfxBus, _hasAmbienceBus;
+        private bool _hasMainBus,
+            _hasMusicBus,
+            _hasSfxBus,
+            _hasAmbienceBus;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void ApplySavedSettingsOnLaunch()
         {
             SetBusVolumeStatic("bus:/", Mathf.Clamp01(PlayerPrefs.GetFloat(PREF_VOL_MAIN, 0.8f)));
-            SetBusVolumeStatic("bus:/Music", Mathf.Clamp01(PlayerPrefs.GetFloat(PREF_VOL_MUSIC, 0.8f)));
+            SetBusVolumeStatic(
+                "bus:/Music",
+                Mathf.Clamp01(PlayerPrefs.GetFloat(PREF_VOL_MUSIC, 0.8f))
+            );
             SetBusVolumeStatic("bus:/SFX", Mathf.Clamp01(PlayerPrefs.GetFloat(PREF_VOL_SFX, 0.8f)));
-            SetBusVolumeStatic("bus:/Ambience", Mathf.Clamp01(PlayerPrefs.GetFloat(PREF_VOL_AMBIENCE, 0.8f)));
+            SetBusVolumeStatic(
+                "bus:/Ambience",
+                Mathf.Clamp01(PlayerPrefs.GetFloat(PREF_VOL_AMBIENCE, 0.8f))
+            );
 
             Application.runInBackground = true;
             bool allowAudioInBg = PlayerPrefs.GetInt(PREF_AUDIO_IN_BG, 0) == 1;
             RuntimeManager.MuteAllEvents(!Application.isFocused && !allowAudioInBg);
 
+#if !UNITY_WEBGL || UNITY_EDITOR
             bool isFullScreen = PlayerPrefs.GetInt(PREF_FULLSCREEN, 1) == 1;
             List<Resolution> filteredResolutions = GetFilteredResolutions(out int currentResIndex);
 
@@ -97,12 +133,17 @@ namespace VampireService.UI
             {
                 Screen.fullScreen = isFullScreen;
             }
+#endif
 
             bool isVSync = PlayerPrefs.GetInt(PREF_VSYNC, 1) == 1;
             QualitySettings.vSyncCount = isVSync ? 1 : 0;
 
             int[] fpsOptions = { 30, 60, 120, 144, -1 };
-            int fpsIndex = Mathf.Clamp(PlayerPrefs.GetInt(PREF_FPS_INDEX, 1), 0, fpsOptions.Length - 1);
+            int fpsIndex = Mathf.Clamp(
+                PlayerPrefs.GetInt(PREF_FPS_INDEX, 1),
+                0,
+                fpsOptions.Length - 1
+            );
             Application.targetFrameRate = fpsOptions[fpsIndex];
         }
 
@@ -118,7 +159,10 @@ namespace VampireService.UI
                 if (seenLabels.Add(label))
                 {
                     filtered.Add(res);
-                    if (res.width == Screen.currentResolution.width && res.height == Screen.currentResolution.height)
+                    if (
+                        res.width == Screen.currentResolution.width
+                        && res.height == Screen.currentResolution.height
+                    )
                     {
                         currentResIndex = filtered.Count - 1;
                     }
@@ -150,12 +194,15 @@ namespace VampireService.UI
         private bool TryGetBus(string path, out Bus bus)
         {
             bus = default;
-            if (string.IsNullOrEmpty(path)) return false;
+            if (string.IsNullOrEmpty(path))
+                return false;
 
             FMOD.RESULT result = RuntimeManager.StudioSystem.getBus(path, out bus);
             if (result != FMOD.RESULT.OK)
             {
-                Debug.LogWarning($"[SettingsView] Failed to get FMOD bus at '{path}'. Result: {result}");
+                Debug.LogWarning(
+                    $"[SettingsView] Failed to get FMOD bus at '{path}'. Result: {result}"
+                );
                 return false;
             }
             return true;
@@ -197,6 +244,12 @@ namespace VampireService.UI
             ConfigureSliderRange(_ambienceSlider);
 
             LoadSavedSettings();
+#if UNITY_WEBGL && !UNITY_EDITOR
+            if (_fullscreenToggle != null)
+                _fullscreenToggle.style.display = DisplayStyle.None;
+            if (_resolutionDropdown != null)
+                _resolutionDropdown.style.display = DisplayStyle.None;
+#endif
             RegisterCallbacks();
             Hide();
         }
@@ -208,7 +261,8 @@ namespace VampireService.UI
 
         private void ConfigureSliderRange(Slider slider)
         {
-            if (slider == null) return;
+            if (slider == null)
+                return;
             slider.lowValue = 0f;
             slider.highValue = 1f;
         }
@@ -234,11 +288,15 @@ namespace VampireService.UI
             ApplyAudioVolumes(main, music, sfx, ambience);
             Application.runInBackground = true;
             RuntimeManager.MuteAllEvents(!Application.isFocused && !allowAudioInBg);
+#if !UNITY_WEBGL || UNITY_EDITOR
             Screen.fullScreen = isFullScreen;
+#endif
 
             if (_quitToMenuButton != null)
             {
-                _quitToMenuButton.style.display = _isGameplayScene ? DisplayStyle.Flex : DisplayStyle.None;
+                _quitToMenuButton.style.display = _isGameplayScene
+                    ? DisplayStyle.Flex
+                    : DisplayStyle.None;
             }
 
             if (_closeButton != null)
@@ -274,7 +332,11 @@ namespace VampireService.UI
             QualitySettings.vSyncCount = isVSync ? 1 : 0;
 
             // 3. FPS Cap (Note: Unity ignores targetFrameRate when VSync is On)
-            int savedFpsIndex = Mathf.Clamp(PlayerPrefs.GetInt(PREF_FPS_INDEX, 1), 0, _fpsOptions.Length - 1);
+            int savedFpsIndex = Mathf.Clamp(
+                PlayerPrefs.GetInt(PREF_FPS_INDEX, 1),
+                0,
+                _fpsOptions.Length - 1
+            );
             if (_fpsCapDropdown != null)
             {
                 _fpsCapDropdown.choices = _fpsLabels;
@@ -308,9 +370,14 @@ namespace VampireService.UI
             // _sfxSlider?.RegisterCallback<PointerEnterEvent>(HandleHover);
             // _ambienceSlider?.RegisterCallback<PointerEnterEvent>(HandleHover);
 
-            _resolutionDropdown?.RegisterCallback<PointerDownEvent>(HandleDropdownOpen, TrickleDown.TrickleDown);
-            _fpsCapDropdown?.RegisterCallback<PointerDownEvent>(HandleDropdownOpen, TrickleDown.TrickleDown);
-
+            _resolutionDropdown?.RegisterCallback<PointerDownEvent>(
+                HandleDropdownOpen,
+                TrickleDown.TrickleDown
+            );
+            _fpsCapDropdown?.RegisterCallback<PointerDownEvent>(
+                HandleDropdownOpen,
+                TrickleDown.TrickleDown
+            );
 
             // Controller / Keyboard focus navigation sounds (_hoverSound)
             _mainSlider?.RegisterCallback<FocusInEvent>(HandleFocusIn);
@@ -331,8 +398,6 @@ namespace VampireService.UI
             _fpsCapDropdown?.RegisterCallback<NavigationSubmitEvent>(HandleNavigationSubmit);
 
             _modalRoot?.RegisterCallback<NavigationCancelEvent>(HandleNavigationCancel);
-
-
 
             if (_closeButton != null)
             {
@@ -377,9 +442,14 @@ namespace VampireService.UI
             // _sfxSlider?.UnregisterCallback<PointerEnterEvent>(HandleHover);
             // _ambienceSlider?.UnregisterCallback<PointerEnterEvent>(HandleHover);
 
-            _resolutionDropdown?.RegisterCallback<PointerDownEvent>(HandleDropdownOpen, TrickleDown.TrickleDown);
-            _fpsCapDropdown?.RegisterCallback<PointerDownEvent>(HandleDropdownOpen, TrickleDown.TrickleDown);
-
+            _resolutionDropdown?.UnregisterCallback<PointerDownEvent>(
+                HandleDropdownOpen,
+                TrickleDown.TrickleDown
+            );
+            _fpsCapDropdown?.UnregisterCallback<PointerDownEvent>(
+                HandleDropdownOpen,
+                TrickleDown.TrickleDown
+            );
 
             _mainSlider?.UnregisterCallback<FocusInEvent>(HandleFocusIn);
             _musicSlider?.UnregisterCallback<FocusInEvent>(HandleFocusIn);
@@ -398,8 +468,6 @@ namespace VampireService.UI
             _fpsCapDropdown?.UnregisterCallback<NavigationSubmitEvent>(HandleNavigationSubmit);
 
             _modalRoot?.UnregisterCallback<NavigationCancelEvent>(HandleNavigationCancel);
-
-
 
             if (_closeButton != null)
             {
@@ -422,7 +490,8 @@ namespace VampireService.UI
 
         private void ApplySingleBusVolume(bool hasBus, Bus bus, string prefKey, float rawValue)
         {
-            if (float.IsNaN(rawValue)) return;
+            if (float.IsNaN(rawValue))
+                return;
 
             float clamped = Mathf.Clamp01(rawValue);
             if (hasBus)
@@ -436,7 +505,8 @@ namespace VampireService.UI
 
         private void PlaySliderTick()
         {
-            if (Time.unscaledTime - _lastSliderTickTime < _sliderTickInterval) return;
+            if (Time.unscaledTime - _lastSliderTickTime < _sliderTickInterval)
+                return;
 
             _lastSliderTickTime = Time.unscaledTime;
             EventReference soundToPlay = !_sliderTickSound.IsNull ? _sliderTickSound : _clickSound;
@@ -465,18 +535,22 @@ namespace VampireService.UI
 
         private void ApplyAudioVolumes(float main, float music, float sfx, float ambience)
         {
-            if (_hasMainBus) _mainBus.setVolume(main);
-            if (_hasMusicBus) _musicBus.setVolume(music);
-            if (_hasSfxBus) _sfxBus.setVolume(sfx);
-            if (_hasAmbienceBus) _ambienceBus.setVolume(ambience);
+            if (_hasMainBus)
+                _mainBus.setVolume(main);
+            if (_hasMusicBus)
+                _musicBus.setVolume(music);
+            if (_hasSfxBus)
+                _sfxBus.setVolume(sfx);
+            if (_hasAmbienceBus)
+                _ambienceBus.setVolume(ambience);
         }
 
         private void HandleHover(PointerEnterEvent evt)
         {
-            if (evt.currentTarget is VisualElement ve && !ve.enabledInHierarchy) return;
+            if (evt.currentTarget is VisualElement ve && !ve.enabledInHierarchy)
+                return;
             RuntimeManager.PlayOneShot(_hoverSound);
         }
-
 
         private void HandleCloseClicked(ClickEvent evt)
         {
@@ -528,7 +602,8 @@ namespace VampireService.UI
 
         public void Show()
         {
-            if (_modalRoot == null) return;
+            if (_modalRoot == null)
+                return;
 
             if (_modalRoot.parent != null && _modalRoot.parent.style.display == DisplayStyle.None)
             {
@@ -543,7 +618,8 @@ namespace VampireService.UI
 
         public void Hide()
         {
-            if (_modalRoot == null) return;
+            if (_modalRoot == null)
+                return;
 
             _modalRoot.style.display = DisplayStyle.None;
             if (_modalRoot.parent != null && _modalRoot.parent.name == "SettingsModalInstance")
@@ -566,9 +642,12 @@ namespace VampireService.UI
 
         private void ApplyResolution(int index, bool fullScreen)
         {
-            if (_filteredResolutions.Count == 0) return;
+#if !UNITY_WEBGL || UNITY_EDITOR
+            if (_filteredResolutions.Count == 0)
+                return;
             Resolution res = _filteredResolutions[index];
             Screen.SetResolution(res.width, res.height, fullScreen);
+#endif
         }
 
         private void OnResolutionChanged(ChangeEvent<string> evt)
@@ -606,39 +685,48 @@ namespace VampireService.UI
         private void OnFullscreenChanged(ChangeEvent<bool> evt)
         {
             RuntimeManager.PlayOneShot(_clickSound);
-            int resIndex = _resolutionDropdown != null && _resolutionDropdown.index >= 0 ? _resolutionDropdown.index : 0;
+            int resIndex =
+                _resolutionDropdown != null && _resolutionDropdown.index >= 0
+                    ? _resolutionDropdown.index
+                    : 0;
             ApplyResolution(resIndex, evt.newValue);
             PlayerPrefs.SetInt(PREF_FULLSCREEN, evt.newValue ? 1 : 0);
         }
+
         private void HandleDropdownOpen(PointerDownEvent evt)
         {
-            if (evt.button != 0) return; // Left-click only
-            if (evt.currentTarget is VisualElement ve && !ve.enabledInHierarchy) return;
+            if (evt.button != 0)
+                return; // Left-click only
+            if (evt.currentTarget is VisualElement ve && !ve.enabledInHierarchy)
+                return;
 
             RuntimeManager.PlayOneShot(_clickSound);
         }
 
         private void HandleFocusIn(FocusInEvent evt)
         {
-            if (evt.currentTarget is VisualElement ve && !ve.enabledInHierarchy) return;
+            if (evt.currentTarget is VisualElement ve && !ve.enabledInHierarchy)
+                return;
             RuntimeManager.PlayOneShot(_hoverSound);
         }
 
         private void HandleNavigationSubmit(NavigationSubmitEvent evt)
         {
-            if (evt.currentTarget is VisualElement ve && !ve.enabledInHierarchy) return;
+            if (evt.currentTarget is VisualElement ve && !ve.enabledInHierarchy)
+                return;
             RuntimeManager.PlayOneShot(_clickSound);
         }
+
         private void HandleNavigationCancel(NavigationCancelEvent evt)
         {
             // Only close if the modal is currently visible
-            if (_modalRoot == null || _modalRoot.style.display == DisplayStyle.None) return;
+            if (_modalRoot == null || _modalRoot.style.display == DisplayStyle.None)
+                return;
 
             evt.StopPropagation();
             RuntimeManager.PlayOneShot(_isGameplayScene ? _clickSound : _backSound);
             PlayerPrefs.Save();
             Hide();
         }
-
     }
 }
