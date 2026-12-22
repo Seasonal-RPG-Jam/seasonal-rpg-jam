@@ -4,7 +4,7 @@ using VampireService.Data.Enums;
 
 namespace VampireService.Data
 {
-    [CreateAssetMenu(fileName = "NewTarget", menuName = "VampireService/Target Definition")]
+    [CreateAssetMenu(fileName = "NewTarget", menuName = "Vampire Service/Target Definition")]
     public class TargetDefinitionSO : ScriptableObject
     {
         [Header("Identity")]
@@ -15,6 +15,7 @@ namespace VampireService.Data
 
         [Header("Visuals")]
         public Sprite Portrait;
+
         [Tooltip("Optional smaller icon for the map pin. Falls back to Portrait if left empty.")]
         public Sprite PinIcon;
 
@@ -23,7 +24,7 @@ namespace VampireService.Data
         public int DayAvailable = 1;
 
         [Header("Encounter Details")]
-        [TextArea(2,4)]
+        [TextArea(2, 4)]
         public string ClueDescription;
         public CombatStats Stats = new CombatStats(10, 4, 3);
 

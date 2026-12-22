@@ -4,7 +4,7 @@ using VampireService.Data.Enums;
 
 namespace VampireService.Data
 {
-    [CreateAssetMenu(fileName = "NewAgent", menuName = "VampireService/Agent Definition")]
+    [CreateAssetMenu(fileName = "NewAgent", menuName = "Vampire Service/Agent Definition")]
     public class AgentDefinitionSO : ScriptableObject
     {
         [Header("Identity")]
