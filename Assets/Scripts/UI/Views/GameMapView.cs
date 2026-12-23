@@ -6,6 +6,7 @@ using FMODUnity;
 using VampireService.Core;
 using VampireService.Data;
 using VampireService.Data.Enums;
+using UnityEngine.PlayerLoop;
 
 namespace VampireService.UI
 {
@@ -40,7 +41,7 @@ namespace VampireService.UI
         [SerializeField] private int _minTargetsPerDay = 10;
         [SerializeField] private int _maxTargetsPerDay = 15;
 
-        // Programmer Hooks (Outputs)
+
         public event Action<string> OnMapPinClicked;
         public event Action OnConsultBossClicked;
         public event Action OnDeliverBloodClicked;
@@ -57,6 +58,7 @@ namespace VampireService.UI
         private VisualElement _crosshairBox;
         private Label _coordXLabel;
         private Label _coordYLabel;
+        private Label _clockLabel;
 
         private VisualElement _pinContainer;
         private Label _dayLabel;
@@ -96,6 +98,8 @@ namespace VampireService.UI
             _crosshairBox = root.Q<VisualElement>("CrosshairBox");
             _coordXLabel = root.Q<Label>("Lbl_Coord_X");
             _coordYLabel = root.Q<Label>("Lbl_Coord_Y");
+
+            _clockLabel = root.Q<Label>("Lbl_Time");
 
             if (_cityMap != null)
             {
@@ -138,6 +142,12 @@ namespace VampireService.UI
                 _settingsButton.RegisterCallback<PointerEnterEvent>(HandleHover);
                 _settingsButton.RegisterCallback<FocusInEvent>(HandleFocusHover);
             }
+        }
+
+        private void Update()
+        {
+            if (_clockLabel != null)
+                _clockLabel.text = DateTime.Now.ToString("HH:mm:ss");
         }
 
         private void OnDisable()

@@ -40,7 +40,7 @@
 
 .agent-name {
     color: rgb(245, 240, 240);
-    font-size: 16px;
+    font-size: 24px;
     -unity-font-style: bold;
 }
 
@@ -54,7 +54,7 @@
 }
 
 .agent-status {
-    font-size: 12px;
+    font-size: 16px;
     -unity-font-style: bold;
     color: rgb(110, 215, 140);
     -unity-text-align: middle-left;
@@ -75,7 +75,7 @@
 
 .stat-label {
     color: rgb(210, 200, 215);
-    font-size: 13px;
+    font-size: 18px;
 }
 
 .stat-upgrade-btn {

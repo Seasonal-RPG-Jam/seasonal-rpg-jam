@@ -7,9 +7,9 @@
     <Style src="project://database/Assets/UI%20Toolkit/StyleSheets/GameHUDStyle.uss?fileID=7433441132597879392&amp;guid=75540775451a6114b8428f1c2ce1cdf6&amp;type=3#GameHUDStyle"/>
     <ui:VisualElement name="DesktopShell" class="desktop-shell" style="background-color: rgb(19, 3, 6);">
         <ui:VisualElement name="TopBar" class="top-bar">
-            <ui:VisualElement name="TitleBarRow" class="top-bar-row title-bar-row">
+            <ui:VisualElement name="TitleBarRow" class="top-bar-row title-bar-row" style="white-space: normal;">
                 <ui:Label text="DOORGASH v6.66" name="Lbl_GameTitle" picking-mode="Ignore" class="hud-day-label"/>
-                <ui:VisualElement name="TopBarButtons" class="top-bar-buttons" style="right: auto; justify-content: flex-end;">
+                <ui:VisualElement name="TopBarButtons" class="top-bar-buttons" style="right: 13px; justify-content: flex-end; top: 8px; left: auto;">
                     <ui:Button text="≡" name="Btn_OpenSettings" focusable="true" class="hud-button"/>
                     <ui:Button text="X" name="Btn_QuitGame" focusable="true" class="hud-button hud-button-crimson"/>
                 </ui:VisualElement>
@@ -22,6 +22,15 @@
                 <ui:Label text="PERF EVAL" name="Tab_Stage4" picking-mode="Ignore" class="stage-tab"/>
                 <ui:Label text="DAY 3" name="Tab_Stage5" picking-mode="Ignore" class="stage-tab"/>
                 <ui:Label text="PERF EVAL" name="Tab_Stage6" picking-mode="Ignore" class="stage-tab"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="tab-content" class="top-bar-tab-content">
+            <ui:VisualElement name="TimeGrp" class="tab-content-groups">
+                <ui:Label text="TIME:" name="Lbl_TimeLbl" style="color: rgb(255, 255, 255); font-size: 20px; -unity-text-align: middle-left;"/>
+                <ui:Label text="HH:MM:SS" name="Lbl_Time" style="color: rgb(255, 255, 255); background-color: rgba(235, 65, 85, 0); flex-shrink: 0; flex-grow: 0; flex-direction: row; align-self: center; -unity-text-align: middle-left; padding-left: 4px; padding-right: 4px; border-top-color: rgb(235, 65, 85); border-left-color: rgb(235, 65, 85); border-right-color: rgb(235, 65, 85); border-bottom-color: rgb(235, 65, 85); border-top-width: 2px; border-right-width: 2px; border-bottom-width: 2px; border-left-width: 2px; border-top-left-radius: 2px; border-top-right-radius: 2px; border-bottom-right-radius: 2px; border-bottom-left-radius: 2px; font-size: 20px;"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="BloodCooler" class="tab-content-groups">
+                <ui:Label text="COLLECTED BOOD:" name="Lbl_CoolerText" style="color: rgb(255, 255, 255); font-size: 20px; -unity-text-align: middle-left;"/>
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="WorkspaceRow" class="workspace-row">

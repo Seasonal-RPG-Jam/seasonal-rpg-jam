@@ -8,6 +8,13 @@
     flex-direction: row;
     flex-grow: 1;
     min-height: 0;
+    background-color: rgb(145, 25, 42);
+    margin-left: 2px;
+    margin-right: 2px;
+    border-left-color: rgb(235, 65, 85);
+    border-left-width: 2px;
+    border-right-width: 2px;
+    border-right-color: rgb(235, 65, 85);
 }
 
 .side-column {
@@ -31,19 +38,23 @@
     flex-shrink: 0;
     padding: 6px 0 0 0;
     background-color: rgba(16, 12, 20, 0.92);
-    border-bottom-width: 2px;
-    border-bottom-color: rgb(130, 30, 45);
 }
 
 .title-bar-row {
     padding-left: 0;
     padding-right: 0;
     padding-bottom: 6px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-self: auto;
+    align-content: auto;
 }
 
 .top-bar-buttons {
     flex-direction: row;
-    align-items: center;
+    align-items: auto;
+    right: 0;
+    position: absolute;
 }
 
 .hud-day-label {
@@ -53,6 +64,16 @@
     letter-spacing: 2px;
     margin-left: 0;
     padding-left: 20px;
+    flex-grow: 1;
+    flex-shrink: 0;
+    flex-direction: row;
+    align-items: auto;
+    align-content: auto;
+    width: auto;
+    left: 0;
+    position: relative;
+    height: 50px;
+    -unity-text-align: middle-left;
 }
 
 .hud-cooler-label {
@@ -266,8 +287,6 @@
     flex-direction: row;
     align-items: flex-end;
     justify-content: flex-start;
-    padding-left: 4px;
-    padding-right: 4px;
 }
 
 .stage-tab {
@@ -276,7 +295,7 @@
     flex-basis: 0;
     min-width: 0;
     height: 28px;
-    margin-right: 3px;
+    margin-right: 0;
     padding: 4px 6px;
     font-size: 12px;
     -unity-text-align: middle-center;
@@ -291,6 +310,8 @@
     border-top-right-radius: 8px;
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
+    padding-bottom: 0;
+    margin-bottom: 0;
 }
 
 .stage-tab--active {
@@ -371,3 +392,28 @@
     border-width: 3px;
     border-color: rgb(245, 195, 65);
 }
+
+.top-bar-tab-content {
+    height: 38px;
+    background-color: rgb(145, 25, 42);
+    border-bottom-width: 0;
+    margin-left: 2px;
+    margin-right: 2px;
+    border-left-color: rgb(235, 65, 85);
+    border-left-width: 2px;
+    border-right-color: rgb(235, 65, 85);
+    border-right-width: 2px;
+    align-self: stretch;
+    align-items: center;
+    padding-left: 20px;
+    padding-right: 20px;
+    flex-direction: row;
+    justify-content: flex-start;
+}
+
+.tab-content-groups {
+    flex-direction: row;
+    align-items: center;
+    margin-right: 24px;
+}
+

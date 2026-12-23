@@ -26,30 +26,32 @@
 }
 
 .npc-portrait {
-    height: 180px;
+    height: 350px;
     background-color: rgb(34, 28, 42);
     border-radius: 6px;
     margin-bottom: 12px;
     -unity-background-scale-mode: scale-and-crop;
+    background-size: contain;
+    width: auto;
 }
 
 .npc-name {
     color: rgb(245, 240, 240);
-    font-size: 22px;
+    font-size: 36px;
     -unity-font-style: bold;
     margin-bottom: 4px;
 }
 
 .npc-stats {
     color: rgb(195, 180, 205);
-    font-size: 14px;
+    font-size: 22px;
     -unity-font-style: bold;
     margin-bottom: 12px;
 }
 
 .npc-clue {
     color: rgb(230, 220, 225);
-    font-size: 15px;
+    font-size: 20px;
     white-space: normal;
     background-color: rgb(28, 22, 34);
     padding: 12px;
@@ -83,9 +85,10 @@
     height: 48px;
     background-color: rgb(165, 25, 45);
     color: white;
-    font-size: 16px;
+    font-size: 28px;
     -unity-font-style: bold;
     border-radius: 6px;
+    -unity-text-align: middle-center;
 }
 
 .header {
