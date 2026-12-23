@@ -73,7 +73,7 @@
 	</object>
 	<object class="EventMixerMaster" id="{2d8cb6ee-564f-4e55-8ea9-90c4de1b1b4a}">
 		<property name="volume">
-			<value>-3.5</value>
+			<value>1</value>
 		</property>
 		<relationship name="effectChain">
 			<destination>{499b4cee-eb26-417f-b1ec-90527c1f8339}</destination>
@@ -98,6 +98,7 @@
 	<object class="MixerBusPanner" id="{32cd7b3d-6955-4928-8a40-05c7ac8a55d2}" />
 	<object class="MixerBusEffectChain" id="{499b4cee-eb26-417f-b1ec-90527c1f8339}">
 		<relationship name="effects">
+			<destination>{6b15d087-b92e-4ed9-8b9e-fd6831c4264d}</destination>
 			<destination>{b105d127-ecc5-41c0-884a-fb7b7fdbcdf1}</destination>
 			<destination>{8c53c53d-bbac-4661-8e1b-e0400eda8761}</destination>
 		</relationship>
@@ -109,6 +110,17 @@
 		</relationship>
 	</object>
 	<object class="MixerBusFader" id="{79287767-30b5-410c-840c-7bb85b394c4a}" />
+	<object class="PitchShifterEffect" id="{6b15d087-b92e-4ed9-8b9e-fd6831c4264d}">
+		<property name="pitch">
+			<value>0.949999988</value>
+		</property>
+		<property name="fftSize">
+			<value>740</value>
+		</property>
+		<property name="overlap">
+			<value>8.80000019</value>
+		</property>
+	</object>
 	<object class="MixerBusFader" id="{b105d127-ecc5-41c0-884a-fb7b7fdbcdf1}" />
 	<object class="SFXReverbEffect" id="{8c53c53d-bbac-4661-8e1b-e0400eda8761}">
 		<property name="decayTime">

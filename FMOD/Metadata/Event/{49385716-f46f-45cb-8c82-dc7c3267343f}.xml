@@ -124,8 +124,11 @@
 	</object>
 	<object class="EventMixerMaster" id="{02caa690-3031-4f7f-9bac-258808e1cbd9}">
 		<property name="volume">
-			<value>-6</value>
+			<value>-7.5</value>
 		</property>
+		<relationship name="modulators">
+			<destination>{f603c574-9e0f-477d-bb80-9671b18c1cc9}</destination>
+		</relationship>
 		<relationship name="effectChain">
 			<destination>{afd8ef3f-e973-4a2b-8662-682cfb91712a}</destination>
 		</relationship>
@@ -473,9 +476,24 @@
 			<destination>{bbad9ec6-f937-44bd-a333-bda5b19369bf}</destination>
 		</relationship>
 	</object>
+	<object class="ADSRModulator" id="{f603c574-9e0f-477d-bb80-9671b18c1cc9}">
+		<property name="nameOfPropertyBeingModulated">
+			<value>volume</value>
+		</property>
+		<property name="initialValue">
+			<value>-80</value>
+		</property>
+		<property name="attackTime">
+			<value>960</value>
+		</property>
+		<property name="finalValue">
+			<value>-80</value>
+		</property>
+	</object>
 	<object class="MixerBusEffectChain" id="{afd8ef3f-e973-4a2b-8662-682cfb91712a}">
 		<relationship name="effects">
 			<destination>{93363c33-376e-48ae-aaa3-e3aa82605600}</destination>
+			<destination>{9779ddca-af36-4c29-84cc-1bd82f2a45d3}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{6b3c8322-e244-40ba-9bc0-2aa3b0a237a1}" />
@@ -564,6 +582,20 @@
 		</relationship>
 	</object>
 	<object class="MixerBusFader" id="{93363c33-376e-48ae-aaa3-e3aa82605600}" />
+	<object class="CompressorEffect" id="{9779ddca-af36-4c29-84cc-1bd82f2a45d3}">
+		<property name="threshold">
+			<value>-19</value>
+		</property>
+		<property name="ratio">
+			<value>1.95000005</value>
+		</property>
+		<property name="attackTime">
+			<value>0.100000001</value>
+		</property>
+		<property name="releaseTime">
+			<value>94</value>
+		</property>
+	</object>
 	<object class="MixerBusFader" id="{c9eceeee-e8d0-44b4-b221-8e1d0e532e2a}" />
 	<object class="SingleSound" id="{7d9aacca-5182-4e7d-a6c1-7bb218956d3b}">
 		<relationship name="audioFile">
