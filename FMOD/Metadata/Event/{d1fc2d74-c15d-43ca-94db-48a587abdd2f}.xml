@@ -5,7 +5,7 @@
 			<value>Show_Modal_Text</value>
 		</property>
 		<property name="outputFormat">
-			<value>0</value>
+			<value>1</value>
 		</property>
 		<relationship name="folder">
 			<destination>{853e31b5-f965-4e15-b69d-06c1f8f8b018}</destination>
@@ -73,7 +73,7 @@
 	</object>
 	<object class="EventMixerMaster" id="{019e2285-b84f-48f8-a643-870d2c9c4b55}">
 		<property name="volume">
-			<value>-16</value>
+			<value>-5.5</value>
 		</property>
 		<relationship name="effectChain">
 			<destination>{cea10cfb-52cd-4fac-b891-f6d783b80b7a}</destination>
@@ -87,7 +87,7 @@
 	</object>
 	<object class="MultiSound" id="{30c7165c-92ab-49f7-a91d-5881c94ed2e7}">
 		<relationship name="sounds">
-			<destination>{c07af82b-dae1-4ecd-bfc1-8759a9a72580}</destination>
+			<destination>{cfc64615-dd10-40b4-b79a-2b51d24e576c}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusEffectChain" id="{0c659a80-41b4-4309-af72-18a1e3bd6f84}">
@@ -98,36 +98,51 @@
 	<object class="MixerBusPanner" id="{2730da82-95b4-48cc-8e5d-ecf475c77581}" />
 	<object class="MixerBusEffectChain" id="{cea10cfb-52cd-4fac-b891-f6d783b80b7a}">
 		<relationship name="effects">
+			<destination>{787731f7-d8ec-48b6-bd4e-27ac8d873aac}</destination>
 			<destination>{1dca4036-6923-439e-b820-707ec91466d8}</destination>
 			<destination>{ab8602e9-456f-44dd-8e44-b271f4a48e6e}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{552d1b74-31de-40cb-9fb7-d1a001d08744}" />
-	<object class="SingleSound" id="{c07af82b-dae1-4ecd-bfc1-8759a9a72580}">
+	<object class="SingleSound" id="{cfc64615-dd10-40b4-b79a-2b51d24e576c}">
 		<relationship name="audioFile">
-			<destination>{63839c21-c6ef-460a-86e6-c6e546e2d979}</destination>
+			<destination>{1d67352c-69fe-427f-a684-f423ffddfb58}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusFader" id="{2f702852-b208-4b7d-b06f-1b6d41fcf5dc}" />
+	<object class="PitchShifterEffect" id="{787731f7-d8ec-48b6-bd4e-27ac8d873aac}">
+		<property name="pitch">
+			<value>1</value>
+		</property>
+		<property name="fftSize">
+			<value>360</value>
+		</property>
+		<property name="overlap">
+			<value>1</value>
+		</property>
+		<relationship name="modulators">
+			<destination>{b3e65e56-edba-4bf9-b4b9-e710be5c018a}</destination>
+		</relationship>
+	</object>
 	<object class="MixerBusFader" id="{1dca4036-6923-439e-b820-707ec91466d8}" />
 	<object class="SFXReverbEffect" id="{ab8602e9-456f-44dd-8e44-b271f4a48e6e}">
 		<property name="decayTime">
-			<value>2900</value>
+			<value>4300</value>
 		</property>
 		<property name="earlyDelay">
 			<value>9.5</value>
 		</property>
 		<property name="lateDelay">
-			<value>8.5</value>
+			<value>26</value>
 		</property>
 		<property name="HFReference">
-			<value>300</value>
+			<value>1250</value>
 		</property>
 		<property name="HFDecayRatio">
-			<value>78</value>
+			<value>45</value>
 		</property>
 		<property name="diffusion">
-			<value>48</value>
+			<value>65</value>
 		</property>
 		<property name="density">
 			<value>35</value>
@@ -136,19 +151,27 @@
 			<value>990</value>
 		</property>
 		<property name="lowShelfGain">
-			<value>-30</value>
+			<value>-24</value>
 		</property>
 		<property name="highCut">
-			<value>900</value>
+			<value>2500</value>
 		</property>
 		<property name="earlyLateMix">
 			<value>64</value>
 		</property>
 		<property name="wetLevel">
-			<value>-1</value>
+			<value>-10.5</value>
 		</property>
 		<property name="dryLevel">
-			<value>-2.5</value>
+			<value>-1</value>
+		</property>
+	</object>
+	<object class="RandomizerModulator" id="{b3e65e56-edba-4bf9-b4b9-e710be5c018a}">
+		<property name="nameOfPropertyBeingModulated">
+			<value>pitch</value>
+		</property>
+		<property name="amount">
+			<value>14.5</value>
 		</property>
 	</object>
 </objects>
