@@ -397,8 +397,14 @@
 }
 
 .tutorial-highlight {
-    border-width: 3px;
-    border-color: rgb(245, 195, 65);
+    border-width: 5px;
+    border-color: rgb(255, 220, 75);
+    background-color: rgba(255, 220, 75, 0.14);
+}
+
+.tutorial-highlight--pulse {
+    border-color: rgb(255, 145, 45);
+    background-color: rgba(255, 145, 45, 0.06);
 }
 
 .top-bar-tab-content {

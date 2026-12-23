@@ -30,6 +30,7 @@ namespace VampireService
         private Button _backButton;
         private Button _quitButton;
         private List<Button> _menuButtons = new List<Button>();
+        private bool _wasSettingsOpen;
 
         private void Awake()
         {
@@ -65,7 +66,8 @@ namespace VampireService
             if (_settingsView != null)
                 _settingsView.OnSettingsToggled += HandleSettingsToggled;
 
-            _startButton?.Focus();
+            _startButton?.schedule.Execute(() => _startButton.Focus());
+
         }
 
         private void OnDisable()
@@ -89,13 +91,13 @@ namespace VampireService
                 _menuButtonsContainer.style.display = isSettingsOpen ? DisplayStyle.None : DisplayStyle.Flex;
             }
 
-
-            if (!isSettingsOpen)
+            if (!isSettingsOpen && _wasSettingsOpen)
             {
                 _settingsButton?.Focus();
             }
-}
 
+            _wasSettingsOpen = isSettingsOpen;
+        }
 
         private void OnButtonHover(PointerEnterEvent evt)
         {

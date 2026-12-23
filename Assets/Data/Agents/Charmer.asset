@@ -18,7 +18,7 @@ MonoBehaviour:
     maxHp: 5
     attack: 2
     defense: 2
-  baseEnergy: 3
+  baseEnergy: 1
   portrait: {fileID: -5717756268725741007, guid: eedd4d51c5c31514a94c2f8c5ce1817d, type: 3}
   yarnCharacterName: 
   description: "\u201CDarling, my stats are up here!\u201D\r\n\r\nSome call him easygoing,

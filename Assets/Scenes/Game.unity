@@ -811,12 +811,11 @@ MonoBehaviour:
   _hudDocument: {fileID: 558247548}
   _dialogueRunner: {fileID: 558247556}
   _mapView: {fileID: 558247550}
-  _agentDockView: {fileID: 558247551}
-  _inspector: {fileID: 558247560}
   _npcCardView: {fileID: 558247553}
-  _shiftLoop: {fileID: 0}
-  _dogWalkerTarget: {fileID: 11400000, guid: d621d2659d2630948aefa501303c742e, type: 2}
-  _techieAgent: {fileID: 11400000, guid: 50ec1e8b42cd4a84098d4755fdc3fbb8, type: 2}
+  _inspector: {fileID: 558247560}
+  _bootstrap: {fileID: 24038313}
+  _battlePresenter: {fileID: 585030130}
+  _riddlePresenter: {fileID: 558247559}
 --- !u!1 &585030126
 GameObject:
   m_ObjectHideFlags: 0

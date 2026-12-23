@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: A2_Techie-Nerd
   m_EditorClassIdentifier: VampireService.Runtime::VampireService.Data.AgentDefinitionSO
   AgentId: TechieNerd
-  AgentName: Techie Nerd
+  AgentName: Techie
   Specialty: 1
   IsNewHire: 0
   Portrait: {fileID: -7637628641992530151, guid: e527da2a9c776724cb77afd12aea385c, type: 3}

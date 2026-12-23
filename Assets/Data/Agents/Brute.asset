@@ -18,7 +18,7 @@ MonoBehaviour:
     maxHp: 6
     attack: 3
     defense: 1
-  baseEnergy: 3
+  baseEnergy: 1
   portrait: {fileID: 2553453529310754876, guid: 481efd586c72fba48994d435b0808eb4, type: 3}
   yarnCharacterName: 
   description: "\u201CWhat the hell are you looking at?!\u201D\r\n\r\nShe\u2019s

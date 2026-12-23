@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: A2_Brute-Strongarm
   m_EditorClassIdentifier: VampireService.Runtime::VampireService.Data.AgentDefinitionSO
   AgentId: Brute
-  AgentName: BruteStrongArm
+  AgentName: Brute
   Specialty: 2
   IsNewHire: 0
   Portrait: {fileID: 2553453529310754876, guid: 481efd586c72fba48994d435b0808eb4, type: 3}

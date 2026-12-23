@@ -19,7 +19,11 @@ namespace VampireService.UI
         [SerializeField] private RightInspectorController _inspector;
         [SerializeField] private GameBootstrap _bootstrap;
         [SerializeField] private BattlePresenter _battlePresenter;
+        [SerializeField] private RiddleCardPresenter _riddlePresenter;
         private VisualElement _highlightedPane;
+
+        private IVisualElementScheduledItem _pulseTask;
+
 
         private void Awake()
         {
@@ -54,6 +58,14 @@ namespace VampireService.UI
 
             _highlightedPane = root.Q<VisualElement>(paneName);
             _highlightedPane?.AddToClassList("tutorial-highlight");
+           
+            if (_highlightedPane != null)
+            {
+                _pulseTask = _highlightedPane.schedule.Execute(() =>
+                {
+                    _highlightedPane?.ToggleInClassList("tutorial-highlight--pulse");
+                }).Every(350);
+            }
         }
 
         [YarnCommand("tut_show_map")]
@@ -89,7 +101,7 @@ namespace VampireService.UI
         }
 
         [YarnCommand("tut_resolve_dogwalker")]
-        public void ResolveScriptedDogWalker()
+        public async YarnTask ResolveScriptedDogWalker()
         {
             ClearHighlight();
 
@@ -99,7 +111,6 @@ namespace VampireService.UI
             var day = _bootstrap.Flow.CurrentDay;
             var run = _bootstrap.Flow.Run;
             if (dayController == null || day == null || run == null) return;
-
 
             NpcInstance dogWalker = FindDogWalker();
             AgentState techie = null;
@@ -114,13 +125,21 @@ namespace VampireService.UI
 
             if (dogWalker != null && techie != null)
             {
-                dayController.Dispatch(techie, dogWalker);
-
-                _battlePresenter?.CancelPlayback();
                 _npcCardView?.Hide();
                 _inspector?.ShowDistrictOverview();
+
+                dayController.Dispatch(techie, dogWalker);
+
+                // Wait for BattleModal playback & CONTINUE click before resuming dialogue
+                while (_battlePresenter != null && _battlePresenter.IsPlaying)
+                {
+                    await YarnTask.Yield();
+                }
+
+                _riddlePresenter?.AdvanceToNextTarget();
             }
         }
+
 
         private NpcInstance FindDogWalker()
         {
@@ -154,6 +173,15 @@ namespace VampireService.UI
         {
             _highlightedPane?.RemoveFromClassList("tutorial-highlight");
             _highlightedPane = null;
+
+            _pulseTask?.Pause();
+            _pulseTask = null;
+            if (_highlightedPane != null)
+            {
+                _highlightedPane.RemoveFromClassList("tutorial-highlight");
+                _highlightedPane.RemoveFromClassList("tutorial-highlight--pulse");
+                _highlightedPane = null;
+            }
         }
     }
 }
