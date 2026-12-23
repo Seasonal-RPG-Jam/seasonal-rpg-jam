@@ -15,7 +15,7 @@ MonoBehaviour:
   NpcId: DogWalker
   NpcName: Dog Walker
   District: 3
-  BloodType: 0
+  BloodType: 2
   Portrait: {fileID: -559436263764421773, guid: 3b146cc0addf29241bf7d3279e232f04, type: 3}
   PinIcon: {fileID: -559436263764421773, guid: 3b146cc0addf29241bf7d3279e232f04, type: 3}
   NormalizedMapPosition: {x: 0.39, y: 0.58}
