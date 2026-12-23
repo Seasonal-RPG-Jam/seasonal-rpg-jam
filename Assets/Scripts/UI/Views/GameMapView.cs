@@ -72,6 +72,8 @@ namespace VampireService.UI
         private bool _cursorInitialized;
         private string _hoveredPinId;
 
+        private int _lastSecond = -1;
+
         private void Awake()
         {
             if (_hudDocument == null)
@@ -146,8 +148,11 @@ namespace VampireService.UI
 
         private void Update()
         {
-            if (_clockLabel != null)
-                _clockLabel.text = DateTime.Now.ToString("HH:mm:ss");
+            if (_clockLabel == null) return;
+
+            DateTime now = DateTime.Now;
+            if (now.Second == _lastSecond) return; 
+            _clockLabel.text = DateTime.Now.ToString("h:mm:ss tt");
         }
 
         private void OnDisable()
