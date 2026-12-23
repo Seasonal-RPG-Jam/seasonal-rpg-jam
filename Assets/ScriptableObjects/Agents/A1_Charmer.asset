@@ -19,6 +19,6 @@ MonoBehaviour:
   Portrait: {fileID: -5717756268725741007, guid: eedd4d51c5c31514a94c2f8c5ce1817d, type: 3}
   DayAvailable: 1
   Stats:
-    maxHp: 12
-    attack: 6
-    defense: 4
+    maxHp: 5
+    attack: 2
+    defense: 2
