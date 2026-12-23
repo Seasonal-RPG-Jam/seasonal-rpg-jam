@@ -23,6 +23,6 @@ MonoBehaviour:
   ClueDescription: 57 years old, holding back tears as they receive yet another Tinder
     date rejection.
   Stats:
-    maxHp: 10
-    attack: 4
-    defense: 3
+    maxHp: 5
+    attack: 2
+    defense: 2

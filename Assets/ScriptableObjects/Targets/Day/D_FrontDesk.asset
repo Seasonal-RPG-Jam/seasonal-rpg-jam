@@ -22,6 +22,6 @@ MonoBehaviour:
   DayAvailable: 2
   ClueDescription: 32 years old, a bright smile hides unbalanced melatonin levels.
   Stats:
-    maxHp: 10
-    attack: 4
-    defense: 3
+    maxHp: 3
+    attack: 1
+    defense: 0

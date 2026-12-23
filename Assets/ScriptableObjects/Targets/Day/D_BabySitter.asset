@@ -13,16 +13,16 @@ MonoBehaviour:
   m_Name: D_BabySitter
   m_EditorClassIdentifier: VampireService.Runtime::VampireService.Data.TargetDefinitionSO
   NpcId: BabySitter
-  NpcName: Baby Sitter
+  NpcName: Babysitter
   District: 3
   BloodType: 2
   Portrait: {fileID: -2199430363076165753, guid: f0fb0f7f3c1e019449adafaf9541774a, type: 3}
   PinIcon: {fileID: -2199430363076165753, guid: f0fb0f7f3c1e019449adafaf9541774a, type: 3}
   NormalizedMapPosition: {x: 0.34, y: 0.24}
   DayAvailable: 1
-  ClueDescription: "17 years old dropping their niece\u2019s pacifier, just getting
+  ClueDescription: "17 years old, dropping their niece\u2019s pacifier after getting
     the confirmation of a sports scholarship."
   Stats:
-    maxHp: 10
-    attack: 4
-    defense: 3
+    maxHp: 2
+    attack: 2
+    defense: 2

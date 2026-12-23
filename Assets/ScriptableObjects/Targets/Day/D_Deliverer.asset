@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: D_Deliverer
   m_EditorClassIdentifier: VampireService.Runtime::VampireService.Data.TargetDefinitionSO
   NpcId: Deliverer
-  NpcName: Deliverer
+  NpcName: Delivery Person
   District: 3
   BloodType: 0
   Portrait: {fileID: 8770373938028230550, guid: 1a360b9d8f8f63540ba87fcd92fefbf6, type: 3}
@@ -23,6 +23,6 @@ MonoBehaviour:
   ClueDescription: 37 years old, lacking dopamine and self esteem, running errands
     instead of competing in stadiums.
   Stats:
-    maxHp: 10
-    attack: 4
-    defense: 3
+    maxHp: 3
+    attack: 1
+    defense: 1

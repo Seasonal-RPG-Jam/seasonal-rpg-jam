@@ -21,8 +21,8 @@ MonoBehaviour:
   NormalizedMapPosition: {x: 0.73, y: 0.43}
   DayAvailable: 1
   ClueDescription: 64 years old, deceptively polite. Still healthy enough to trample
-    others under foot.
+    others underfoot.
   Stats:
-    maxHp: 10
-    attack: 4
-    defense: 3
+    maxHp: 3
+    attack: 2
+    defense: 2

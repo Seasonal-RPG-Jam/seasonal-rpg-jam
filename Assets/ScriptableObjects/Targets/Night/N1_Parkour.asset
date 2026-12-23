@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: N1_Parkour
   m_EditorClassIdentifier: VampireService.Runtime::VampireService.Data.TargetDefinitionSO
   NpcId: Parkour
-  NpcName: Parkour
+  NpcName: Parkour Practitioner
   District: 1
   BloodType: 2
   Portrait: {fileID: -913349222338421896, guid: 4d1642328173d8049bec143a4d8060c7, type: 3}
@@ -23,6 +23,6 @@ MonoBehaviour:
   ClueDescription: 22 years old, having a moment by the benches after an intense
     round of plyometric drills.
   Stats:
-    maxHp: 10
-    attack: 4
-    defense: 3
+    maxHp: 3
+    attack: 1
+    defense: 2

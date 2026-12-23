@@ -23,6 +23,6 @@ MonoBehaviour:
   ClueDescription: 45 years old, looking forward to showing off their new garden
     to their tea party guests.
   Stats:
-    maxHp: 10
-    attack: 4
-    defense: 3
+    maxHp: 3
+    attack: 1
+    defense: 0

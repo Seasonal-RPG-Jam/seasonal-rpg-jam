@@ -23,6 +23,6 @@ MonoBehaviour:
   ClueDescription: 19 years old, experiencing the first time they wanted to spill
     hot coffee all over a customer.
   Stats:
-    maxHp: 10
-    attack: 4
-    defense: 3
+    maxHp: 3
+    attack: 2
+    defense: 1

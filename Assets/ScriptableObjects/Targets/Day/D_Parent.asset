@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: D_Parent
   m_EditorClassIdentifier: VampireService.Runtime::VampireService.Data.TargetDefinitionSO
   NpcId: Parent
-  NpcName: Parent
+  NpcName: Soccer Parent
   District: 3
   BloodType: 0
   Portrait: {fileID: -7250882562591526314, guid: b72a74dd2bc69d145ac492af40e15ce2, type: 3}
@@ -23,6 +23,6 @@ MonoBehaviour:
   ClueDescription: 35 years old and running on fumes while watching kids lose their
     mind over a ball.
   Stats:
-    maxHp: 10
-    attack: 4
-    defense: 3
+    maxHp: 3
+    attack: 2
+    defense: 2

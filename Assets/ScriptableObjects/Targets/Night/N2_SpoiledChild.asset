@@ -23,6 +23,6 @@ MonoBehaviour:
   ClueDescription: "5 years old, screaming because they lost their parent\u2019s
     attention for five seconds."
   Stats:
-    maxHp: 10
-    attack: 4
-    defense: 3
+    maxHp: 1
+    attack: 1
+    defense: 2

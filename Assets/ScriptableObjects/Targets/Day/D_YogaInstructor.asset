@@ -23,6 +23,6 @@ MonoBehaviour:
   ClueDescription: 24 years old and convinced the world is their oyster. About to
     embark on a life-changing retreat in Goa.
   Stats:
-    maxHp: 10
-    attack: 4
-    defense: 3
+    maxHp: 4
+    attack: 1
+    defense: 2

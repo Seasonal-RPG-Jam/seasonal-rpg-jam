@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: D_Teacher
   m_EditorClassIdentifier: VampireService.Runtime::VampireService.Data.TargetDefinitionSO
   NpcId: Teacher
-  NpcName: Teacher
+  NpcName: Math Teacher
   District: 0
   BloodType: 0
   Portrait: {fileID: -8460331172757515056, guid: 12f31199d3e9d45498c66eccb12aebdf, type: 3}
@@ -23,6 +23,6 @@ MonoBehaviour:
   ClueDescription: 61 years old, starting every class with a calculation of pension
     age and funds.
   Stats:
-    maxHp: 10
-    attack: 4
-    defense: 3
+    maxHp: 4
+    attack: 1
+    defense: 0

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: D_Gamer
   m_EditorClassIdentifier: VampireService.Runtime::VampireService.Data.TargetDefinitionSO
   NpcId: Gamer
-  NpcName: Gamer
+  NpcName: Arcade Gamer
   District: 2
   BloodType: 1
   Portrait: {fileID: -161912551111074427, guid: 037e5d10e257a504aad643a2dda106e4, type: 3}
@@ -22,6 +22,6 @@ MonoBehaviour:
   DayAvailable: 2
   ClueDescription: 16 year old runaway sleeping slumped over an arcade machine.
   Stats:
-    maxHp: 10
-    attack: 4
-    defense: 3
+    maxHp: 2
+    attack: 2
+    defense: 2

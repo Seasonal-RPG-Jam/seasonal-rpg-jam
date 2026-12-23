@@ -23,6 +23,6 @@ MonoBehaviour:
   ClueDescription: 20 years old and high on adrenaline after racing what looked like
     a bird.
   Stats:
-    maxHp: 10
-    attack: 4
-    defense: 3
+    maxHp: 3
+    attack: 1
+    defense: 2

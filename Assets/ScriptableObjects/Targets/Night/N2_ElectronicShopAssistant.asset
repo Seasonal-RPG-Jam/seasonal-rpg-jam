@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: N2_ElectronicShopAssistant
   m_EditorClassIdentifier: VampireService.Runtime::VampireService.Data.TargetDefinitionSO
   NpcId: ElectronicShopAssistant
-  NpcName: Electronic Shop Assistant
+  NpcName: Electronics Shop Assistant
   District: 2
   BloodType: 1
   Portrait: {fileID: 7600641015826274564, guid: 9e8364b86ae1d1c44a21fccba84d28c1, type: 3}
@@ -23,6 +23,6 @@ MonoBehaviour:
   ClueDescription: ' 23 years old, shilling the latest and most expensive tech product
     to a clueless customer.'
   Stats:
-    maxHp: 10
-    attack: 4
-    defense: 3
+    maxHp: 3
+    attack: 1
+    defense: 1

@@ -23,6 +23,6 @@ MonoBehaviour:
   ClueDescription: 18 years old, walking a bunch of overly-excited hounds like a
     proud parent.
   Stats:
-    maxHp: 10
-    attack: 4
-    defense: 3
+    maxHp: 4
+    attack: 2
+    defense: 1

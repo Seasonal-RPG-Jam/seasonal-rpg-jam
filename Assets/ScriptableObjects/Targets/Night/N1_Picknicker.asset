@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: N1_Picknicker
   m_EditorClassIdentifier: VampireService.Runtime::VampireService.Data.TargetDefinitionSO
   NpcId: Picknicker
-  NpcName: Picknicker
+  NpcName: Picnicker
   District: 1
   BloodType: 0
   Portrait: {fileID: 5364526458844972936, guid: 5ebe947179bdfe74eb595df64f64271a, type: 3}
@@ -23,6 +23,6 @@ MonoBehaviour:
   ClueDescription: 49 years old, starving and arguing with a friend over who was
     supposed to bring the food.
   Stats:
-    maxHp: 10
-    attack: 4
-    defense: 3
+    maxHp: 2
+    attack: 2
+    defense: 2

@@ -23,6 +23,6 @@ MonoBehaviour:
   ClueDescription: 60 years old who went all out in celebrating their diamond jubilee
     birthday.
   Stats:
-    maxHp: 10
-    attack: 4
-    defense: 3
+    maxHp: 3
+    attack: 1
+    defense: 1

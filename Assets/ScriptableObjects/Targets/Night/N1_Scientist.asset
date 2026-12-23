@@ -23,6 +23,6 @@ MonoBehaviour:
   ClueDescription: 42 years old, yelling at their assistant for carelessly spoiling
     their test samples.
   Stats:
-    maxHp: 10
-    attack: 4
-    defense: 3
+    maxHp: 3
+    attack: 1
+    defense: 0

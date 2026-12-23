@@ -23,6 +23,6 @@ MonoBehaviour:
   ClueDescription: 44 years old, scanning the crowd to prevent troublemakers from
     entering the club.
   Stats:
-    maxHp: 10
-    attack: 4
-    defense: 3
+    maxHp: 4
+    attack: 2
+    defense: 0

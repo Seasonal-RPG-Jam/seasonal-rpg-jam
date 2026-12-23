@@ -23,6 +23,6 @@ MonoBehaviour:
   ClueDescription: 51 years old, considering whether the next moves will result in
     a checkmate.
   Stats:
-    maxHp: 10
-    attack: 4
-    defense: 3
+    maxHp: 3
+    attack: 1
+    defense: 2

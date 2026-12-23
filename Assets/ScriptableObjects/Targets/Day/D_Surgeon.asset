@@ -20,8 +20,8 @@ MonoBehaviour:
   PinIcon: {fileID: -1501373481696858741, guid: a7eb54eb9148d2245bed7a23676c60bf, type: 3}
   NormalizedMapPosition: {x: 0.55, y: 0.4}
   DayAvailable: 3
-  ClueDescription: 52 years old, sudden dopamine spike after he read an article on
-    AI-assisted surgery.
+  ClueDescription: 52 years old, sudden dopamine spike after they read an article
+    on AI-assisted surgery.
   Stats:
     maxHp: 10
     attack: 4

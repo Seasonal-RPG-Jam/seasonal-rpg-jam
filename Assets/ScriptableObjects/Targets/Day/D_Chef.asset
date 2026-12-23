@@ -21,8 +21,8 @@ MonoBehaviour:
   NormalizedMapPosition: {x: 0.58, y: 0.79}
   DayAvailable: 1
   ClueDescription: 52 years old and devastated by the recent review bomb from a prominent
-    food taster.
+    food critic.
   Stats:
-    maxHp: 10
-    attack: 4
-    defense: 3
+    maxHp: 4
+    attack: 2
+    defense: 1

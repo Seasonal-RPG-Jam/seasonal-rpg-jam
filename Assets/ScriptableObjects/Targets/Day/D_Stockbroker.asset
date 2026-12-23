@@ -21,8 +21,8 @@ MonoBehaviour:
   NormalizedMapPosition: {x: 0.64, y: 0.45}
   DayAvailable: 3
   ClueDescription: 46 years old, recent high blood pressure caused by the AI bubble
-    bursting speculative high.
+    bursting.
   Stats:
-    maxHp: 10
-    attack: 4
-    defense: 3
+    maxHp: 3
+    attack: 1
+    defense: 1

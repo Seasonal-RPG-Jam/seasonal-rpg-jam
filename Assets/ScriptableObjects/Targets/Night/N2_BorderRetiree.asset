@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: N2_BorderRetiree
   m_EditorClassIdentifier: VampireService.Runtime::VampireService.Data.TargetDefinitionSO
   NpcId: BorderRetiree
-  NpcName: BorderRetiree
+  NpcName: Bored Retiree
   District: 3
   BloodType: 0
   Portrait: {fileID: -739944051860846806, guid: bcc7106da8237d747848487d5df19a5f, type: 3}
@@ -23,6 +23,6 @@ MonoBehaviour:
   ClueDescription: 72 years old and tired of playing mini golf over and over again
     in their backyard.
   Stats:
-    maxHp: 10
-    attack: 4
-    defense: 3
+    maxHp: 2
+    attack: 1
+    defense: 0

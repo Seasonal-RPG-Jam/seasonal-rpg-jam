@@ -23,6 +23,6 @@ MonoBehaviour:
   ClueDescription: "34 years old, lying back on a comfy mat with a telescope, wishing
     they weren\u2019t alone."
   Stats:
-    maxHp: 10
-    attack: 4
-    defense: 3
+    maxHp: 3
+    attack: 1
+    defense: 1

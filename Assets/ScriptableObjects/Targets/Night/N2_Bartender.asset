@@ -23,6 +23,6 @@ MonoBehaviour:
   ClueDescription: 31 years old, despondently sneaking drinks after being told this
     is their last work shift.
   Stats:
-    maxHp: 10
-    attack: 4
-    defense: 3
+    maxHp: 2
+    attack: 2
+    defense: 0

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: D_Customer
   m_EditorClassIdentifier: VampireService.Runtime::VampireService.Data.TargetDefinitionSO
   NpcId: Customer
-  NpcName: Customer
+  NpcName: Restaurant Customer
   District: 2
   BloodType: 2
   Portrait: {fileID: 8447216194100914237, guid: da3778ead753c314986c4cdf2d987136, type: 3}
@@ -23,6 +23,6 @@ MonoBehaviour:
   ClueDescription: 43 years old and no-nonsense, waiting for their food to finally
     be ready.
   Stats:
-    maxHp: 10
-    attack: 4
-    defense: 3
+    maxHp: 4
+    attack: 1
+    defense: 1

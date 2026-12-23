@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: N2_Drunk
   m_EditorClassIdentifier: VampireService.Runtime::VampireService.Data.TargetDefinitionSO
   NpcId: Drunk
-  NpcName: Drunk
+  NpcName: Drunk Barhopper
   District: 2
   BloodType: 1
   Portrait: {fileID: 6285636711776652654, guid: 9402809ae11cfa34f9a45372c90c275c, type: 3}
@@ -23,6 +23,6 @@ MonoBehaviour:
   ClueDescription: 58 years old, aghast at having to pay top dollar for such lousy
     drinks.
   Stats:
-    maxHp: 10
-    attack: 4
-    defense: 3
+    maxHp: 3
+    attack: 1
+    defense: 0

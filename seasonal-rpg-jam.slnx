@@ -1,0 +1,9 @@
+﻿<Solution>
+  <Project Path="VampireService.Runtime.csproj" />
+  <Project Path="FMODUnityResonanceEditor.csproj" />
+  <Project Path="FMODUnityEditor.csproj" />
+  <Project Path="FMODUnity.csproj" />
+  <Project Path="FMODUnityHaptics.csproj" />
+  <Project Path="FMODUnityResonance.csproj" />
+  <Project Path="VampireService.Tests.EditMode.csproj" />
+</Solution>

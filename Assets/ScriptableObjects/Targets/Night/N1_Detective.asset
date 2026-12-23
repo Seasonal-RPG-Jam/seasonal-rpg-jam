@@ -21,8 +21,8 @@ MonoBehaviour:
   NormalizedMapPosition: {x: 0.57, y: 0.42}
   DayAvailable: 1
   ClueDescription: 36 years old, mindlessly scrolling through Tinder after working
-    days on end on a cold case.
+    for days on end on a cold case.
   Stats:
-    maxHp: 10
-    attack: 4
-    defense: 3
+    maxHp: 3
+    attack: 2
+    defense: 2
