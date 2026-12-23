@@ -18,7 +18,8 @@
     background-color: rgb(255, 255, 255);
 }
 
-.button:hover {
+.button:hover,
+.button:focus {
     scale: 1.1 1.1;
     -unity-background-image-tint-color: rgb(178, 0, 1);
     background-color: rgb(255, 255, 255);

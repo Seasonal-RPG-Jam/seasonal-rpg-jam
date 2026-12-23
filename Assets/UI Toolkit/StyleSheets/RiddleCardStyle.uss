@@ -3,10 +3,9 @@
 }
 
 .riddle-card {
-    padding: 28px 36px;
+    padding: 12px 14px;
     border-radius: 16px;
     background-color: rgba(18, 14, 22, 0.9);
-    max-width: 680px;
 }
 
 .riddle-number {

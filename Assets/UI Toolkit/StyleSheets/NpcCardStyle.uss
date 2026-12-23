@@ -26,12 +26,11 @@
 }
 
 .npc-portrait {
-    height: 350px;
+    height: 220px;
     background-color: rgb(34, 28, 42);
     border-radius: 6px;
     margin-bottom: 12px;
-    -unity-background-scale-mode: scale-and-crop;
-    background-size: contain;
+    -unity-background-scale-mode: scale-to-fit;
     width: auto;
 }
 

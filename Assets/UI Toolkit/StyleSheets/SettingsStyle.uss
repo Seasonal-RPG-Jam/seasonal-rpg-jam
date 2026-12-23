@@ -3,16 +3,16 @@
 
 .settings-section {
     width: 100%;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
+    padding: 14px 18px;
     background-color: rgb(36, 36, 36);
-    border-top-left-radius: 8px;
-    border-top-right-radius: 8px;
-    border-bottom-right-radius: 8px;
-    border-bottom-left-radius: 8px;
-    border-left-color: rgb(159, 0, 0);
-    border-right-color: rgb(159, 0, 0);
-    border-top-color: rgb(159, 0, 0);
-    border-bottom-color: rgb(159, 0, 0);
+    border-width: 1px;
+    border-color: rgb(159, 0, 0);
+    border-radius: 8px;
+}
+
+.settings-section .unity-base-field:focus .unity-base-field__label {
+    color: rgb(245, 195, 65);
 }
 
 .settings-section .unity-base-field {
@@ -65,12 +65,6 @@
     font-size: 18px;
 }
 
-.settings-button-row {
-    flex-direction: row;
-    justify-content: center;
-    margin-top: 16px;
-}
-
 .settings-btn {
     width: 220px;
     height: 52px;
@@ -83,9 +77,10 @@
     border-radius: 6px;
 }
 
-.settings-btn:hover {
+.settings-btn:hover,
+.settings-btn:focus {
     background-color: rgb(185, 35, 58);
+    border-width: 2px;
+    border-color: rgb(245, 195, 65);
 }
 
-.header {
-}
