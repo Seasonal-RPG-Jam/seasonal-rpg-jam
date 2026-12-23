@@ -31,6 +31,8 @@ namespace VampireService
 
         private Label _tipLabel;
 
+        private bool _webGlAudioUnlocked;
+
         private void Awake()
         {
             if (Instance != null && Instance != this)
@@ -51,10 +53,13 @@ namespace VampireService
         private void OnEnable()
         {
             EnsureUIInitialized();
+            
             if (_root != null)
             {
                 _root.style.display = DisplayStyle.None;
+                _root.RegisterCallback<PointerDownEvent>(OnFirstPointerDown, TrickleDown.TrickleDown);
             }
+
         }
 
         private void EnsureUIInitialized()
@@ -92,6 +97,19 @@ namespace VampireService
         {
             if (_isLoading) return;
             StartCoroutine(LoadSceneRoutine(sceneName, instantFadeIn));
+        }
+
+        private void OnFirstPointerDown(PointerDownEvent evt)
+        {
+            if (_webGlAudioUnlocked) return;
+            _webGlAudioUnlocked = true;
+
+            FMODUnity.RuntimeManager.CoreSystem.mixerSuspend();
+            FMODUnity.RuntimeManager.CoreSystem.mixerResume();
+
+            var emitter = GetComponentInChildren<FMODUnity.StudioEventEmitter>(true);
+            if (emitter != null && !emitter.IsPlaying())
+                emitter.Play();
         }
 
         private IEnumerator LoadSceneRoutine(string sceneName, bool instantFadeIn)

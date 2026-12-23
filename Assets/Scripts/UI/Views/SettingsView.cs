@@ -646,7 +646,6 @@ namespace VampireService.UI
             if (_filteredResolutions.Count == 0)
                 return;
             Resolution res = _filteredResolutions[index];
-            Screen.SetResolution(res.width, res.height, fullScreen);
 #endif
         }
 

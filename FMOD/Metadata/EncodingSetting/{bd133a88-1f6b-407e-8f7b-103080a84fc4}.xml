@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="EncodingSetting" id="{bd133a88-1f6b-407e-8f7b-103080a84fc4}">
+		<property name="encodingFormat">
+			<value>3</value>
+		</property>
+		<property name="quality">
+			<value>11</value>
+		</property>
+		<property name="loadingMode">
+			<value>2</value>
+		</property>
+		<relationship name="platform">
+			<destination>{65f45046-9ff8-42d5-9a07-e6340e824120}</destination>
+		</relationship>
+		<relationship name="encodable">
+			<destination>{15a2dc43-0a0b-4fb4-8074-ca729f74e15b}</destination>
+		</relationship>
+	</object>
+</objects>

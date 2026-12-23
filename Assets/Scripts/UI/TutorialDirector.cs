@@ -19,7 +19,7 @@ namespace VampireService.UI
         [SerializeField] private RightInspectorController _inspector;
         [SerializeField] private GameBootstrap _bootstrap;
         [SerializeField] private BattlePresenter _battlePresenter;
-        [SerializeField] private RiddleCardPresenter _riddlePresenter;
+
         private VisualElement _highlightedPane;
 
         private IVisualElementScheduledItem _pulseTask;
@@ -135,8 +135,6 @@ namespace VampireService.UI
                 {
                     await YarnTask.Yield();
                 }
-
-                _riddlePresenter?.AdvanceToNextTarget();
             }
         }
 
@@ -171,9 +169,6 @@ namespace VampireService.UI
 
         private void ClearHighlight()
         {
-            _highlightedPane?.RemoveFromClassList("tutorial-highlight");
-            _highlightedPane = null;
-
             _pulseTask?.Pause();
             _pulseTask = null;
             if (_highlightedPane != null)
@@ -183,5 +178,6 @@ namespace VampireService.UI
                 _highlightedPane = null;
             }
         }
+
     }
 }

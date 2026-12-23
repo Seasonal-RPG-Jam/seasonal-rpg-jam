@@ -53,6 +53,7 @@ namespace VampireService.UI
         private Button _prevButton;
         private Button _nextButton;
         private Button _closeButton;
+        private readonly HashSet<int> _completedTargets = new HashSet<int>();
 
         private void OnEnable()
         {
@@ -212,7 +213,8 @@ namespace VampireService.UI
             FromLinearIndex(_viewedIndex, out int day, out int target);
 
             string nodeName = $"Riddle_D{day}_T{target}";
-            bool isCompleted = _viewedIndex < ToLinearIndex(_currentDay, 1);
+            bool isCompleted = _completedTargets.Contains(_viewedIndex) || _viewedIndex < ToLinearIndex(_currentDay, 1);
+
 
             if (_riddleNumberLabel != null)
             {
@@ -318,6 +320,27 @@ namespace VampireService.UI
         {
             EventReference sound = !_pageFlipSound.IsNull ? _pageFlipSound : _clickSound;
             RuntimeManager.PlayOneShot(sound);
+        }
+
+        public void MarkTargetCompleted(int day, int target)
+        {
+            int completedIdx = ToLinearIndex(day, target);
+            _completedTargets.Add(completedIdx);
+
+            if (_viewedIndex == completedIdx)
+            {
+                for (int t = 1; t <= _targetsPerDay; t++)
+                {
+                    int idx = ToLinearIndex(_currentDay, t);
+                    if (!_completedTargets.Contains(idx))
+                    {
+                        _viewedIndex = idx;
+                        break;
+                    }
+                }
+            }
+
+            RefreshViewedCard();
         }
     }
 }

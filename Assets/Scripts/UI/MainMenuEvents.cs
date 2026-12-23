@@ -19,9 +19,12 @@ namespace VampireService
         [SerializeField] private EventReference _startClickSound;
         [SerializeField] private EventReference _backClickSound;
 
+
         [Header("FMOD Music Settings")]
+        [SerializeField] private StudioEventEmitter _musicEmitter;
         [SerializeField] private string musicParamName = "MusicTransitions";
         [SerializeField] private string musicTransitionFromMenuToGameplayLabel = "Gameplay";
+
 
         private UIDocument _document;
         private VisualElement _menuButtonsContainer;
@@ -31,6 +34,8 @@ namespace VampireService
         private Button _quitButton;
         private List<Button> _menuButtons = new List<Button>();
         private bool _wasSettingsOpen;
+        private bool _audioUnlocked;
+
 
         private void Awake()
         {
@@ -67,7 +72,8 @@ namespace VampireService
                 _settingsView.OnSettingsToggled += HandleSettingsToggled;
 
             _startButton?.schedule.Execute(() => _startButton.Focus());
-
+            root.RegisterCallback<PointerDownEvent>(UnlockWebGLAudio, TrickleDown.TrickleDown);
+            root.RegisterCallback<NavigationSubmitEvent>(UnlockWebGLAudioSubmit, TrickleDown.TrickleDown);
         }
 
         private void OnDisable()
@@ -82,6 +88,13 @@ namespace VampireService
 
             if (_settingsView != null)
                 _settingsView.OnSettingsToggled -= HandleSettingsToggled;
+
+            if (_document != null && _document.rootVisualElement != null)
+            {
+                _document.rootVisualElement.UnregisterCallback<PointerDownEvent>(UnlockWebGLAudio, TrickleDown.TrickleDown);
+                _document.rootVisualElement.UnregisterCallback<NavigationSubmitEvent>(UnlockWebGLAudioSubmit, TrickleDown.TrickleDown);
+            }
+
         }
 
         private void HandleSettingsToggled(bool isSettingsOpen)
@@ -149,6 +162,8 @@ namespace VampireService
             if (_startButton != null)
                 _startButton.SetEnabled(false);
 
+            TryUnlockWebGLAudio();
+
             FMOD.RESULT result = RuntimeManager.StudioSystem.setParameterByNameWithLabel(
                 musicParamName,
                 musicTransitionFromMenuToGameplayLabel
@@ -178,6 +193,28 @@ namespace VampireService
 
             StartCoroutine(QuitRoutine());
         }
+        
+        private void UnlockWebGLAudio(PointerDownEvent evt) => TryUnlockWebGLAudio();
+        private void UnlockWebGLAudioSubmit(NavigationSubmitEvent evt) => TryUnlockWebGLAudio();
+
+        private void TryUnlockWebGLAudio()
+        {
+            if (_audioUnlocked) return;
+            _audioUnlocked = true;
+
+            RuntimeManager.CoreSystem.mixerSuspend();
+            RuntimeManager.CoreSystem.mixerResume();
+
+            if (_musicEmitter == null)
+                _musicEmitter = FindFirstObjectByType<StudioEventEmitter>();
+
+            if (_musicEmitter != null && !_musicEmitter.IsPlaying())
+            {
+                _musicEmitter.Play();
+            }
+        }
+
+
 
         private IEnumerator QuitRoutine()
         {
