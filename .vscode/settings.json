@@ -68,7 +68,7 @@
         "*.slnx": "*.csproj"
     },
     "dotnet.enableWorkspaceBasedDevelopment": false,
-    "dotnet.defaultSolution": "seasonal-rpg-jam.slnx",
+    "dotnet.defaultSolution": "Project.slnx",
     "spellright.language": [
         "en"
     ],
