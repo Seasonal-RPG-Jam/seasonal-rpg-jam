@@ -50,6 +50,7 @@ namespace VampireService.UI
         [SerializeField] private EventReference _selectAgentSound;
         [SerializeField] private EventReference _upgradeStatSound;
 
+
         public event Action<string> OnAgentCardClicked;
         public event Action<string, StatKind> OnStatUpgradeClicked;
 
@@ -250,16 +251,23 @@ namespace VampireService.UI
             if (btn == null) return;
 
             btn.focusable = true;
-            btn.RegisterCallback<PointerEnterEvent>(_ => RuntimeManager.PlayOneShot(_hoverSound));
-            btn.RegisterCallback<FocusInEvent>(_ => RuntimeManager.PlayOneShot(_hoverSound));
+            btn.RegisterCallback<PointerEnterEvent>(_ =>
+            {
+                if (!_hoverSound.IsNull) RuntimeManager.PlayOneShot(_hoverSound);
+            });
+            btn.RegisterCallback<FocusInEvent>(_ =>
+            {
+                if (!_hoverSound.IsNull) RuntimeManager.PlayOneShot(_hoverSound);
+            });
             btn.RegisterCallback<NavigationSubmitEvent>(evt => evt.StopPropagation());
             btn.RegisterCallback<ClickEvent>(evt =>
             {
                 evt.StopPropagation();
-                RuntimeManager.PlayOneShot(_upgradeStatSound);
+                if (!_upgradeStatSound.IsNull) RuntimeManager.PlayOneShot(_upgradeStatSound);
                 OnStatUpgradeClicked?.Invoke(agentId, statKind);
             });
         }
+
 
         private static void ApplyStats(AgentCardWidgets widgets, CombatStats stats)
         {

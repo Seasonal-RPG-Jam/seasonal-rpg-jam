@@ -17,7 +17,7 @@
 }
 
 .riddle-body {
-    font-size: 24px;
+    font-size: 20px;
     white-space: normal;
     color: rgb(245, 240, 232);
 }

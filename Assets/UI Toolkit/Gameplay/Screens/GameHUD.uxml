@@ -32,17 +32,17 @@
                 <ui:Label text="HH:MM:SS" name="Lbl_Time" style="color: rgb(255, 255, 255); background-color: rgba(235, 65, 85, 0); flex-shrink: 0; flex-grow: 0; flex-direction: row; align-self: center; -unity-text-align: middle-left; padding-left: 4px; padding-right: 4px; border-top-color: rgb(235, 65, 85); border-left-color: rgb(235, 65, 85); border-right-color: rgb(235, 65, 85); border-bottom-color: rgb(235, 65, 85); border-top-width: 2px; border-right-width: 2px; border-bottom-width: 2px; border-left-width: 2px; border-top-left-radius: 2px; border-top-right-radius: 2px; border-bottom-right-radius: 2px; border-bottom-left-radius: 2px; font-size: 20px;"/>
             </ui:VisualElement>
             <ui:VisualElement name="BloodCooler" class="tab-content-groups">
-                <ui:Label text="COLLECTED BLOOD:" name="Lbl_CoolerText" style="color: rgb(255, 255, 255); font-size: 20px; -unity-text-align: middle-left;"/>
-                <ui:VisualElement name="BloodSlot_Charmer" class="blood-cooler-slot" style="flex-grow: 1; flex-direction: row;">
-                    <ui:VisualElement name="Icon_BloodCharmer" class="blood-cooler-icon" style="flex-grow: 1; background-size: 24px 24%; background-image: url(&quot;project://database/Assets/Art/Type_Icons_Charmer.png?fileID=2800000&amp;guid=3e9fc961dd12c7c4eba4465833629286&amp;type=3#Type_Icons_Charmer&quot;);"/>
+                <ui:Label text="COLLECTED BLOOD:" name="Lbl_CoolerText" style="color: rgb(255, 255, 255); font-size: 20px; -unity-text-align: middle-left; margin-right: 10px;"/>
+                <ui:VisualElement name="BloodSlot_Charmer" class="blood-cooler-slot">
+                    <ui:VisualElement name="Icon_BloodCharmer" class="blood-cooler-icon" style="background-image: url(&quot;project://database/Assets/Art/Type_Icons_Charmer.png?fileID=2800000&amp;guid=3e9fc961dd12c7c4eba4465833629286&amp;type=3#Type_Icons_Charmer&quot;);"/>
                     <ui:Label text="0" name="Lbl_BloodCharmer" class="blood-cooler-count"/>
                 </ui:VisualElement>
-                <ui:VisualElement name="BloodSlot_Techie" class="blood-cooler-slot" style="flex-grow: 1; flex-direction: row;">
-                    <ui:VisualElement name="Icon_BloodTechie" class="blood-cooler-icon" style="flex-grow: 1; background-size: 24px 24%; background-image: url(&quot;project://database/Assets/Art/Type_Icons_Techie.png?fileID=2800000&amp;guid=4381e39da20b3074c96108d0765dcbe5&amp;type=3#Type_Icons_Techie&quot;);"/>
+                <ui:VisualElement name="BloodSlot_Techie" class="blood-cooler-slot">
+                    <ui:VisualElement name="Icon_BloodTechie" class="blood-cooler-icon" style="background-image: url(&quot;project://database/Assets/Art/Type_Icons_Techie.png?fileID=2800000&amp;guid=4381e39da20b3074c96108d0765dcbe5&amp;type=3#Type_Icons_Techie&quot;);"/>
                     <ui:Label text="0" name="Lbl_BloodTechie" class="blood-cooler-count"/>
                 </ui:VisualElement>
-                <ui:VisualElement name="BloodSlot_Brute" class="blood-cooler-slot" style="flex-grow: 1; flex-direction: row;">
-                    <ui:VisualElement name="Icon_BloodBrute" class="blood-cooler-icon" style="flex-grow: 1; background-size: 24px 24%; background-image: url(&quot;project://database/Assets/Art/Type_Icons_Brute.png?fileID=2800000&amp;guid=46e6cd911b221bf4ea84ee8ac5b5311b&amp;type=3#Type_Icons_Brute&quot;);"/>
+                <ui:VisualElement name="BloodSlot_Brute" class="blood-cooler-slot">
+                    <ui:VisualElement name="Icon_BloodBrute" class="blood-cooler-icon" style="background-image: url(&quot;project://database/Assets/Art/Type_Icons_Brute.png?fileID=2800000&amp;guid=46e6cd911b221bf4ea84ee8ac5b5311b&amp;type=3#Type_Icons_Brute&quot;);"/>
                     <ui:Label text="0" name="Lbl_BloodBrute" class="blood-cooler-count"/>
                 </ui:VisualElement>
             </ui:VisualElement>

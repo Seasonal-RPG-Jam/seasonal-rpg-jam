@@ -7,7 +7,10 @@
 .workspace-row {
     flex-direction: row;
     flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
     min-height: 0;
+    min-width: 0;
     background-color: rgb(145, 25, 42);
     margin-left: 2px;
     margin-right: 2px;
@@ -18,17 +21,22 @@
 }
 
 .side-column {
-    flex-direction: column;
-    width: 24%;
-    flex-shrink: 0;
+    width: 23%;
+    flex-basis: 23%;
+    min-width: 0;
     min-height: 0;
+    flex-grow: 0;
+    flex-shrink: 0;
+    flex-direction: column;
 }
 
 .center-column {
-    flex-direction: column;
     flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
     min-width: 0;
     min-height: 0;
+    flex-direction: column;
 }
 
 .top-bar {
@@ -113,7 +121,18 @@
 }
 
 .pane-fill {
+    flex-direction: column;
     flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    min-width: 0;
+    min-height: 0;
+}
+
+.pane-scroll {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
     min-height: 0;
 }
 
@@ -131,12 +150,6 @@
     padding: 16px;
     max-height: 1080px;
     max-width: 1920px;
-}
-
-.pane-scroll {
-    flex-grow: 1;
-    flex-shrink: 1;
-    min-height: 0;
 }
 
 .agent-dock-vertical {
@@ -415,18 +428,26 @@
 .blood-cooler-slot {
     flex-direction: row;
     align-items: center;
-    margin-right: 14px;
+    background-color: rgba(19, 8, 14, 0.85);
+    border-width: 1px;
+    border-color: rgb(235, 65, 85);
+    border-radius: 4px;
+    padding: 2px 8px 2px 6px;
+    margin-right: 10px;
 }
 
 .blood-cooler-icon {
-    width: 24px;
-    height: 24px;
-    margin-right: 4px;
+    width: 18px;
+    height: 26px;
+    margin-right: 6px;
     -unity-background-scale-mode: scale-to-fit;
 }
 
 .blood-cooler-count {
     font-size: 18px;
-    color: rgb(255, 255, 255);
+    color: rgb(255, 245, 245);
     -unity-font-style: bold;
+    min-width: 14px;
+    -unity-text-align: middle-center;
 }
+

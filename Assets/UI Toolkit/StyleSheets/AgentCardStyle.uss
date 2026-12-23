@@ -80,20 +80,29 @@
 
 .stat-upgrade-btn {
     width: 24px;
-    height: 22px;
-    padding: 0;
-    margin: 0;
-    background-color: rgb(45, 140, 75);
-    color: white;
-    font-size: 14px;
+    height: 24px;
+    font-size: 15px;
     -unity-font-style: bold;
+    color: rgb(255, 250, 240);
+    background-color: rgb(56, 145, 92);
+    border-width: 1px;
+    border-color: rgb(110, 215, 150);
     border-radius: 4px;
+    transition-property: scale, background-color, border-color;
+    transition-duration: 0.1s;
 }
 
 .stat-upgrade-btn:hover,
 .stat-upgrade-btn:focus {
+    background-color: rgb(72, 185, 118);
     border-width: 2px;
     border-color: rgb(245, 195, 65);
+    scale: 1.12 1.12;
+}
+
+.stat-upgrade-btn:active {
+    background-color: rgb(38, 105, 65);
+    scale: 0.94 0.94;
 }
 
 .agent-portrait-col {

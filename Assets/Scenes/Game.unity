@@ -505,11 +505,11 @@ MonoBehaviour:
     Path: event:/UI/Navigation/Select
   _upgradeStatSound:
     Guid:
-      Data1: 325118741
-      Data2: 1148555337
-      Data3: 358942898
-      Data4: -1807531276
-    Path: event:/UI/Navigation/Select
+      Data1: -1296895082
+      Data2: 1119679867
+      Data3: -78302276
+      Data4: 957961850
+    Path: event:/UI/AgentUpgrade
 --- !u!114 &558247552
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -869,7 +869,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: VampireService.Runtime::VampireService.Presentation.OverlordPresenter
   bootstrap: {fileID: 24038313}
-  dayStartView: {fileID: 0}
   bossView: {fileID: 558247552}
   mapView: {fileID: 558247550}
   battle: {fileID: 585030130}
@@ -877,7 +876,6 @@ MonoBehaviour:
   yarnProject: {fileID: 7545569452688597077, guid: 046f03958a2b0dc4585704e5576a1dfd, type: 3}
   overlordPortrait: {fileID: -5546892641813205093, guid: 48b92399d84b36c4daebbe1084d50ffa, type: 3}
   mainMenuScene: MainMenu
-  skipDayIntro: 1
   goodDayLine: Mmm... exquisite. Perhaps you aren't entirely useless after all.
   neutralDayLine: Passable. Barely. I expect better tomorrow.
   badDayLine: Is this some kind of joke? I asked for a meal, not your excuses.

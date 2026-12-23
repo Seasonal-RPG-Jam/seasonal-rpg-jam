@@ -115,3 +115,37 @@ MonoBehaviour:
     HappySprite: {fileID: -7735567822401393841, guid: 635d14d74ebc8eb4c883faf0e14d5751, type: 3}
     AngrySprite: {fileID: -7735567822401393841, guid: 635d14d74ebc8eb4c883faf0e14d5751, type: 3}
     SadSprite: {fileID: -7735567822401393841, guid: 635d14d74ebc8eb4c883faf0e14d5751, type: 3}
+  - CharacterName: Supervisor
+    UseLayeredPortrait: 0
+    NeutralLayered:
+      BodyBase: {fileID: 0}
+      Eyes: {fileID: 0}
+      Nose: {fileID: 0}
+      Cloths: {fileID: 0}
+      Hair: {fileID: 0}
+      Details: {fileID: 0}
+    HappyLayered:
+      BodyBase: {fileID: 0}
+      Eyes: {fileID: 0}
+      Nose: {fileID: 0}
+      Cloths: {fileID: 0}
+      Hair: {fileID: 0}
+      Details: {fileID: 0}
+    AngryLayered:
+      BodyBase: {fileID: 0}
+      Eyes: {fileID: 0}
+      Nose: {fileID: 0}
+      Cloths: {fileID: 0}
+      Hair: {fileID: 0}
+      Details: {fileID: 0}
+    SadLayered:
+      BodyBase: {fileID: 0}
+      Eyes: {fileID: 0}
+      Nose: {fileID: 0}
+      Cloths: {fileID: 0}
+      Hair: {fileID: 0}
+      Details: {fileID: 0}
+    NeutralSprite: {fileID: 0}
+    HappySprite: {fileID: 0}
+    AngrySprite: {fileID: 0}
+    SadSprite: {fileID: 0}

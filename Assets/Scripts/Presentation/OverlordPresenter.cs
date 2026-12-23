@@ -35,9 +35,6 @@ namespace VampireService.Presentation
         private GameBootstrap bootstrap;
 
         [SerializeField]
-        private DayStartView dayStartView;
-
-        [SerializeField]
         private BossNpcView bossView;
 
         [SerializeField]
@@ -57,10 +54,6 @@ namespace VampireService.Presentation
 
         [SerializeField]
         private string mainMenuScene = "MainMenu";
-
-        [Tooltip("Temporary: skips the day start window while it isn't in the HUD.")]
-        [SerializeField]
-        private bool skipDayIntro;
 
         // Only shown when a day has no Yarn node yet.
         [Header("Placeholder Judgment Lines")]
@@ -117,12 +110,8 @@ namespace VampireService.Presentation
             switch (phase)
             {
                 case GamePhase.DayIntro:
-                    if (skipDayIntro)
-                        Flow.FinishIntro();
-                    else
-                        dayStartView.Show(Flow.CurrentDay.DayNumber, AllRiddles(Flow.CurrentDay));
+                    Flow.FinishIntro();
                     break;
-
                 // The day can end on the last dispatch, so let that fight finish playing first.
                 case GamePhase.DayResult when !battle.IsPlaying:
                     ShowDayResult(Flow.LastOutcome).Forget();
@@ -157,6 +146,7 @@ namespace VampireService.Presentation
                     : "None. He's merely disappointed.";
 
             // BossNpcView only knows success or failure; a neutral day shows as a failure with no penalty.
+            mapView?.SetLinearStage(outcome.DayNumber * 2);
             bossScreen = BossScreen.DayResult;
             bossView.ShowDayEvaluation(
                 outcome.Rating == DayRating.Good,
@@ -200,14 +190,6 @@ namespace VampireService.Presentation
                 played ? tally : $"{text.epilogue}\n\n{tally}",
                 overlordPortrait
             );
-        }
-
-        private void HandleBeginShift()
-        {
-            if (Flow.Phase.Value == GamePhase.DayIntro)
-            {
-                Flow.FinishIntro();
-            }
         }
 
         private void HandleConsult()
