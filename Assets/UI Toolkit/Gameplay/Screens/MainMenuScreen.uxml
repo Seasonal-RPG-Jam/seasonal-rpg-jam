@@ -2,7 +2,7 @@
     <ui:Template name="SettingsModal" src="project://database/Assets/UI%20Toolkit/Gameplay/Screens/SettingsModal.uxml?fileID=9197481963319205126&amp;guid=63892108ccc63904281c6fb141c03001&amp;type=3#SettingsModal"/>
     <Style src="project://database/Assets/UI%20Toolkit/StyleSheets/MainMenuStyle.uss?fileID=7433441132597879392&amp;guid=59e8cca6809e746438d7a02a055df3f4&amp;type=3#MainMenuStyle"/>
     <Style src="project://database/Assets/UI%20Toolkit/StyleSheets/GameHUDStyle.uss?fileID=7433441132597879392&amp;guid=75540775451a6114b8428f1c2ce1cdf6&amp;type=3#GameHUDStyle"/>
-    <ui:VisualElement name="Container" style="flex-grow: 1; background-color: rgb(0, 0, 0); align-content: auto; align-items: stretch; justify-content: flex-start; flex-shrink: 1;">
+    <ui:VisualElement name="Container" style="flex-grow: 1; align-content: auto; align-items: stretch; justify-content: flex-start; flex-shrink: 1; background-image: url(&quot;project://database/Assets/Art/menuBg.png?fileID=2800000&amp;guid=7d73cf23b77fc3f48965aa14759a4c36&amp;type=3#menuBg&quot;); -unity-slice-type: tiled; -unity-slice-left: 2; -unity-slice-top: 0; -unity-slice-right: 2; -unity-slice-bottom: 2; -unity-slice-scale: 2px; background-position-x: center;">
         <ui:Label text="DoorGash" name="Header" class="header" style="align-self: center; font-size: 80px; top: auto;"/>
         <ui:VisualElement name="MenuButtonsContainer" class="header" style="flex-grow: 1; align-self: auto; justify-content: center; flex-direction: column; align-items: auto;">
             <ui:Button text="Start" name="Btn_Start" class="button" style="color: rgb(0, 0, 0); font-size: 36px;"/>

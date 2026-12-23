@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: MainPortraitBank
   m_EditorClassIdentifier: VampireService.Runtime::VampireService.Dialogue.CharacterPortraitBankSO
   _characters:
-  - CharacterName: Player
+  - CharacterName: You
     UseLayeredPortrait: 0
     NeutralLayered:
       BodyBase: {fileID: 0}
@@ -81,7 +81,7 @@ MonoBehaviour:
     HappySprite: {fileID: -5546892641813205093, guid: 48b92399d84b36c4daebbe1084d50ffa, type: 3}
     AngrySprite: {fileID: -5546892641813205093, guid: 48b92399d84b36c4daebbe1084d50ffa, type: 3}
     SadSprite: {fileID: -5546892641813205093, guid: 48b92399d84b36c4daebbe1084d50ffa, type: 3}
-  - CharacterName: Tutorial
+  - CharacterName: New Hire
     UseLayeredPortrait: 0
     NeutralLayered:
       BodyBase: {fileID: 0}
@@ -111,7 +111,7 @@ MonoBehaviour:
       Cloths: {fileID: 0}
       Hair: {fileID: 0}
       Details: {fileID: 0}
-    NeutralSprite: {fileID: 21300000, guid: 48f24bb86f008479ab5e103ef81a0b49, type: 3}
-    HappySprite: {fileID: 0}
-    AngrySprite: {fileID: 0}
-    SadSprite: {fileID: 0}
+    NeutralSprite: {fileID: -7735567822401393841, guid: 635d14d74ebc8eb4c883faf0e14d5751, type: 3}
+    HappySprite: {fileID: -7735567822401393841, guid: 635d14d74ebc8eb4c883faf0e14d5751, type: 3}
+    AngrySprite: {fileID: -7735567822401393841, guid: 635d14d74ebc8eb4c883faf0e14d5751, type: 3}
+    SadSprite: {fileID: -7735567822401393841, guid: 635d14d74ebc8eb4c883faf0e14d5751, type: 3}
