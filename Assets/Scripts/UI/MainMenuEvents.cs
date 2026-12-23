@@ -55,6 +55,14 @@ namespace VampireService
             _backButton = root.Q<Button>("Btn_Back");
             _quitButton = root.Q<Button>("Btn_Quit");
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+            if (_quitButton != null)
+            {
+                _quitButton.style.display = DisplayStyle.None;
+            }
+#endif
+
+
             if (_settingsButton == null)
                 Debug.LogWarning("MainMenuEvents: Could not find a Button named 'Btn_Settings' in Main Menu UXML!");
 
