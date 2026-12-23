@@ -6,6 +6,7 @@ using VampireService.Core;
 using VampireService.Data.Enums;
 using VampireService.Systems.Combat;
 using VampireService.Systems.Dispatch;
+using FMODUnity;
 
 namespace VampireService.Presentation
 {
@@ -22,6 +23,13 @@ namespace VampireService.Presentation
 
         [SerializeField, Min(0f)]
         private float secondsPerTurn = 0.8f;
+
+        [Header("FMOD Audio")]
+        [SerializeField] private EventReference _battleStartSound;
+        [SerializeField] private EventReference _hitSound;
+        [SerializeField] private EventReference _hurtSound;
+        [SerializeField] private EventReference _victorySound;
+        [SerializeField] private EventReference _defeatSound;
 
         private readonly Queue<DispatchResult> pending = new Queue<DispatchResult>();
         private bool skipRequested;
@@ -82,7 +90,9 @@ namespace VampireService.Presentation
             skipRequested = false;
             waitingToClose = false;
 
-            battleView.Show(agent.Name, npc.Name);
+            battleView.Show(agent.Name, npc.Name, result.Agent.Definition.Portrait, result.Npc.Archetype.Icon);
+            PlayOneShotSafe(_battleStartSound);
+
             battleView.SetContinueText("SKIP");
             battleView.SetAgentStats(agentHp, agent.Stats.MaxHp, agent.Stats.Attack, agent.Stats.Defense);
             battleView.SetNpcStats(npcHp, npc.Stats.MaxHp, npc.Stats.Attack, npc.Stats.Defense);
@@ -98,11 +108,15 @@ namespace VampireService.Presentation
                 if (agentAttacking)
                 {
                     npcHp = turn.DefenderHpAfter;
+                    if (turn.Damage > 0)
+                        PlayOneShotSafe(_hitSound);
                     battleView.SetNpcStats(npcHp, npc.Stats.MaxHp, npc.Stats.Attack, npc.Stats.Defense);
                 }
                 else
                 {
                     agentHp = turn.DefenderHpAfter;
+                    if (turn.Damage > 0)
+                        PlayOneShotSafe(_hurtSound);
                     battleView.SetAgentStats(agentHp, agent.Stats.MaxHp, agent.Stats.Attack, agent.Stats.Defense);
                 }
 
@@ -118,7 +132,10 @@ namespace VampireService.Presentation
                 $"{Highlight(agent.Name)}'s energy: {Highlight(result.EnergyBefore)} -> {Highlight(result.EnergyAfter)}"
             );
 
+            battleView.SetOutcome(result.Combat.AgentWon);
             battleView.SetContinueText("CONTINUE");
+            PlayOneShotSafe(result.Combat.AgentWon ? _victorySound : _defeatSound);
+
             waitingToClose = true;
 
             while (waitingToClose)
@@ -161,6 +178,12 @@ namespace VampireService.Presentation
         private static string Highlight(object value)
         {
             return $"<color={HighlightColor}>{value}</color>";
+        }
+
+        private static void PlayOneShotSafe(EventReference evt)
+        {
+            if (!evt.IsNull)
+                RuntimeManager.PlayOneShot(evt);
         }
     }
 }

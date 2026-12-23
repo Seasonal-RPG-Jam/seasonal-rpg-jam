@@ -905,6 +905,41 @@ MonoBehaviour:
   bootstrap: {fileID: 24038313}
   battleView: {fileID: 585030131}
   secondsPerTurn: 0.8
+  _battleStartSound:
+    Guid:
+      Data1: 1535473021
+      Data2: 1299781905
+      Data3: -772539205
+      Data4: 337063667
+    Path: event:/SFX/BattleStart
+  _hitSound:
+    Guid:
+      Data1: -1319019999
+      Data2: 1291202801
+      Data3: 1654835329
+      Data4: -248954801
+    Path: event:/SFX/TargetHit
+  _hurtSound:
+    Guid:
+      Data1: -799141288
+      Data2: 1252035586
+      Data3: 548691096
+      Data4: -210758282
+    Path: event:/SFX/TargetHurt
+  _victorySound:
+    Guid:
+      Data1: 1330825804
+      Data2: 1257736750
+      Data3: -875255881
+      Data4: 746311281
+    Path: event:/SFX/BattleVictory
+  _defeatSound:
+    Guid:
+      Data1: -948789908
+      Data2: 1103618593
+      Data3: 1733816452
+      Data4: 214338001
+    Path: event:/SFX/BattleDefeat
 --- !u!114 &585030131
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -918,6 +953,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: VampireService.Runtime::VampireService.Presentation.BattleView
   hudDocument: {fileID: 558247548}
+  _hoverSound:
+    Guid:
+      Data1: 862774566
+      Data2: 1093333150
+      Data3: 311940287
+      Data4: 1523594934
+    Path: event:/UI/Navigation/Hover
+  _clickSound:
+    Guid:
+      Data1: 325118741
+      Data2: 1148555337
+      Data3: 358942898
+      Data4: -1807531276
+    Path: event:/UI/Navigation/Select
 --- !u!114 &585030132
 MonoBehaviour:
   m_ObjectHideFlags: 0

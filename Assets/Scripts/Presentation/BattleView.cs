@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
+using FMODUnity;
 
 namespace VampireService.Presentation
 {
@@ -11,6 +12,10 @@ namespace VampireService.Presentation
 
         [SerializeField]
         private UIDocument hudDocument;
+
+        [Header("FMOD Audio")]
+        [SerializeField] private EventReference _hoverSound;
+        [SerializeField] private EventReference _clickSound;
 
         public event Action ContinueClicked;
 
@@ -26,6 +31,7 @@ namespace VampireService.Presentation
         private Label npcStatsLabel;
         private Label messageLabel;
         private Button continueButton;
+        private Label titleLabel;
 
         private void Awake()
         {
@@ -49,11 +55,14 @@ namespace VampireService.Presentation
             npcStatsLabel = root.Q<Label>("Lbl_BattleNpcStats");
             messageLabel = root.Q<Label>("Lbl_BattleMessage");
             continueButton = root.Q<Button>("Btn_BattleContinue");
+            titleLabel = root.Q<Label>("Lbl_BattleTitle");
 
             if (continueButton != null)
             {
                 continueButton.focusable = true;
-                continueButton.clicked += HandleContinue;
+                continueButton.RegisterCallback<PointerEnterEvent>(HandleButtonHover);
+                continueButton.RegisterCallback<FocusInEvent>(HandleButtonFocus);
+                continueButton.RegisterCallback<ClickEvent>(HandleContinueClick);
             }
 
             Hide();
@@ -62,7 +71,11 @@ namespace VampireService.Presentation
         private void OnDisable()
         {
             if (continueButton != null)
-                continueButton.clicked -= HandleContinue;
+            {
+                continueButton.UnregisterCallback<PointerEnterEvent>(HandleButtonHover);
+                continueButton.UnregisterCallback<FocusInEvent>(HandleButtonFocus);
+                continueButton.UnregisterCallback<ClickEvent>(HandleContinueClick);
+            }
         }
 
         public void Show(string agentName, string npcName, Sprite agentPortrait = null, Sprite npcPortrait = null)
@@ -138,9 +151,37 @@ namespace VampireService.Presentation
             return $"HP {hp}/{maxHp}  |  ATK {attack}  |  DEF {defense}";
         }
 
-        private void HandleContinue()
+        private void HandleButtonHover(PointerEnterEvent evt)
         {
+            if (!_hoverSound.IsNull)
+                RuntimeManager.PlayOneShot(_hoverSound);
+        }
+
+        private void HandleButtonFocus(FocusInEvent evt)
+        {
+            if (!_hoverSound.IsNull)
+                RuntimeManager.PlayOneShot(_hoverSound);
+        }
+
+        private void HandleContinueClick(ClickEvent evt)
+        {
+            if (!_clickSound.IsNull)
+                RuntimeManager.PlayOneShot(_clickSound);
+
             ContinueClicked?.Invoke();
+        }
+
+        public void SetOutcome(bool agentWon)
+        {
+            if (titleLabel == null) return;
+
+            titleLabel.text = agentWon
+                ? "VICTORY — BLOOD COLLECTED"
+                : "REPELLED — NO BLOOD";
+
+            titleLabel.style.color = agentWon
+                ? new Color(0.43f, 0.88f, 0.58f, 1f)
+                : new Color(0.95f, 0.35f, 0.42f, 1f);
         }
     }
 }
