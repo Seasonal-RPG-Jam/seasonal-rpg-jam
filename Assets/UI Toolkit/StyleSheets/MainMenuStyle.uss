@@ -1,29 +1,69 @@
-:root {
+.menu-container {
+    flex-grow: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32px 24px 16px 24px;
 }
 
-.header {
-    font-size: 40px;
-    color: rgb(255, 255, 255);
+.menu-title {
+    font-size: 80px;
+    color: rgb(255, 240, 240);
+    -unity-font-style: bold;
+    text-shadow: 4px 4px 0px rgb(19, 3, 6);
+    margin-bottom: 4px;
+}
+
+.menu-subtitle {
+    font-size: 16px;
+    color: rgb(235, 195, 195);
+    -unity-font-style: bold;
+    text-shadow: 2px 2px 0px rgb(19, 3, 6);
+}
+
+.menu-button-card {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: auto;
+    margin-bottom: auto;
+    padding: 20px 26px;
+    background-color: rgba(16, 10, 16, 0.85);
+    border-width: 2px;
+    border-color: rgb(155, 35, 55);
+    border-radius: 10px;
 }
 
 .button {
-    font-size: 20px;
-    width: 220px;
-    height: 60px;
-    align-self: center;
-    border-top-left-radius: 10px;
-    border-top-right-radius: 10px;
-    border-bottom-right-radius: 10px;
-    border-bottom-left-radius: 10px;
-    background-color: rgb(255, 255, 255);
+    width: 240px;
+    height: 52px;
+    margin-bottom: 12px;
+    font-size: 26px;
+    -unity-font-style: bold;
+    color: rgb(245, 235, 235);
+    background-color: rgb(28, 16, 24);
+    border-width: 2px;
+    border-color: rgb(185, 35, 58);
+    border-radius: 6px;
+    transition-property: scale, border-color, background-color;
+    transition-duration: 0.12s;
 }
 
 .button:hover,
 .button:focus {
-    scale: 1.1 1.1;
-    -unity-background-image-tint-color: rgb(178, 0, 1);
-    background-color: rgb(255, 255, 255);
+    background-color: rgb(145, 25, 42);
+    border-color: rgb(245, 195, 65);
+    color: rgb(255, 250, 240);
+    scale: 1.05 1.05;
 }
 
-.header {
+.button:active {
+    background-color: rgb(95, 15, 28);
+    scale: 0.98 0.98;
+}
+
+.menu-version {
+    align-self: flex-end;
+    font-size: 14px;
+    color: rgb(190, 175, 195);
 }

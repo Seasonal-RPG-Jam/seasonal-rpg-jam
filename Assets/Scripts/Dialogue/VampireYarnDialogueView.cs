@@ -216,9 +216,13 @@ namespace VampireService.Dialogue
                 {
                     if (_layeredPortraitRoot != null)
                         _layeredPortraitRoot.style.display = DisplayStyle.None;
+
                     Sprite sprite = entry.GetSprite(emotion);
-                    _portraitFrame.style.backgroundImage =
-                        sprite != null ? new StyleBackground(sprite) : StyleKeyword.None;
+                    bool hasSprite = sprite != null;
+                    _portraitFrame.style.backgroundImage = hasSprite
+                        ? new StyleBackground(sprite)
+                        : StyleKeyword.None;
+                    _portraitFrame.style.display = hasSprite ? DisplayStyle.Flex : DisplayStyle.None;
                 }
             }
             else

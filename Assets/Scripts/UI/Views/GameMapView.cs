@@ -87,6 +87,8 @@ namespace VampireService.UI
 
         private int _lastSecond = -1;
 
+        private string _selectedPinId;
+
         private void Awake()
         {
             if (_hudDocument == null)
@@ -353,6 +355,7 @@ namespace VampireService.UI
         {
             _pinContainer?.Clear();
             _spawnedPins.Clear();
+            _selectedPinId = null;
         }
 
         public void SpawnMapPin(string pinId, Vector2 normalizedPos, string labelText, District district, Sprite icon = null)
@@ -614,6 +617,17 @@ namespace VampireService.UI
                 districtInfo.style.display = hasSelection ? DisplayStyle.None : DisplayStyle.Flex;
             if (selectionInfo != null)
                 selectionInfo.style.display = hasSelection ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        public void SetSelectedPin(string pinId)
+        {
+            if (!string.IsNullOrEmpty(_selectedPinId) && _spawnedPins.TryGetValue(_selectedPinId, out Button prev))
+                prev.RemoveFromClassList("map-pin--selected");
+
+            _selectedPinId = pinId;
+
+            if (!string.IsNullOrEmpty(_selectedPinId) && _spawnedPins.TryGetValue(_selectedPinId, out Button next))
+                next.AddToClassList("map-pin--selected");
         }
 
         private void HandleQuitGame(ClickEvent evt)

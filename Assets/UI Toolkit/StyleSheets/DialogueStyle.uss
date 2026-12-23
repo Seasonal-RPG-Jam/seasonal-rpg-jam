@@ -1,4 +1,12 @@
-:root {
+.portrait-frame {
+    -unity-background-scale-mode: scale-and-crop;
+    background-position-x: center;
+    background-position-y: top;
+    overflow: hidden;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+    border-bottom-left-radius: 6px;
 }
 
 .dialogue-backdrop {

@@ -103,8 +103,8 @@
 }
 
 .agent-portrait {
-    width: 72px;
-    height: 72px;
+    width: 144px;
+    height: 144px;
     background-color: rgb(36, 30, 44);
     border-radius: 4px;
     -unity-background-scale-mode: scale-to-fit;

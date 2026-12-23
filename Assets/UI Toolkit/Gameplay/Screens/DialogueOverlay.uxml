@@ -3,15 +3,15 @@
     <Style src="project://database/Assets/UI%20Toolkit/StyleSheets/DialogueStyle.uss?fileID=7433441132597879392&amp;guid=7dcd1bcdf1eff114db619fdf49b070b9&amp;type=3#DialogueStyle"/>
     <ui:VisualElement name="DialogueBackdrop" class="dialogue-backdrop" style="flex-grow: 1;">
         <ui:VisualElement name="DialogueBox" class="dialogue-box" style="flex-grow: 0; min-height: 220px;">
-            <ui:VisualElement name="PortraitFrame" picking-mode="Ignore" style="flex-grow: 0; flex-shrink: 0; width: 190px; height: 190px;">
-                <ui:Instance template="LayeredPortrait" name="SpeakerLayeredPortrait" picking-mode="Ignore" style="flex-grow: 1; margin-right: 15px;"/>
+            <ui:VisualElement name="PortraitFrame" picking-mode="Ignore" class="portrait-frame" style="flex-grow: 0; flex-shrink: 0; width: 190px; height: 190px;">
+                <ui:Instance template="LayeredPortrait" name="SpeakerLayeredPortrait" picking-mode="Ignore"/>
             </ui:VisualElement>
             <ui:VisualElement name="TextColumn" class="dialogue-content" style="flex-grow: 1; margin-left: 10px; margin-right: 10px;">
                 <ui:Label text="Label" name="Lbl_SpeakerName" picking-mode="Ignore" class="dialogue-speaker-name"/>
                 <ui:Label text="Label" name="Lbl_DialogueLine" picking-mode="Ignore" class="dialogue-line-text"/>
                 <ui:VisualElement name="OptionsContainer" class="dialogue-options-container" style="flex-grow: 1;"/>
             </ui:VisualElement>
-            <ui:Button text="NEXT" name="Btn_NextLine" class="dialogue-next-btn" style="bottom: 0;"/>
+            <ui:Button text="NEXT" name="Btn_NextLine" class="dialogue-next-btn"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

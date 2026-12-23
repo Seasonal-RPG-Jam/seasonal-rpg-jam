@@ -1,4 +1,5 @@
 <ui:UXML xmlns:xsi="http://w3.org" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Template name="BattleModal" src="project://database/Assets/UI%20Toolkit/Gameplay/Templates/BattleModal.uxml?fileID=9197481963319205126&amp;guid=af6c62a2d39e39a4996f7f734d700572&amp;type=3#BattleModal"/>
     <ui:Template name="BossNpcModal" src="project://database/Assets/UI%20Toolkit/Gameplay/Templates/BossNpcModal.uxml?fileID=9197481963319205126&amp;guid=54da777d2c3893c4aaa95a564a825076&amp;type=3#BossNpcModal"/>
     <ui:Template name="DialogueOverlay" src="project://database/Assets/UI%20Toolkit/Gameplay/Screens/DialogueOverlay.uxml?fileID=9197481963319205126&amp;guid=33842cde674c4a54383bcd442ea5f6c8&amp;type=3#DialogueOverlay"/>
     <ui:Template name="NpcCardPanel" src="project://database/Assets/UI%20Toolkit/Gameplay/Templates/NpcCardPanel.uxml?fileID=9197481963319205126&amp;guid=23600bdc8049dd44bb2d85f8b0fbce75&amp;type=3#NpcCardPanel"/>
@@ -99,5 +100,6 @@
         <ui:Instance template="BossNpcModal" name="BossNpcModal" picking-mode="Ignore" class="modal-backdrop" style="display: none;"/>
         <ui:Instance template="DialogueOverlay" name="DialogueOverlay" picking-mode="Ignore" class="full-screen-layer" style="top: 92px; display: none;"/>
         <ui:Instance template="SettingsModal" picking-mode="Ignore" name="SettingsModalInstance" class="full-screen-layer" style="top: 80px; left: 10%; right: 10%; display: none;"/>
+        <ui:Instance template="BattleModal" name="BattleModalInstance" class="full-screen-layer" style="display: none;"/>
     </ui:VisualElement>
 </ui:UXML>

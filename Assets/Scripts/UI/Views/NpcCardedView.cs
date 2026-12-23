@@ -37,6 +37,9 @@ namespace VampireService.UI
 
         private string _currentNpcId;
 
+        private VisualElement _assignedAgentPortrait;
+
+
         private void Awake()
         {
             if (_hudDocument == null)
@@ -58,6 +61,8 @@ namespace VampireService.UI
             _matchupLabel = root.Q<Label>("Lbl_MatchupPreview");
             _dispatchButton = root.Q<Button>("Btn_Dispatch");
             _closeButton = root.Q<Button>("Btn_CloseNpcCard");
+            _assignedAgentPortrait = root.Q<VisualElement>("Img_AssignedAgentPortrait");
+
 
             if (_dispatchButton != null)
             {
@@ -138,8 +143,18 @@ namespace VampireService.UI
                 _cardRoot.style.display = DisplayStyle.Flex;
         }
 
-        public void SetAssignedAgent(string agentName, Matchup matchup)
+        public void SetAssignedAgent(string agentName, Matchup matchup, Sprite agentPortrait = null)
         {
+            if (_assignedAgentPortrait != null)
+            {
+                _assignedAgentPortrait.style.backgroundImage = agentPortrait != null
+                    ? new StyleBackground(agentPortrait)
+                    : StyleKeyword.None;
+                _assignedAgentPortrait.style.display = agentPortrait != null
+                    ? DisplayStyle.Flex
+                    : DisplayStyle.None;
+            }
+
             if (_assignedAgentLabel != null)
                 _assignedAgentLabel.text = $"Assigned: {agentName}";
 
@@ -159,6 +174,12 @@ namespace VampireService.UI
 
         public void ClearAssignedAgent()
         {
+            if (_assignedAgentPortrait != null)
+            {
+                _assignedAgentPortrait.style.backgroundImage = StyleKeyword.None;
+                _assignedAgentPortrait.style.display = DisplayStyle.None;
+            }
+
             if (_assignedAgentLabel != null)
                 _assignedAgentLabel.text = "Select an Agent from the dock...";
 
@@ -167,6 +188,7 @@ namespace VampireService.UI
 
             _dispatchButton?.SetEnabled(false);
         }
+
 
         public void Hide()
         {
