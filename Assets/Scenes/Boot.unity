@@ -303,7 +303,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3526833010477372346, guid: 279ef6e27a93ef740b271711d0530a0a, type: 3}
       propertyPath: '_loadingTips.Array.data[4]'
-      value: 'Please review ''Manners and Mamals: a guide to happy Vampires'' daily.
+      value: 'Please review ''Manners and Mammals: a guide to happy Vampires'' daily.
         Corporate does not pay for your training nor burial.'
       objectReference: {fileID: 0}
     - target: {fileID: 3526833010477372346, guid: 279ef6e27a93ef740b271711d0530a0a, type: 3}
