@@ -151,7 +151,7 @@ MonoBehaviour:
   config: {fileID: 11400000, guid: 2b1bf6228e8212449be3fd2f2f2041f3, type: 2}
   archetypes: {fileID: 11400000, guid: 61af2dfcaf4fc944da7b34af05af2ffb, type: 2}
   seed: 0
-  startRunOnStart: 1
+  startRunOnStart: 0
 --- !u!4 &24038314
 Transform:
   m_ObjectHideFlags: 0
@@ -395,7 +395,7 @@ MonoBehaviour:
   _hudDocument: {fileID: 558247548}
   _mapPinTemplate: {fileID: 9197481963319205126, guid: 5282852b4aecd304cb480c68932f564e, type: 3}
   _settingsView: {fileID: 558247554}
-  _spawnTargetsOnStart: 1
+  _spawnTargetsOnStart: 0
   _startingDay: 1
   _totalDays: 3
   _initialTargets:
@@ -783,8 +783,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: VampireService.Runtime::VampireService.UI.RightInspectorController
   _hudDocument: {fileID: 558247548}
   _mapView: {fileID: 558247550}
-  _npcCardView: {fileID: 558247553}
-  _agentDockView: {fileID: 558247551}
+  _npcCardView: {fileID: 0}
+  _agentDockView: {fileID: 0}
 --- !u!114 &558247561
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -792,7 +792,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 558247546}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2fc3a7f0444edaa4abbe7412a147c472, type: 3}
   m_Name: 
@@ -840,7 +840,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 558247546}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 53799e231d05e9a47a69d8128651e9b2, type: 3}
   m_Name: 
@@ -915,6 +915,7 @@ GameObject:
   - component: {fileID: 585030129}
   - component: {fileID: 585030127}
   - component: {fileID: 585030136}
+  - component: {fileID: 585030137}
   m_Layer: 0
   m_Name: Presenters
   m_TagString: Untagged
@@ -1014,7 +1015,7 @@ MonoBehaviour:
   mapView: {fileID: 558247550}
   cardView: {fileID: 558247553}
   agents: {fileID: 585030133}
-  inspector: {fileID: 0}
+  inspector: {fileID: 558247560}
 --- !u!114 &585030133
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1071,6 +1072,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: VampireService.Runtime::VampireService.Presentation.OverlordDialogue
   runner: {fileID: 558247556}
+--- !u!114 &585030137
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 585030126}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12153bee0f22441ea762be486657aebb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: VampireService.Runtime::VampireService.Presentation.IntroPresenter
+  bootstrap: {fileID: 24038313}
+  runner: {fileID: 558247556}
+  mapView: {fileID: 558247550}
+  skipIntro: 0
 --- !u!1 &849287300
 GameObject:
   m_ObjectHideFlags: 0
