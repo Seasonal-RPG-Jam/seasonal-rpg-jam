@@ -5,7 +5,7 @@
 			<value>Game_Start</value>
 		</property>
 		<property name="outputFormat">
-			<value>0</value>
+			<value>1</value>
 		</property>
 		<relationship name="folder">
 			<destination>{853e31b5-f965-4e15-b69d-06c1f8f8b018}</destination>
@@ -72,6 +72,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{2d8cb6ee-564f-4e55-8ea9-90c4de1b1b4a}">
+		<property name="volume">
+			<value>-3.5</value>
+		</property>
 		<relationship name="effectChain">
 			<destination>{499b4cee-eb26-417f-b1ec-90527c1f8339}</destination>
 		</relationship>
@@ -84,7 +87,7 @@
 	</object>
 	<object class="MultiSound" id="{d8084bf8-22bc-4bb0-b578-c4b80f89cf8a}">
 		<relationship name="sounds">
-			<destination>{27bb5480-666c-4639-9069-d0aa8910ffa1}</destination>
+			<destination>{3fac3bfd-6d3e-4592-83b8-cf713655062c}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusEffectChain" id="{6905d923-5c4d-413e-b123-1750294642d3}">
@@ -96,14 +99,56 @@
 	<object class="MixerBusEffectChain" id="{499b4cee-eb26-417f-b1ec-90527c1f8339}">
 		<relationship name="effects">
 			<destination>{b105d127-ecc5-41c0-884a-fb7b7fdbcdf1}</destination>
+			<destination>{8c53c53d-bbac-4661-8e1b-e0400eda8761}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{0b241834-edf1-43c5-9d6d-60f2257f7263}" />
-	<object class="SingleSound" id="{27bb5480-666c-4639-9069-d0aa8910ffa1}">
+	<object class="SingleSound" id="{3fac3bfd-6d3e-4592-83b8-cf713655062c}">
 		<relationship name="audioFile">
-			<destination>{1bf5d073-0f9a-4380-bcc4-60ba2ac5250d}</destination>
+			<destination>{1d22c2b3-a1a6-4a03-a210-9a75897cb9b4}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusFader" id="{79287767-30b5-410c-840c-7bb85b394c4a}" />
 	<object class="MixerBusFader" id="{b105d127-ecc5-41c0-884a-fb7b7fdbcdf1}" />
+	<object class="SFXReverbEffect" id="{8c53c53d-bbac-4661-8e1b-e0400eda8761}">
+		<property name="decayTime">
+			<value>4700</value>
+		</property>
+		<property name="earlyDelay">
+			<value>40</value>
+		</property>
+		<property name="lateDelay">
+			<value>54</value>
+		</property>
+		<property name="HFReference">
+			<value>1250</value>
+		</property>
+		<property name="HFDecayRatio">
+			<value>34</value>
+		</property>
+		<property name="diffusion">
+			<value>92.5</value>
+		</property>
+		<property name="density">
+			<value>33</value>
+		</property>
+		<property name="lowShelfFrequency">
+			<value>560</value>
+		</property>
+		<property name="lowShelfGain">
+			<value>-17.5</value>
+		</property>
+		<property name="highCut">
+			<value>300</value>
+		</property>
+		<property name="earlyLateMix">
+			<value>40</value>
+		</property>
+		<property name="wetLevel">
+			<value>0</value>
+		</property>
+		<property name="dryLevel">
+			<value>1.5</value>
+		</property>
+	</object>
 </objects>

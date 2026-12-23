@@ -87,7 +87,7 @@
 	</object>
 	<object class="MultiSound" id="{9c68e33f-2b4d-482e-bc70-db96fb26fd72}">
 		<relationship name="sounds">
-			<destination>{a2ba7c24-e11b-4c7c-9942-84aa71bc2c46}</destination>
+			<destination>{356220b9-acee-418b-bbda-a7db7ddc2679}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusEffectChain" id="{07aa6c33-f0c0-49c6-8bfe-1f4263c8e58d}">
@@ -99,14 +99,59 @@
 	<object class="MixerBusEffectChain" id="{aa1674ca-119e-4bcf-80a1-31d360368659}">
 		<relationship name="effects">
 			<destination>{3b9fa002-05b5-41c2-a07e-ca33254fc241}</destination>
+			<destination>{25bf0aec-88d8-4cdd-9506-96647b55a35e}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{67656ea9-c8f7-4897-99ad-20703ec0ee2d}" />
-	<object class="SingleSound" id="{a2ba7c24-e11b-4c7c-9942-84aa71bc2c46}">
+	<object class="SingleSound" id="{356220b9-acee-418b-bbda-a7db7ddc2679}">
+		<property name="pitch">
+			<value>4.5</value>
+		</property>
 		<relationship name="audioFile">
-			<destination>{fc5407f4-3fd0-4e71-a170-fad8774c2476}</destination>
+			<destination>{1d22c2b3-a1a6-4a03-a210-9a75897cb9b4}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusFader" id="{d948c63c-2c42-4233-8b73-8b53e6c25551}" />
 	<object class="MixerBusFader" id="{3b9fa002-05b5-41c2-a07e-ca33254fc241}" />
+	<object class="SFXReverbEffect" id="{25bf0aec-88d8-4cdd-9506-96647b55a35e}">
+		<property name="decayTime">
+			<value>9000</value>
+		</property>
+		<property name="earlyDelay">
+			<value>100</value>
+		</property>
+		<property name="lateDelay">
+			<value>26</value>
+		</property>
+		<property name="HFReference">
+			<value>460</value>
+		</property>
+		<property name="HFDecayRatio">
+			<value>34</value>
+		</property>
+		<property name="diffusion">
+			<value>89</value>
+		</property>
+		<property name="density">
+			<value>6.5</value>
+		</property>
+		<property name="lowShelfFrequency">
+			<value>390</value>
+		</property>
+		<property name="lowShelfGain">
+			<value>-27</value>
+		</property>
+		<property name="highCut">
+			<value>400</value>
+		</property>
+		<property name="earlyLateMix">
+			<value>21</value>
+		</property>
+		<property name="wetLevel">
+			<value>-8.5</value>
+		</property>
+		<property name="dryLevel">
+			<value>1.5</value>
+		</property>
+	</object>
 </objects>

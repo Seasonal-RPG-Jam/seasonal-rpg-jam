@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{cb43e608-7a0f-47e5-af16-fac6d0ae3f59}">
+		<property name="assetPath">
+			<value>Start_Sting.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>96</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>4.2032291666666666</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{a3848a63-7d15-40ba-a33f-b8d8f3fb4473}</destination>
+		</relationship>
+	</object>
+</objects>
