@@ -1,25 +1,32 @@
 using System;
 using System.Threading;
+using FMODUnity;
 using UnityEngine;
 using UnityEngine.UIElements;
-using FMODUnity;
-using Yarn.Unity;
 using VampireService.Data.Enums;
 using VampireService.UI;
-
+using Yarn.Unity;
 
 namespace VampireService.Dialogue
 {
     public class VampireYarnDialogueView : DialoguePresenterBase
     {
         [Header("UI & Data References")]
-        [SerializeField] private UIDocument _hudDocument;
-        [SerializeField] private CharacterPortraitBankSO _portraitBank;
+        [SerializeField]
+        private UIDocument _hudDocument;
+
+        [SerializeField]
+        private CharacterPortraitBankSO _portraitBank;
 
         [Header("FMOD Audio")]
-        [SerializeField] private EventReference _hoverSound;
-        [SerializeField] private EventReference _nextLineSound;
-        [SerializeField] private EventReference _optionSelectSound;
+        [SerializeField]
+        private EventReference _hoverSound;
+
+        [SerializeField]
+        private EventReference _nextLineSound;
+
+        [SerializeField]
+        private EventReference _optionSelectSound;
 
         private VisualElement _backdrop;
         private VisualElement _portraitFrame;
@@ -41,7 +48,8 @@ namespace VampireService.Dialogue
         private void OnEnable()
         {
             var root = _hudDocument.rootVisualElement;
-            if (root == null) return;
+            if (root == null)
+                return;
 
             _backdrop = root.Q<VisualElement>("DialogueOverlay");
             if (_backdrop != null)
@@ -58,8 +66,12 @@ namespace VampireService.Dialogue
             {
                 _nextButton.focusable = true;
                 _nextButton.RegisterCallback<ClickEvent>(HandleNextClicked);
-                _nextButton.RegisterCallback<PointerEnterEvent>(_ => RuntimeManager.PlayOneShot(_hoverSound));
-                _nextButton.RegisterCallback<FocusInEvent>(_ => RuntimeManager.PlayOneShot(_hoverSound));
+                _nextButton.RegisterCallback<PointerEnterEvent>(_ =>
+                    RuntimeManager.PlayOneShot(_hoverSound)
+                );
+                _nextButton.RegisterCallback<FocusInEvent>(_ =>
+                    RuntimeManager.PlayOneShot(_hoverSound)
+                );
             }
 
             HideOverlay();
@@ -77,13 +89,17 @@ namespace VampireService.Dialogue
             return YarnTask.CompletedTask;
         }
 
-        public override async YarnTask RunLineAsync(LocalizedLine dialogueLine, LineCancellationToken token)
+        public override async YarnTask RunLineAsync(
+            LocalizedLine dialogueLine,
+            LineCancellationToken token
+        )
         {
             ShowOverlay();
             _nextLineClicked = false;
 
             _optionsContainer?.Clear();
-            if (_nextButton != null) _nextButton.style.display = DisplayStyle.Flex;
+            if (_nextButton != null)
+                _nextButton.style.display = DisplayStyle.Flex;
             _nextButton?.Focus();
 
             string speaker = dialogueLine.CharacterName;
@@ -92,7 +108,9 @@ namespace VampireService.Dialogue
             if (_speakerLabel != null)
             {
                 _speakerLabel.text = string.IsNullOrEmpty(speaker) ? "" : speaker.ToUpper();
-                _speakerLabel.style.display = string.IsNullOrEmpty(speaker) ? DisplayStyle.None : DisplayStyle.Flex;
+                _speakerLabel.style.display = string.IsNullOrEmpty(speaker)
+                    ? DisplayStyle.None
+                    : DisplayStyle.Flex;
             }
 
             if (_lineLabel != null)
@@ -108,51 +126,40 @@ namespace VampireService.Dialogue
             }
         }
 
-        public override async YarnTask<DialogueOption> RunOptionsAsync(DialogueOption[] dialogueOptions, LineCancellationToken cancellationToken)
+        public override async YarnTask<DialogueOption> RunOptionsAsync(
+            DialogueOption[] dialogueOptions,
+            LineCancellationToken cancellationToken
+        )
         {
             ShowOverlay();
             _selectedOption = null;
 
-            if (_nextButton != null) _nextButton.style.display = DisplayStyle.None;
-            if (_optionsContainer == null) return null;
+            if (_nextButton != null)
+                _nextButton.style.display = DisplayStyle.None;
+            if (_optionsContainer == null)
+                return null;
 
             _optionsContainer.Clear();
-        
-            for (int i = 0; i < dialogueOptions.Length; i++)
-            {
-                DialogueOption option = dialogueOptions[i];
-                if (!option.IsAvailable) continue;
-
-                Button optionBtn = new Button();
-                optionBtn.focusable = true;
-                optionBtn.text = option.Line.TextWithoutCharacterName.Text;
-                optionBtn.AddToClassList("dialogue-option-btn");
-
-                optionBtn.RegisterCallback<PointerEnterEvent>(_ => RuntimeManager.PlayOneShot(_hoverSound));
-                optionBtn.focusable = true;
-                optionBtn.RegisterCallback<ClickEvent>(_ =>
-                {
-                    RuntimeManager.PlayOneShot(_optionSelectSound);
-                    _selectedOption = option;
-                });
-
-                _optionsContainer.Add(optionBtn);
-            }
 
             Button firstOption = null;
 
             for (int i = 0; i < dialogueOptions.Length; i++)
             {
                 DialogueOption option = dialogueOptions[i];
-                if (!option.IsAvailable) continue;
+                if (!option.IsAvailable)
+                    continue;
 
                 Button optionBtn = new Button();
                 optionBtn.text = option.Line.TextWithoutCharacterName.Text;
                 optionBtn.focusable = true;
                 optionBtn.AddToClassList("dialogue-option-btn");
 
-                optionBtn.RegisterCallback<PointerEnterEvent>(_ => RuntimeManager.PlayOneShot(_hoverSound));
-                optionBtn.RegisterCallback<FocusInEvent>(_ => RuntimeManager.PlayOneShot(_hoverSound));
+                optionBtn.RegisterCallback<PointerEnterEvent>(_ =>
+                    RuntimeManager.PlayOneShot(_hoverSound)
+                );
+                optionBtn.RegisterCallback<FocusInEvent>(_ =>
+                    RuntimeManager.PlayOneShot(_hoverSound)
+                );
                 optionBtn.RegisterCallback<ClickEvent>(_ =>
                 {
                     RuntimeManager.PlayOneShot(_optionSelectSound);
@@ -165,7 +172,6 @@ namespace VampireService.Dialogue
             }
 
             firstOption?.Focus();
-
 
             while (_selectedOption == null && !cancellationToken.IsNextContentRequested)
             {
@@ -190,7 +196,8 @@ namespace VampireService.Dialogue
 
         private void UpdateSpeakerPortrait(string speaker, Emotion emotion)
         {
-            if (_portraitFrame == null) return;
+            if (_portraitFrame == null)
+                return;
 
             if (_portraitBank != null && _portraitBank.TryGetCharacter(speaker, out var entry))
             {
@@ -200,13 +207,18 @@ namespace VampireService.Dialogue
                 {
                     _layeredPortraitRoot.style.display = DisplayStyle.Flex;
                     _portraitFrame.style.backgroundImage = StyleKeyword.None;
-                    LayeredPortraitBinder.ApplyPortrait(_layeredPortraitRoot, entry.GetLayered(emotion));
+                    LayeredPortraitBinder.ApplyPortrait(
+                        _layeredPortraitRoot,
+                        entry.GetLayered(emotion)
+                    );
                 }
                 else
                 {
-                    if (_layeredPortraitRoot != null) _layeredPortraitRoot.style.display = DisplayStyle.None;
+                    if (_layeredPortraitRoot != null)
+                        _layeredPortraitRoot.style.display = DisplayStyle.None;
                     Sprite sprite = entry.GetSprite(emotion);
-                    _portraitFrame.style.backgroundImage = sprite != null ? new StyleBackground(sprite) : StyleKeyword.None;
+                    _portraitFrame.style.backgroundImage =
+                        sprite != null ? new StyleBackground(sprite) : StyleKeyword.None;
                 }
             }
             else
@@ -217,20 +229,25 @@ namespace VampireService.Dialogue
 
         private Emotion ParseEmotionFromTags(string[] metadata)
         {
-            if (metadata == null) return Emotion.Neutral;
+            if (metadata == null)
+                return Emotion.Neutral;
 
             foreach (string tag in metadata)
             {
-                if (tag.Equals("emotion:Happy", StringComparison.OrdinalIgnoreCase)) return Emotion.Happy;
-                if (tag.Equals("emotion:Angry", StringComparison.OrdinalIgnoreCase)) return Emotion.Angry;
-                if (tag.Equals("emotion:Sad", StringComparison.OrdinalIgnoreCase)) return Emotion.Sad;
+                if (tag.Equals("emotion:Happy", StringComparison.OrdinalIgnoreCase))
+                    return Emotion.Happy;
+                if (tag.Equals("emotion:Angry", StringComparison.OrdinalIgnoreCase))
+                    return Emotion.Angry;
+                if (tag.Equals("emotion:Sad", StringComparison.OrdinalIgnoreCase))
+                    return Emotion.Sad;
             }
             return Emotion.Neutral;
         }
 
         private void ShowOverlay()
         {
-            if (_backdrop == null) return;
+            if (_backdrop == null)
+                return;
             if (_backdrop.parent != null && _backdrop.parent.style.display == DisplayStyle.None)
                 _backdrop.parent.style.display = DisplayStyle.Flex;
 
