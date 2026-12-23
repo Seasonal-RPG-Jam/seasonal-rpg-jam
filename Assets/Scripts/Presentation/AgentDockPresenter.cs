@@ -18,6 +18,9 @@ namespace VampireService.Presentation
         [SerializeField]
         private AgentDockView dockView;
 
+        [SerializeField] 
+        private RightInspectorController inspector;
+
         private readonly DisposableBag runBindings = new DisposableBag();
         private IDisposable phaseBinding;
 
@@ -132,6 +135,8 @@ namespace VampireService.Presentation
             if (Phase == GamePhase.Dispatching && agent != null && agent.CanBeDispatched)
             {
                 Select(agent);
+                if (inspector != null && !inspector.IsShowingNpcCard)
+                    inspector.ShowAgentBio(agent);
             }
             else
             {

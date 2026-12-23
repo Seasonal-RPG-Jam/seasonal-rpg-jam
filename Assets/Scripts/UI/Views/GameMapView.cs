@@ -41,6 +41,19 @@ namespace VampireService.UI
         [SerializeField] private int _minTargetsPerDay = 10;
         [SerializeField] private int _maxTargetsPerDay = 15;
 
+        [Header("Blood Cooler Icons")]
+        [SerializeField] private Sprite _charmerBloodIcon;
+        [SerializeField] private Sprite _techieBloodIcon;
+        [SerializeField] private Sprite _bruteBloodIcon;
+
+        private VisualElement _charmerIconEl;
+        private VisualElement _techieIconEl;
+        private VisualElement _bruteIconEl;
+        private Label _charmerCountLabel;
+        private Label _techieCountLabel;
+        private Label _bruteCountLabel;
+
+
 
         public event Action<string> OnMapPinClicked;
         public event Action OnConsultBossClicked;
@@ -74,6 +87,8 @@ namespace VampireService.UI
 
         private int _lastSecond = -1;
 
+        private string _selectedPinId;
+
         private void Awake()
         {
             if (_hudDocument == null)
@@ -102,6 +117,22 @@ namespace VampireService.UI
             _coordYLabel = root.Q<Label>("Lbl_Coord_Y");
 
             _clockLabel = root.Q<Label>("Lbl_Time");
+
+            _charmerIconEl = root.Q<VisualElement>("Icon_BloodCharmer");
+            _techieIconEl = root.Q<VisualElement>("Icon_BloodTechie");
+            _bruteIconEl = root.Q<VisualElement>("Icon_BloodBrute");
+
+            _charmerCountLabel = root.Q<Label>("Lbl_BloodCharmer");
+            _techieCountLabel = root.Q<Label>("Lbl_BloodTechie");
+            _bruteCountLabel = root.Q<Label>("Lbl_BloodBrute");
+
+            if (_charmerIconEl != null && _charmerBloodIcon != null)
+                _charmerIconEl.style.backgroundImage = new StyleBackground(_charmerBloodIcon);
+            if (_techieIconEl != null && _techieBloodIcon != null)
+                _techieIconEl.style.backgroundImage = new StyleBackground(_techieBloodIcon);
+            if (_bruteIconEl != null && _bruteBloodIcon != null)
+                _bruteIconEl.style.backgroundImage = new StyleBackground(_bruteBloodIcon);
+
 
             if (_cityMap != null)
             {
@@ -296,30 +327,35 @@ namespace VampireService.UI
 
         public void UpdateBloodCooler(Dictionary<BloodType, int> collectedBlood)
         {
-            if (_coolerLabel == null) return;
+            int charmer = 0, techie = 0, brute = 0;
 
-            if (collectedBlood == null || collectedBlood.Count == 0)
+            if (collectedBlood != null)
             {
-                _coolerLabel.text = "COOLER: Empty";
-                return;
+                collectedBlood.TryGetValue(BloodType.Charmer, out charmer);
+                collectedBlood.TryGetValue(BloodType.Techie, out techie);
+                collectedBlood.TryGetValue(BloodType.Brute, out brute);
             }
 
-            var parts = new List<string>();
-            foreach (var entry in collectedBlood)
-            {
-                if (entry.Value > 0)
-                    parts.Add($"{entry.Value}x {entry.Key}");
-            }
-
-            _coolerLabel.text = parts.Count > 0
-                ? $"COOLER: {string.Join(", ", parts)}"
-                : "COOLER: Empty";
+            ApplyBloodSlot(_charmerIconEl, _charmerCountLabel, charmer);
+            ApplyBloodSlot(_techieIconEl, _techieCountLabel, techie);
+            ApplyBloodSlot(_bruteIconEl, _bruteCountLabel, brute);
         }
+
+        private static void ApplyBloodSlot(VisualElement iconEl, Label countLabel, int count)
+        {
+            if (countLabel != null)
+                countLabel.text = count.ToString();
+
+            if (iconEl != null)
+                iconEl.style.opacity = count > 0 ? 1f : 0.35f;
+        }
+
 
         public void ClearAllPins()
         {
             _pinContainer?.Clear();
             _spawnedPins.Clear();
+            _selectedPinId = null;
         }
 
         public void SpawnMapPin(string pinId, Vector2 normalizedPos, string labelText, District district, Sprite icon = null)
@@ -581,6 +617,17 @@ namespace VampireService.UI
                 districtInfo.style.display = hasSelection ? DisplayStyle.None : DisplayStyle.Flex;
             if (selectionInfo != null)
                 selectionInfo.style.display = hasSelection ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        public void SetSelectedPin(string pinId)
+        {
+            if (!string.IsNullOrEmpty(_selectedPinId) && _spawnedPins.TryGetValue(_selectedPinId, out Button prev))
+                prev.RemoveFromClassList("map-pin--selected");
+
+            _selectedPinId = pinId;
+
+            if (!string.IsNullOrEmpty(_selectedPinId) && _spawnedPins.TryGetValue(_selectedPinId, out Button next))
+                next.AddToClassList("map-pin--selected");
         }
 
         private void HandleQuitGame(ClickEvent evt)

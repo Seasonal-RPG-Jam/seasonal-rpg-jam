@@ -99,7 +99,6 @@ namespace VampireService.Presentation
         private void OnEnable()
         {
             phaseBinding = Flow.Phase.Subscribe(ShowForPhase, invokeNow: false);
-            dayStartView.OnBeginShiftClicked += HandleBeginShift;
             bossView.OnContinueClicked += HandleBossContinue;
             mapView.OnConsultBossClicked += HandleConsult;
             battle.PlaybackFinished += HandleBattleFinished;
@@ -108,7 +107,6 @@ namespace VampireService.Presentation
         private void OnDisable()
         {
             phaseBinding?.Dispose();
-            dayStartView.OnBeginShiftClicked -= HandleBeginShift;
             bossView.OnContinueClicked -= HandleBossContinue;
             mapView.OnConsultBossClicked -= HandleConsult;
             battle.PlaybackFinished -= HandleBattleFinished;

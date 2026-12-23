@@ -1,10 +1,12 @@
 <ui:UXML xmlns:xsi="http://w3.org" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Template name="BattleModal" src="project://database/Assets/UI%20Toolkit/Gameplay/Templates/BattleModal.uxml?fileID=9197481963319205126&amp;guid=af6c62a2d39e39a4996f7f734d700572&amp;type=3#BattleModal"/>
     <ui:Template name="BossNpcModal" src="project://database/Assets/UI%20Toolkit/Gameplay/Templates/BossNpcModal.uxml?fileID=9197481963319205126&amp;guid=54da777d2c3893c4aaa95a564a825076&amp;type=3#BossNpcModal"/>
     <ui:Template name="DialogueOverlay" src="project://database/Assets/UI%20Toolkit/Gameplay/Screens/DialogueOverlay.uxml?fileID=9197481963319205126&amp;guid=33842cde674c4a54383bcd442ea5f6c8&amp;type=3#DialogueOverlay"/>
     <ui:Template name="NpcCardPanel" src="project://database/Assets/UI%20Toolkit/Gameplay/Templates/NpcCardPanel.uxml?fileID=9197481963319205126&amp;guid=23600bdc8049dd44bb2d85f8b0fbce75&amp;type=3#NpcCardPanel"/>
     <ui:Template name="RiddleCard" src="project://database/Assets/UI%20Toolkit/Gameplay/Templates/RiddleCard.uxml?fileID=9197481963319205126&amp;guid=4921864fee34ede44997bb89f2f423ab&amp;type=3#RiddleCard"/>
     <ui:Template name="SettingsModal" src="project://database/Assets/UI%20Toolkit/Gameplay/Screens/SettingsModal.uxml?fileID=9197481963319205126&amp;guid=63892108ccc63904281c6fb141c03001&amp;type=3#SettingsModal"/>
     <Style src="project://database/Assets/UI%20Toolkit/StyleSheets/GameHUDStyle.uss?fileID=7433441132597879392&amp;guid=75540775451a6114b8428f1c2ce1cdf6&amp;type=3#GameHUDStyle"/>
+    <Style src="project://database/Assets/UI%20Toolkit/StyleSheets/DialogueStyle.uss?fileID=7433441132597879392&amp;guid=7dcd1bcdf1eff114db619fdf49b070b9&amp;type=3#DialogueStyle"/>
     <ui:VisualElement name="DesktopShell" class="desktop-shell" style="background-color: rgb(19, 3, 6);">
         <ui:VisualElement name="TopBar" class="top-bar">
             <ui:VisualElement name="TitleBarRow" class="top-bar-row title-bar-row" style="white-space: normal;">
@@ -30,7 +32,19 @@
                 <ui:Label text="HH:MM:SS" name="Lbl_Time" style="color: rgb(255, 255, 255); background-color: rgba(235, 65, 85, 0); flex-shrink: 0; flex-grow: 0; flex-direction: row; align-self: center; -unity-text-align: middle-left; padding-left: 4px; padding-right: 4px; border-top-color: rgb(235, 65, 85); border-left-color: rgb(235, 65, 85); border-right-color: rgb(235, 65, 85); border-bottom-color: rgb(235, 65, 85); border-top-width: 2px; border-right-width: 2px; border-bottom-width: 2px; border-left-width: 2px; border-top-left-radius: 2px; border-top-right-radius: 2px; border-bottom-right-radius: 2px; border-bottom-left-radius: 2px; font-size: 20px;"/>
             </ui:VisualElement>
             <ui:VisualElement name="BloodCooler" class="tab-content-groups">
-                <ui:Label text="COLLECTED BOOD:" name="Lbl_CoolerText" style="color: rgb(255, 255, 255); font-size: 20px; -unity-text-align: middle-left;"/>
+                <ui:Label text="COLLECTED BLOOD:" name="Lbl_CoolerText" style="color: rgb(255, 255, 255); font-size: 20px; -unity-text-align: middle-left;"/>
+                <ui:VisualElement name="BloodSlot_Charmer" class="blood-cooler-slot" style="flex-grow: 1; flex-direction: row;">
+                    <ui:VisualElement name="Icon_BloodCharmer" class="blood-cooler-icon" style="flex-grow: 1; background-size: 24px 24%; background-image: url(&quot;project://database/Assets/Art/Type_Icons_Charmer.png?fileID=2800000&amp;guid=3e9fc961dd12c7c4eba4465833629286&amp;type=3#Type_Icons_Charmer&quot;);"/>
+                    <ui:Label text="0" name="Lbl_BloodCharmer" class="blood-cooler-count"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="BloodSlot_Techie" class="blood-cooler-slot" style="flex-grow: 1; flex-direction: row;">
+                    <ui:VisualElement name="Icon_BloodTechie" class="blood-cooler-icon" style="flex-grow: 1; background-size: 24px 24%; background-image: url(&quot;project://database/Assets/Art/Type_Icons_Techie.png?fileID=2800000&amp;guid=4381e39da20b3074c96108d0765dcbe5&amp;type=3#Type_Icons_Techie&quot;);"/>
+                    <ui:Label text="0" name="Lbl_BloodTechie" class="blood-cooler-count"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="BloodSlot_Brute" class="blood-cooler-slot" style="flex-grow: 1; flex-direction: row;">
+                    <ui:VisualElement name="Icon_BloodBrute" class="blood-cooler-icon" style="flex-grow: 1; background-size: 24px 24%; background-image: url(&quot;project://database/Assets/Art/Type_Icons_Brute.png?fileID=2800000&amp;guid=46e6cd911b221bf4ea84ee8ac5b5311b&amp;type=3#Type_Icons_Brute&quot;);"/>
+                    <ui:Label text="0" name="Lbl_BloodBrute" class="blood-cooler-count"/>
+                </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="WorkspaceRow" class="workspace-row">
@@ -86,5 +100,6 @@
         <ui:Instance template="BossNpcModal" name="BossNpcModal" picking-mode="Ignore" class="modal-backdrop" style="display: none;"/>
         <ui:Instance template="DialogueOverlay" name="DialogueOverlay" picking-mode="Ignore" class="full-screen-layer" style="top: 92px; display: none;"/>
         <ui:Instance template="SettingsModal" picking-mode="Ignore" name="SettingsModalInstance" class="full-screen-layer" style="top: 80px; left: 10%; right: 10%; display: none;"/>
+        <ui:Instance template="BattleModal" name="BattleModalInstance" class="full-screen-layer" style="display: none;"/>
     </ui:VisualElement>
 </ui:UXML>

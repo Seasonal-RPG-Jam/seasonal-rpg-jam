@@ -73,6 +73,7 @@ namespace VampireService.Presentation
                 archetype.Description,
                 npc.Stats
             );
+            mapView?.SetSelectedPin(pinId);
             mapView.SetRightPaneSelection(true);
             RefreshAssignment(agents.SelectedAgent);
         }
@@ -92,7 +93,8 @@ namespace VampireService.Presentation
 
             cardView.SetAssignedAgent(
                 agent.Name,
-                TypeChart.GetMatchup(agent.Specialty, shownNpc.BloodType)
+                TypeChart.GetMatchup(agent.Specialty, shownNpc.BloodType),
+                agent.Definition.Portrait
             );
         }
 
@@ -124,6 +126,7 @@ namespace VampireService.Presentation
         {
             if (result.Npc == shownNpc)
             {
+                mapView?.SetSelectedPin(null);
                 RefreshAssignment(agents.SelectedAgent);
             }
 
@@ -133,6 +136,7 @@ namespace VampireService.Presentation
         private void HandleClosed()
         {
             shownNpc = null;
+            mapView?.SetSelectedPin(null);
 
             if (inspector != null)
                 inspector.ShowDistrictOverview();
@@ -155,6 +159,7 @@ namespace VampireService.Presentation
         {
             shownNpc = null;
             cardView.Hide();
+            mapView?.SetSelectedPin(null);
 
             if (inspector != null)
             {

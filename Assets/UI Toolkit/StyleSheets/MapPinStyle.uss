@@ -1,26 +1,52 @@
-:root {
-}
-
-.map-pin {
-    width: 64px;
-    margin-left: -32px;
-    margin-top: -32px;
-    padding: 2px;
+.map-pin,
+#PinButton {
+    width: 96px;
+    min-height: 84px;
+    margin-left: -48px;
+    margin-top: -42px;
+    padding: 5px 4px;
     align-items: center;
-    background-color: rgba(20, 12, 20, 0.85);
-    border-width: 1px;
-    border-color: rgb(235, 65, 85);
-    border-radius: 4px;
+    justify-content: center;
+    background-color: rgba(19, 8, 14, 0.94);
+    border-width: 2px;
+    border-color: rgb(185, 35, 58);
+    border-radius: 6px;
+    transition-property: scale, border-color, background-color;
+    transition-duration: 0.1s;
 }
 
 .map-pin:hover,
-.map-pin:focus {
-    border-width: 2px;
+.map-pin:focus,
+#PinButton:hover,
+#PinButton:focus {
+    background-color: rgb(46, 18, 32);
     border-color: rgb(245, 195, 65);
+    scale: 1.06 1.06;
 }
 
+.map-pin--selected,
+#PinButton.map-pin--selected {
+    border-width: 3px;
+    border-color: rgb(245, 195, 65);
+    background-color: rgb(62, 22, 40);
+    scale: 1.06 1.06;
+}
+
+.pin-icon,
 #Img_PinIcon {
     width: 48px;
     height: 48px;
+    margin-bottom: 3px;
     -unity-background-scale-mode: scale-to-fit;
+}
+
+.pin-name,
+#Lbl_PinName {
+    max-width: 88px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    font-size: 13px;
+    -unity-font-style: bold;
+    color: rgb(255, 245, 245);
+    text-shadow: 1px 1px 0px rgb(0, 0, 0);
 }

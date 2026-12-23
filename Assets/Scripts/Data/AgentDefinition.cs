@@ -25,6 +25,11 @@ namespace VampireService.Data
         [SerializeField]
         private string yarnCharacterName;
 
+        [SerializeField, TextArea(2, 4)]
+        private string description;
+        public string Description => description;
+
+
         public string DisplayName => displayName;
         public BloodType Specialty => specialty;
         public CombatStats BaseStats => baseStats;

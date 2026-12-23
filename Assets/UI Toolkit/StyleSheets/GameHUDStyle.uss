@@ -412,3 +412,21 @@
     margin-right: 24px;
 }
 
+.blood-cooler-slot {
+    flex-direction: row;
+    align-items: center;
+    margin-right: 14px;
+}
+
+.blood-cooler-icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 4px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.blood-cooler-count {
+    font-size: 18px;
+    color: rgb(255, 255, 255);
+    -unity-font-style: bold;
+}

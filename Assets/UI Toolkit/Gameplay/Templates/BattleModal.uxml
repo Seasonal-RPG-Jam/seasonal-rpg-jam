@@ -1,0 +1,25 @@
+<ui:UXML xmlns:xsi="http://w3.org" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/StyleSheets/BattleStyle.uss?fileID=7433441132597879392&amp;guid=12925b0dacd2ef641a36605f2d03bec4&amp;type=3#BattleStyle"/>
+    <ui:VisualElement name="BattleOverlay" class="battle-overlay">
+        <ui:VisualElement name="BattleModalCard" class="battle-modal-card" style="background-color: rgba(0, 0, 0, 0.83); border-top-width: 2px; border-right-width: 2px; border-bottom-width: 2px; border-left-width: 2px; border-left-color: rgb(235, 65, 85); border-top-left-radius: 12px; border-top-right-radius: 12px; border-bottom-right-radius: 12px; border-bottom-left-radius: 12px; border-right-color: rgb(235, 65, 85); border-top-color: rgb(235, 65, 85); border-bottom-color: rgb(235, 65, 85);">
+            <ui:Label text="ENCOUNTER" name="Lbl_BattleTitle" class="battle-title header"/>
+            <ui:VisualElement name="BattleCardsRow" class="battle-cards">
+                <ui:VisualElement name="AgentFighterCard" class="battle-card battle-card--agent">
+                    <ui:VisualElement name="Img_BattleAgentPortrait" class="battle-portrait"/>
+                    <ui:Label text="AGENT" name="Lbl_BattleAgentName" class="battle-card-name header"/>
+                    <ui:Label text="HP 5/5 | ATK 3 | DEF 1" name="Lbl_BattleAgentStats" class="battle-card-stats"/>
+                </ui:VisualElement>
+                <ui:Label text="VS" name="Lbl_BattleVs" class="battle-vs header"/>
+                <ui:VisualElement name="NpcFighterCard" class="battle-card battle-card--npc">
+                    <ui:VisualElement name="Img_BattleNpcPortrait" class="battle-portrait"/>
+                    <ui:Label text="TARGET" name="Lbl_BattleNpcName" class="battle-card-name header"/>
+                    <ui:Label text="HP 4/4 | ATK 2 | DEF 1" name="Lbl_BattleNpcStats" class="battle-card-stats"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="BattleLogBox" class="battle-log-box">
+                <ui:Label text="" name="Lbl_BattleMessage" class="battle-message"/>
+            </ui:VisualElement>
+            <ui:Button text="SKIP" name="Btn_BattleContinue" focusable="true" class="battle-continue header"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
