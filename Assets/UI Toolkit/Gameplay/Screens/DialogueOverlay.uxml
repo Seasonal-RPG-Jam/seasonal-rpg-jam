@@ -4,9 +4,9 @@
     <ui:VisualElement name="DialogueBackdrop" class="dialogue-backdrop" style="flex-grow: 1;">
         <ui:VisualElement name="DialogueBox" class="dialogue-box" style="flex-grow: 0; min-height: 220px;">
             <ui:VisualElement name="PortraitFrame" picking-mode="Ignore" style="flex-grow: 0; flex-shrink: 0; width: 190px; height: 190px;">
-                <ui:Instance template="LayeredPortrait" name="SpeakerLayeredPortrait" picking-mode="Ignore" style="flex-grow: 1;"/>
+                <ui:Instance template="LayeredPortrait" name="SpeakerLayeredPortrait" picking-mode="Ignore" style="flex-grow: 1; margin-right: 15px;"/>
             </ui:VisualElement>
-            <ui:VisualElement name="TextColumn" class="dialogue-content" style="flex-grow: 1;">
+            <ui:VisualElement name="TextColumn" class="dialogue-content" style="flex-grow: 1; margin-left: 10px; margin-right: 10px;">
                 <ui:Label text="Label" name="Lbl_SpeakerName" picking-mode="Ignore" class="dialogue-speaker-name"/>
                 <ui:Label text="Label" name="Lbl_DialogueLine" picking-mode="Ignore" class="dialogue-line-text"/>
                 <ui:VisualElement name="OptionsContainer" class="dialogue-options-container" style="flex-grow: 1;"/>

@@ -43,7 +43,7 @@ MonoBehaviour:
       Cloths: {fileID: 0}
       Hair: {fileID: 0}
       Details: {fileID: 0}
-    NeutralSprite: {fileID: 21300000, guid: 2b62f169ad6c04c2d9a3fa4e8c3aa694, type: 3}
+    NeutralSprite: {fileID: 0}
     HappySprite: {fileID: 0}
     AngrySprite: {fileID: 0}
     SadSprite: {fileID: 0}

@@ -81,14 +81,30 @@
 }
 
 .dispatch-btn {
-    height: 48px;
-    background-color: rgb(165, 25, 45);
-    color: white;
-    font-size: 28px;
+    height: 44px;
+    background-color: rgb(155, 25, 45);
+    color: rgb(255, 245, 245);
+    font-size: 15px;
     -unity-font-style: bold;
+    border-width: 2px;
+    border-color: rgb(210, 60, 80);
     border-radius: 6px;
-    -unity-text-align: middle-center;
 }
 
-.header {
+.dispatch-btn:hover,
+.dispatch-btn:focus {
+    background-color: rgb(190, 35, 58);
+    border-color: rgb(245, 195, 65);
+}
+
+.dispatch-btn:active {
+    background-color: rgb(115, 18, 32);
+    scale: 0.98 0.98;
+}
+
+.dispatch-btn:disabled {
+    background-color: rgb(42, 36, 48);
+    border-color: rgb(75, 65, 85);
+    color: rgb(125, 115, 135);
+    opacity: 0.65;
 }

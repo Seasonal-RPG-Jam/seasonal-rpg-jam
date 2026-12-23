@@ -95,6 +95,12 @@ namespace VampireService.UI
 
         private void HandleDispatchClicked(ClickEvent evt)
         {
+            if (_dispatchButton != null)
+                {
+                    _dispatchButton.SetEnabled(false);
+                    _dispatchButton.text = "DISPATCHED";
+                }
+                
             RuntimeManager.PlayOneShot(_dispatchSound);
             OnDispatchClicked?.Invoke(_currentNpcId);
         }
