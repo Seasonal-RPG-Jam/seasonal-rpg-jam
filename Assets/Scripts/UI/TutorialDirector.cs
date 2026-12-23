@@ -1,28 +1,44 @@
 using UnityEngine;
 using UnityEngine.UIElements;
-using Yarn.Unity;
 using VampireService.Data;
+using Yarn.Unity;
 
 namespace VampireService.UI
 {
     public class TutorialDirector : MonoBehaviour
     {
         [Header("References")]
-        [SerializeField] private UIDocument _hudDocument;
-        [SerializeField] private DialogueRunner _dialogueRunner;
-        [SerializeField] private GameMapView _mapView;
-        [SerializeField] private AgentDockView _agentDockView;
-        [SerializeField] private RightInspectorController _inspector;
-        [SerializeField] private NpcCardView _npcCardView;
-        [SerializeField] private ShiftLoopController _shiftLoop;
+        [SerializeField]
+        private UIDocument _hudDocument;
+
+        [SerializeField]
+        private DialogueRunner _dialogueRunner;
+
+        [SerializeField]
+        private GameMapView _mapView;
+
+        [SerializeField]
+        private AgentDockView _agentDockView;
+
+        [SerializeField]
+        private RightInspectorController _inspector;
+
+        [SerializeField]
+        private NpcCardView _npcCardView;
+
+        [SerializeField]
+        private ShiftLoopController _shiftLoop;
 
         [Header("Tutorial Scripted Assets")]
-        [SerializeField] private TargetDefinitionSO _dogWalkerTarget;
-        [SerializeField] private AgentDefinitionSO _techieAgent;
+        [SerializeField]
+        private TargetDefinitionSO _dogWalkerTarget;
+
+        [SerializeField]
+        private AgentDefinitionSO _techieAgent;
 
         private VisualElement _highlightedPane;
 
-        private void Awake() 
+        private void Awake()
         {
             if (_hudDocument == null)
                 _hudDocument = GetComponent<UIDocument>();
@@ -30,13 +46,13 @@ namespace VampireService.UI
                 _dialogueRunner = GetComponent<DialogueRunner>();
         }
 
-        private void OnEnable() 
+        private void OnEnable()
         {
             if (_dialogueRunner != null)
                 _dialogueRunner.onDialogueComplete.AddListener(HandleTutorialComplete);
         }
 
-        private void OnDisable() 
+        private void OnDisable()
         {
             if (_dialogueRunner != null)
                 _dialogueRunner.onDialogueComplete.RemoveListener(HandleTutorialComplete);
@@ -54,7 +70,8 @@ namespace VampireService.UI
         {
             ClearHighlight();
             VisualElement root = _hudDocument?.rootVisualElement;
-            if (root == null) return;
+            if (root == null)
+                return;
 
             _highlightedPane = root.Q<VisualElement>(paneName);
             _highlightedPane?.AddToClassList("tutorial-highlight");
@@ -65,14 +82,15 @@ namespace VampireService.UI
         {
             HighlightPane("MapLayer");
             _shiftLoop?.PrepareDayData(1);
-            _mapView?.SpawnTargetsForDay(1);
+            //_mapView?.SpawnTargetsForDay(1);
         }
 
         [YarnCommand("tut_inspect_dogwalker")]
         public void InspectDogWalker()
         {
             HighlightPane("InspectorPane");
-            if (_dogWalkerTarget == null) return;
+            if (_dogWalkerTarget == null)
+                return;
 
             _mapView?.SetRightPaneSelection(true);
             _npcCardView?.ShowNpc(
@@ -96,7 +114,8 @@ namespace VampireService.UI
         public void ResolveScriptedDogWalker()
         {
             ClearHighlight();
-            if (_dogWalkerTarget == null) return;
+            if (_dogWalkerTarget == null)
+                return;
 
             if (_techieAgent != null)
                 _agentDockView?.SetSelectedAgent(_techieAgent.AgentId);
@@ -108,7 +127,7 @@ namespace VampireService.UI
         private void HandleTutorialComplete()
         {
             ClearHighlight();
-            _mapView?.SetLinearStage(1); // Tab_Stage1: DAY 1
+            // _mapView?.SetLinearStage(1); // Tab_Stage1: DAY 1
             _hudDocument?.rootVisualElement?.Q<VisualElement>("img_CityMap")?.Focus();
         }
 
