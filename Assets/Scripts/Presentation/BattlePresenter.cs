@@ -55,6 +55,17 @@ namespace VampireService.Presentation
             IsPlaying = false;
         }
 
+        public void CancelPlayback()
+        {
+            StopAllCoroutines();
+            pending.Clear();
+            skipRequested = false;
+            waitingToClose = false;
+            IsPlaying = false;
+            battleView?.Hide();
+        }
+
+
         private void Enqueue(DispatchResult result)
         {
             pending.Enqueue(result);

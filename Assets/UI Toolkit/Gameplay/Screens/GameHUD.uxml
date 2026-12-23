@@ -27,7 +27,7 @@
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="tab-content" class="top-bar-tab-content">
-            <ui:VisualElement name="TimeGrp" class="tab-content-groups">
+            <ui:VisualElement name="TimeGrp" class="tab-content-groups" style="display: none;">
                 <ui:Label text="TIME:" name="Lbl_TimeLbl" style="color: rgb(255, 255, 255); font-size: 20px; -unity-text-align: middle-left;"/>
                 <ui:Label text="HH:MM:SS" name="Lbl_Time" style="color: rgb(255, 255, 255); background-color: rgba(235, 65, 85, 0); flex-shrink: 0; flex-grow: 0; flex-direction: row; align-self: center; -unity-text-align: middle-left; padding-left: 4px; padding-right: 4px; border-top-color: rgb(235, 65, 85); border-left-color: rgb(235, 65, 85); border-right-color: rgb(235, 65, 85); border-bottom-color: rgb(235, 65, 85); border-top-width: 2px; border-right-width: 2px; border-bottom-width: 2px; border-left-width: 2px; border-top-left-radius: 2px; border-top-right-radius: 2px; border-bottom-right-radius: 2px; border-bottom-left-radius: 2px; font-size: 20px;"/>
             </ui:VisualElement>

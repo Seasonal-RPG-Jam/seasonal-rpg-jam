@@ -1,6 +1,10 @@
+using System;
 using UnityEngine;
 using UnityEngine.UIElements;
-using VampireService.Data;
+using VampireService.Core;
+using VampireService.Data.Enums;
+using VampireService.Model;
+using VampireService.Presentation;
 using Yarn.Unity;
 
 namespace VampireService.UI
@@ -8,34 +12,13 @@ namespace VampireService.UI
     public class TutorialDirector : MonoBehaviour
     {
         [Header("References")]
-        [SerializeField]
-        private UIDocument _hudDocument;
-
-        [SerializeField]
-        private DialogueRunner _dialogueRunner;
-
-        [SerializeField]
-        private GameMapView _mapView;
-
-        [SerializeField]
-        private AgentDockView _agentDockView;
-
-        [SerializeField]
-        private RightInspectorController _inspector;
-
-        [SerializeField]
-        private NpcCardView _npcCardView;
-
-        [SerializeField]
-        private ShiftLoopController _shiftLoop;
-
-        [Header("Tutorial Scripted Assets")]
-        [SerializeField]
-        private TargetDefinitionSO _dogWalkerTarget;
-
-        [SerializeField]
-        private AgentDefinitionSO _techieAgent;
-
+        [SerializeField] private UIDocument _hudDocument;
+        [SerializeField] private DialogueRunner _dialogueRunner;
+        [SerializeField] private GameMapView _mapView;
+        [SerializeField] private NpcCardView _npcCardView;
+        [SerializeField] private RightInspectorController _inspector;
+        [SerializeField] private GameBootstrap _bootstrap;
+        [SerializeField] private BattlePresenter _battlePresenter;
         private VisualElement _highlightedPane;
 
         private void Awake()
@@ -50,6 +33,8 @@ namespace VampireService.UI
         {
             if (_dialogueRunner != null)
                 _dialogueRunner.onDialogueComplete.AddListener(HandleTutorialComplete);
+
+            SetWorkspaceVisible(false);
         }
 
         private void OnDisable()
@@ -58,20 +43,14 @@ namespace VampireService.UI
                 _dialogueRunner.onDialogueComplete.RemoveListener(HandleTutorialComplete);
         }
 
-        public void StartTutorial()
-        {
-            ClearHighlight();
-            _mapView.SetLinearStage(0); // Tab 0 Onbording
-            _dialogueRunner?.StartDialogue("Tutorial");
-        }
-
         [YarnCommand("tut_highlight")]
         public void HighlightPane(string paneName)
         {
             ClearHighlight();
+            SetWorkspaceVisible(true);
+
             VisualElement root = _hudDocument?.rootVisualElement;
-            if (root == null)
-                return;
+            if (root == null) return;
 
             _highlightedPane = root.Q<VisualElement>(paneName);
             _highlightedPane?.AddToClassList("tutorial-highlight");
@@ -81,25 +60,25 @@ namespace VampireService.UI
         public void ShowMapTargets()
         {
             HighlightPane("MapLayer");
-            _shiftLoop?.PrepareDayData(1);
-            //_mapView?.SpawnTargetsForDay(1);
         }
 
         [YarnCommand("tut_inspect_dogwalker")]
         public void InspectDogWalker()
         {
             HighlightPane("InspectorPane");
-            if (_dogWalkerTarget == null)
-                return;
 
+            NpcInstance dogWalker = FindDogWalker();
+            if (dogWalker == null || _npcCardView == null) return;
+
+            var arch = dogWalker.Archetype;
             _mapView?.SetRightPaneSelection(true);
-            _npcCardView?.ShowNpc(
-                _dogWalkerTarget.NpcId,
-                _dogWalkerTarget.NpcName,
-                _dogWalkerTarget.District,
-                _dogWalkerTarget.Portrait,
-                _dogWalkerTarget.ClueDescription,
-                _dogWalkerTarget.Stats
+            _npcCardView.ShowNpc(
+                MapPresenter.PinId(dogWalker),
+                arch.DisplayName,
+                arch.District,
+                arch.Icon,
+                arch.Description,
+                dogWalker.Stats
             );
         }
 
@@ -107,28 +86,68 @@ namespace VampireService.UI
         public void ShowDayAgents()
         {
             HighlightPane("AgentsPane");
-            _agentDockView?.SpawnAgentsForDay(1);
         }
 
         [YarnCommand("tut_resolve_dogwalker")]
         public void ResolveScriptedDogWalker()
         {
             ClearHighlight();
-            if (_dogWalkerTarget == null)
-                return;
 
-            if (_techieAgent != null)
-                _agentDockView?.SetSelectedAgent(_techieAgent.AgentId);
+            if (_bootstrap == null || _bootstrap.Flow == null) return;
 
-            // Marks Dog Walker drained, logs 1/3 correct blood, and flips riddle to Target 2
-            _shiftLoop?.CompleteTutorialDispatch(_dogWalkerTarget.NpcId, _techieAgent?.AgentId);
+            var dayController = _bootstrap.Days;
+            var day = _bootstrap.Flow.CurrentDay;
+            var run = _bootstrap.Flow.Run;
+            if (dayController == null || day == null || run == null) return;
+
+
+            NpcInstance dogWalker = FindDogWalker();
+            AgentState techie = null;
+            foreach (var agent in run.Agents)
+            {
+                if (agent.Specialty == BloodType.Techie && agent.CanBeDispatched)
+                {
+                    techie = agent;
+                    break;
+                }
+            }
+
+            if (dogWalker != null && techie != null)
+            {
+                dayController.Dispatch(techie, dogWalker);
+
+                _battlePresenter?.CancelPlayback();
+                _npcCardView?.Hide();
+                _inspector?.ShowDistrictOverview();
+            }
+        }
+
+        private NpcInstance FindDogWalker()
+        {
+            var day = _bootstrap?.Flow?.CurrentDay;
+            if (day == null) return null;
+
+            foreach (var npc in day.AvailableNpcs)
+            {
+                if (npc.Archetype.DisplayName.IndexOf("Dog Walker", StringComparison.OrdinalIgnoreCase) >= 0)
+                    return npc;
+            }
+            return null;
         }
 
         private void HandleTutorialComplete()
         {
             ClearHighlight();
-            // _mapView?.SetLinearStage(1); // Tab_Stage1: DAY 1
+            SetWorkspaceVisible(true);
+            _mapView?.SetLinearStage(1);
             _hudDocument?.rootVisualElement?.Q<VisualElement>("img_CityMap")?.Focus();
+        }
+
+        private void SetWorkspaceVisible(bool visible)
+        {
+            VisualElement workspace = _hudDocument?.rootVisualElement?.Q<VisualElement>("WorkspaceRow");
+            if (workspace != null)
+                workspace.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         private void ClearHighlight()

@@ -417,6 +417,8 @@
     padding-right: 20px;
     flex-direction: row;
     justify-content: flex-start;
+    margin-top: 0;
+    padding-top: 5px;
 }
 
 .tab-content-groups {
@@ -450,4 +452,3 @@
     min-width: 14px;
     -unity-text-align: middle-center;
 }
-
