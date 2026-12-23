@@ -17,7 +17,7 @@ MonoBehaviour:
   district: 0
   timeOfDay: 1
   emotion: 4
-  description: 36 years old, mindlessly scrolling through Tinder after working
+  description: 36 years old, mindlessly scrolling through Tinder after working for
     days on end on a cold case.
   careerPhrases: []
   icon: {fileID: 5550453282912054494, guid: 4cef1874f25de92419de2b3d08a32667, type: 3}

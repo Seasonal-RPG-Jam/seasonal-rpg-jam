@@ -17,7 +17,7 @@ MonoBehaviour:
   district: 3
   timeOfDay: 0
   emotion: 0
-  description: "17 years old dropping their niece\u2019s pacifier, just getting
+  description: "17 years old, dropping their niece\u2019s pacifier after getting
     the confirmation of a sports scholarship."
   careerPhrases: []
   icon: {fileID: -2199430363076165753, guid: f0fb0f7f3c1e019449adafaf9541774a, type: 3}

@@ -17,7 +17,7 @@ MonoBehaviour:
   district: 0
   timeOfDay: 0
   emotion: 1
-  description: "38 years old, dangerously low levels of serotonin after a lost
+  description: "38 years old, dangerously low levels of serotonin after a failed
     defence of an artist\u2019s stolen work."
   careerPhrases: []
   icon: {fileID: 2080007968004262121, guid: 14119e079ef55c64a871d16c0693e09f, type: 3}

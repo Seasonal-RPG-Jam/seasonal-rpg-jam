@@ -17,8 +17,8 @@ MonoBehaviour:
   district: 3
   timeOfDay: 0
   emotion: 1
-  description: 37 years old, lacking dopamine and self esteem, running errands
-    instead of competing in stadiums.
+  description: 37 years old, lacking dopamine and self-esteem, running errands instead
+    of competing in stadiums.
   careerPhrases: []
   icon: {fileID: 8770373938028230550, guid: 1a360b9d8f8f63540ba87fcd92fefbf6, type: 3}
   overrideStats: 1
