@@ -126,6 +126,8 @@ namespace VampireService.Presentation
             {
                 RefreshAssignment(agents.SelectedAgent);
             }
+
+            RefreshDistrictCounts();
         }
 
         private void HandleClosed()
@@ -158,6 +160,8 @@ namespace VampireService.Presentation
             {
                 inspector.ShowDistrictOverview();
             }
+
+            RefreshDistrictCounts();
         }
     }
 }
