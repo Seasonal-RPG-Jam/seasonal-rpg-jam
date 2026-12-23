@@ -17,7 +17,8 @@ MonoBehaviour:
   district: 1
   timeOfDay: 1
   emotion: 3
-  description: 
+  description: 51 years old, considering whether the next moves will result in
+    a checkmate.
   careerPhrases: []
   icon: {fileID: -6858269271783204683, guid: ff2749a1973852f47add877303ecf98b, type: 3}
   overrideStats: 1

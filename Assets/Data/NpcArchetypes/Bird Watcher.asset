@@ -17,7 +17,7 @@ MonoBehaviour:
   district: 1
   timeOfDay: 0
   emotion: 3
-  description: 
+  description: 74 years old and kind, like the nicest grandparent imaginable.
   careerPhrases: []
   icon: {fileID: 1760288251066951444, guid: 98f47da8359b3cc4f9fdeb515245fd4a, type: 3}
   overrideStats: 1

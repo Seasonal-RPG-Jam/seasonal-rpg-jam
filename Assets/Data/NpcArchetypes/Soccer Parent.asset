@@ -17,7 +17,8 @@ MonoBehaviour:
   district: 3
   timeOfDay: 0
   emotion: 4
-  description: 
+  description: 35 years old and running on fumes while watching kids lose their
+    mind over a ball.
   careerPhrases: []
   icon: {fileID: -7250882562591526314, guid: b72a74dd2bc69d145ac492af40e15ce2, type: 3}
   overrideStats: 1

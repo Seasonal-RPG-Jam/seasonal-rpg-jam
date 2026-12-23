@@ -17,7 +17,8 @@ MonoBehaviour:
   district: 3
   timeOfDay: 1
   emotion: 0
-  description: 
+  description: 45 years old, looking forward to showing off their new garden
+    to their tea party guests.
   careerPhrases: []
   icon: {fileID: 8496979631392155745, guid: 3ba8857ca556b61498c30eb71f22841d, type: 3}
   overrideStats: 1

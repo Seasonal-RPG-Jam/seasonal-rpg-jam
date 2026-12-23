@@ -17,7 +17,8 @@ MonoBehaviour:
   district: 1
   timeOfDay: 1
   emotion: 1
-  description: 
+  description: "34 years old, lying back on a comfy mat with a telescope, wishing
+    they weren\u2019t alone."
   careerPhrases: []
   icon: {fileID: 1211326928679473795, guid: ccd8e459c8a785e4789049c7810098a2, type: 3}
   overrideStats: 1

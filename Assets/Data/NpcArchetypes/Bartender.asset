@@ -17,7 +17,8 @@ MonoBehaviour:
   district: 2
   timeOfDay: 1
   emotion: 1
-  description: 
+  description: 31 years old, despondently sneaking drinks after being told this
+    is their last work shift.
   careerPhrases: []
   icon: {fileID: -3959051804445757026, guid: 29d53fa0134ea8f48a16c9cfc66fc2a1, type: 3}
   overrideStats: 1

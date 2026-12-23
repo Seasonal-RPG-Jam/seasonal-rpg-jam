@@ -17,7 +17,8 @@ MonoBehaviour:
   district: 2
   timeOfDay: 1
   emotion: 2
-  description: 
+  description: 58 years old, aghast at having to pay top dollar for such lousy
+    drinks.
   careerPhrases: []
   icon: {fileID: 6285636711776652654, guid: 9402809ae11cfa34f9a45372c90c275c, type: 3}
   overrideStats: 1

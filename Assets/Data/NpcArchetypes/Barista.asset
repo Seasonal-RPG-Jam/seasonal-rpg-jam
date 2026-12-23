@@ -17,7 +17,8 @@ MonoBehaviour:
   district: 2
   timeOfDay: 0
   emotion: 2
-  description: 
+  description: 19 years old, experiencing the first time they wanted to spill
+    hot coffee all over a customer.
   careerPhrases: []
   icon: {fileID: 4928092954980139157, guid: d5fc917923befd84385f5fb6f84d46ee, type: 3}
   overrideStats: 1

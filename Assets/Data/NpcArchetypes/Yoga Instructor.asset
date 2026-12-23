@@ -17,7 +17,8 @@ MonoBehaviour:
   district: 1
   timeOfDay: 0
   emotion: 0
-  description: 
+  description: 24 years old and convinced the world is their oyster. About to
+    embark on a life-changing retreat in Goa.
   careerPhrases: []
   icon: {fileID: 832005795337862732, guid: 15037a0a0a49a8643975424ca552e914, type: 3}
   overrideStats: 1

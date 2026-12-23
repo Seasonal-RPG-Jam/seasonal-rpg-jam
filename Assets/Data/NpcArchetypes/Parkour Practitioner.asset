@@ -17,7 +17,8 @@ MonoBehaviour:
   district: 1
   timeOfDay: 1
   emotion: 4
-  description: 
+  description: 22 years old, having a moment by the benches after an intense
+    round of plyometric drills.
   careerPhrases: []
   icon: {fileID: -913349222338421896, guid: 4d1642328173d8049bec143a4d8060c7, type: 3}
   overrideStats: 1

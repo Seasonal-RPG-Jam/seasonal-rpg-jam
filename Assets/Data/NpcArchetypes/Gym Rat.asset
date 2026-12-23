@@ -17,7 +17,7 @@ MonoBehaviour:
   district: 3
   timeOfDay: 0
   emotion: 2
-  description: 
+  description: 29 years old, pumping weights as if they had a personal feud.
   careerPhrases: []
   icon: {fileID: -4853988762216422948, guid: adfd12d34c596cc478041445a053a5ad, type: 3}
   overrideStats: 1

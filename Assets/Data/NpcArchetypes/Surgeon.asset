@@ -17,7 +17,8 @@ MonoBehaviour:
   district: 0
   timeOfDay: 0
   emotion: 0
-  description: 
+  description: 52 years old, sudden dopamine spike after he read an article on
+    AI-assisted surgery.
   careerPhrases: []
   icon: {fileID: -1501373481696858741, guid: a7eb54eb9148d2245bed7a23676c60bf, type: 3}
   overrideStats: 1

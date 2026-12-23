@@ -17,7 +17,8 @@ MonoBehaviour:
   district: 0
   timeOfDay: 0
   emotion: 3
-  description: 
+  description: 64 years old, deceptively polite. Still healthy enough to trample
+    others under foot.
   careerPhrases: []
   icon: {fileID: -2210574904908655261, guid: 5a15e5b073a491d4a8e4cc0d66c8d1e3, type: 3}
   overrideStats: 1

@@ -17,7 +17,8 @@ MonoBehaviour:
   district: 2
   timeOfDay: 1
   emotion: 0
-  description: 
+  description: 23 years old, shilling the latest and most expensive tech product
+    to a clueless customer.
   careerPhrases: []
   icon: {fileID: 7600641015826274564, guid: 9e8364b86ae1d1c44a21fccba84d28c1, type: 3}
   overrideStats: 1

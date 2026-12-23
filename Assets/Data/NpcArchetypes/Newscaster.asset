@@ -17,7 +17,8 @@ MonoBehaviour:
   district: 0
   timeOfDay: 1
   emotion: 3
-  description: 
+  description: 28 years old, presenting everyday doomsday news like usual, with
+    a measured smile.
   careerPhrases: []
   icon: {fileID: -8188481849847942660, guid: ea415c878ffdbe34b925fe990fc8cd3f, type: 3}
   overrideStats: 1

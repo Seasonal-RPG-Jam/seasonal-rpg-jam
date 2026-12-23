@@ -17,7 +17,8 @@ MonoBehaviour:
   district: 0
   timeOfDay: 1
   emotion: 2
-  description: 
+  description: 42 years old, yelling at their assistant for carelessly spoiling
+    their test samples.
   careerPhrases: []
   icon: {fileID: -3934394540975700459, guid: 836b4cf1328511f44a1139f96a3e3944, type: 3}
   overrideStats: 1

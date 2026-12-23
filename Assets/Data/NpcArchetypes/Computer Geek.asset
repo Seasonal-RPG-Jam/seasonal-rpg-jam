@@ -17,7 +17,8 @@ MonoBehaviour:
   district: 3
   timeOfDay: 1
   emotion: 1
-  description: 
+  description: 27 years old, dealing with the loss of a corrupted hard drive
+    that held pictures of themselves touching grass.
   careerPhrases: []
   icon: {fileID: 922102451757697590, guid: 860c4f5add3b59e458ceb5ab0f450ccf, type: 3}
   overrideStats: 1

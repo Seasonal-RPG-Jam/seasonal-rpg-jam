@@ -17,7 +17,8 @@ MonoBehaviour:
   district: 3
   timeOfDay: 1
   emotion: 3
-  description: 
+  description: 72 years old and tired of playing mini golf over and over again
+    in their backyard.
   careerPhrases: []
   icon: {fileID: -739944051860846806, guid: bcc7106da8237d747848487d5df19a5f, type: 3}
   overrideStats: 1

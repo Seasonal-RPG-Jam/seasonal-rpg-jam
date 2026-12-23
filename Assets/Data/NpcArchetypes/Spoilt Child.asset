@@ -17,7 +17,8 @@ MonoBehaviour:
   district: 3
   timeOfDay: 1
   emotion: 2
-  description: 
+  description: "5 years old, screaming because they lost their parent\u2019s
+    attention for five seconds."
   careerPhrases: []
   icon: {fileID: -2972949670944373368, guid: a2ea54449fe924c41b018d2adf213706, type: 3}
   overrideStats: 1

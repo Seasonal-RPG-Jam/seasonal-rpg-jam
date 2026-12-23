@@ -17,7 +17,8 @@ MonoBehaviour:
   district: 2
   timeOfDay: 1
   emotion: 4
-  description: 
+  description: 60 years old who went all out in celebrating their diamond jubilee
+    birthday.
   careerPhrases: []
   icon: {fileID: 7368115061370088387, guid: 1cf6a5311955f5d459a22eb9a7f863dd, type: 3}
   overrideStats: 1

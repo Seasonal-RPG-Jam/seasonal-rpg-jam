@@ -17,7 +17,8 @@ MonoBehaviour:
   district: 1
   timeOfDay: 0
   emotion: 4
-  description: 
+  description: 20 years old and high on adrenaline after racing what looked like
+    a bird.
   careerPhrases: []
   icon: {fileID: 6387941311078604116, guid: dbb5c895d747f6c41a36f37fcb6f10c3, type: 3}
   overrideStats: 1

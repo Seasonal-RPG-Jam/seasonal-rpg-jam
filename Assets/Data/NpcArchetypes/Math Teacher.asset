@@ -17,7 +17,8 @@ MonoBehaviour:
   district: 3
   timeOfDay: 0
   emotion: 3
-  description: 
+  description: 61 years old, starting every class with a calculation of pension
+    age and funds.
   careerPhrases: []
   icon: {fileID: -8460331172757515056, guid: 12f31199d3e9d45498c66eccb12aebdf, type: 3}
   overrideStats: 1

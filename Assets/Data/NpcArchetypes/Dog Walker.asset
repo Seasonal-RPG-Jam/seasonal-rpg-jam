@@ -17,7 +17,8 @@ MonoBehaviour:
   district: 1
   timeOfDay: 1
   emotion: 0
-  description: 
+  description: 18 years old, walking a bunch of overly-excited hounds like a
+    proud parent.
   careerPhrases: []
   icon: {fileID: -559436263764421773, guid: 3b146cc0addf29241bf7d3279e232f04, type: 3}
   overrideStats: 1

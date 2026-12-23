@@ -17,7 +17,8 @@ MonoBehaviour:
   district: 2
   timeOfDay: 0
   emotion: 3
-  description: 
+  description: 43 years old and no-nonsense, waiting for their food to finally
+    be ready.
   careerPhrases: []
   icon: {fileID: 8447216194100914237, guid: da3778ead753c314986c4cdf2d987136, type: 3}
   overrideStats: 1

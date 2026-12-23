@@ -17,7 +17,8 @@ MonoBehaviour:
   district: 1
   timeOfDay: 0
   emotion: 1
-  description: 
+  description: 41 years old, crying over the ruins of a broken pile of scrap
+    that used to fly.
   careerPhrases: []
   icon: {fileID: -49863764887731386, guid: 5f7f138dc90d0784e925f5670a8d8c95, type: 3}
   overrideStats: 1

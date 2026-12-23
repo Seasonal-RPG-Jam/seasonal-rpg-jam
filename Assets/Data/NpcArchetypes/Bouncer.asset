@@ -17,7 +17,8 @@ MonoBehaviour:
   district: 2
   timeOfDay: 1
   emotion: 3
-  description: 
+  description: 44 years old, scanning the crowd to prevent troublemakers from
+    entering the club.
   careerPhrases: []
   icon: {fileID: 831826506836394524, guid: 34de21b7694dedd4f854cf4d36b6ff03, type: 3}
   overrideStats: 1

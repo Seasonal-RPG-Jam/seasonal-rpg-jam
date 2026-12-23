@@ -17,7 +17,8 @@ MonoBehaviour:
   district: 3
   timeOfDay: 1
   emotion: 4
-  description: 
+  description: 20 years old who spent an all-nighter finishing a project that
+    is due today.
   careerPhrases: []
   icon: {fileID: 4307154913042374484, guid: c7af4763cddb5264eb5170ed03561823, type: 3}
   overrideStats: 1

@@ -17,7 +17,8 @@ MonoBehaviour:
   district: 2
   timeOfDay: 0
   emotion: 1
-  description: 
+  description: 52 years old and devastated by the recent review bomb from a prominent
+    food taster.
   careerPhrases: []
   icon: {fileID: 6720333067151951541, guid: 563f3aa318fb39647b43aad49d370c08, type: 3}
   overrideStats: 1

@@ -17,7 +17,8 @@ MonoBehaviour:
   district: 0
   timeOfDay: 1
   emotion: 0
-  description: 
+  description: "21 years old and about to secure a promotion by sabotaging their
+    rival\u2019s presentation."
   careerPhrases: []
   icon: {fileID: -5706894554500448421, guid: ee424a9f048dfc445a0fb123c177f11c, type: 3}
   overrideStats: 1

@@ -17,7 +17,8 @@ MonoBehaviour:
   district: 1
   timeOfDay: 1
   emotion: 2
-  description: 
+  description: 49 years old, starving and arguing with a friend over who was
+    supposed to bring the food.
   careerPhrases: []
   icon: {fileID: 5364526458844972936, guid: 5ebe947179bdfe74eb595df64f64271a, type: 3}
   overrideStats: 1
